@@ -15,7 +15,7 @@ const Settings = sequelize.define('Settings', {
     },
     aiModel: {
         type: DataTypes.STRING(50),
-        defaultValue: 'gemini-1.5-pro',
+        defaultValue: 'gemini-3.8-flash',
         field: 'ai_model'
     },
     apiKey: {
