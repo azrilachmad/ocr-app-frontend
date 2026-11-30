@@ -36,7 +36,7 @@ export const ProtectedRoute = ({ children }) => {
                     justifyContent: 'center',
                     alignItems: 'center',
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                    background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
                 }}
             >
                 <CircularProgress sx={{ color: 'white' }} />
@@ -111,7 +111,7 @@ export const PublicRoute = ({ children }) => {
                     justifyContent: 'center',
                     alignItems: 'center',
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                    background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
                 }}
             >
                 <CircularProgress sx={{ color: 'white' }} />

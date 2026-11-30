@@ -118,7 +118,7 @@ const AdminDashboard = () => {
                         title="Total Users"
                         value={stats?.totalUsers || 0}
                         icon={<PeopleIcon />}
-                        color="#6366F1"
+                        color="#1967B2"
                         loading={loading}
                     />
                 </Grid>
@@ -162,7 +162,7 @@ const AdminDashboard = () => {
                         title="Total Scans"
                         value={stats?.totalDocuments || 0}
                         icon={<ScanIcon />}
-                        color="#8B5CF6"
+                        color="#0284C7"
                         loading={loading}
                     />
                 </Grid>
@@ -301,7 +301,7 @@ const AdminDashboard = () => {
                                     <TableRow key={user.id} sx={{ '&:hover': { bgcolor: '#F9FAFB' } }}>
                                         <TableCell>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                <Avatar sx={{ width: 32, height: 32, bgcolor: '#6366F1', fontSize: '14px' }}>
+                                                <Avatar sx={{ width: 32, height: 32, bgcolor: '#1967B2', fontSize: '14px' }}>
                                                     {(user.name || user.email)?.[0]?.toUpperCase()}
                                                 </Avatar>
                                                 <Box>
@@ -319,8 +319,8 @@ const AdminDashboard = () => {
                                                 label={user.role}
                                                 size="small"
                                                 sx={{
-                                                    bgcolor: user.role === 'admin' ? '#EDE9FE' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
-                                                    color: user.role === 'admin' ? '#7C3AED' : user.role === 'verificator' ? '#2563EB' : '#374151',
+                                                    bgcolor: user.role === 'admin' ? '#E1EFFA' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
+                                                    color: user.role === 'admin' ? '#0E4378' : user.role === 'verificator' ? '#2563EB' : '#374151',
                                                     fontWeight: 500, fontSize: '12px', height: 24,
                                                 }}
                                             />

@@ -165,7 +165,7 @@ const KnowledgeBase = () => {
                             <ListItemButton
                                 selected={activeSession?.id === session.id}
                                 onClick={() => setActiveSession(session)}
-                                sx={{ borderRadius: 2, '&.Mui-selected': { bgcolor: '#EEF2FF' } }}
+                                sx={{ borderRadius: 2, '&.Mui-selected': { bgcolor: '#E1EFFA' } }}
                             >
                                 <ListItemText
                                     primary={session.title}
@@ -196,7 +196,7 @@ const KnowledgeBase = () => {
                 <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 3, bgcolor: '#F9FAFB' }}>
                     {messages.length === 0 && !isLoading && (
                         <Box sx={{ height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', opacity: 0.6 }}>
-                            <BotIcon sx={{ fontSize: 64, color: '#6366F1', mb: 2 }} />
+                            <BotIcon sx={{ fontSize: 64, color: '#1967B2', mb: 2 }} />
                             <Typography variant="h6">How can I help you today?</Typography>
                             <Typography variant="body2" sx={{ mt: 1 }}>Ask me anything about your scanned documents.</Typography>
                         </Box>
@@ -209,13 +209,13 @@ const KnowledgeBase = () => {
                             mb: 3
                         }}>
                             {msg.role !== 'user' && (
-                                <Avatar sx={{ bgcolor: '#6366F1', mr: 2, width: 36, height: 36 }}>
+                                <Avatar sx={{ bgcolor: '#1967B2', mr: 2, width: 36, height: 36 }}>
                                     <BotIcon fontSize="small" />
                                 </Avatar>
                             )}
                             <Box sx={{
                                 maxWidth: '75%',
-                                bgcolor: msg.role === 'user' ? '#6366F1' : 'white',
+                                bgcolor: msg.role === 'user' ? '#1967B2' : 'white',
                                 color: msg.role === 'user' ? 'white' : '#1F2937',
                                 p: 2,
                                 borderRadius: msg.role === 'user' ? '20px 20px 0 20px' : '20px 20px 20px 0',
@@ -259,7 +259,7 @@ const KnowledgeBase = () => {
                     {/* Typing indicator */}
                     {isLoading && (
                         <Box sx={{ display: 'flex', justifyContent: 'flex-start', mb: 3 }}>
-                            <Avatar sx={{ bgcolor: '#6366F1', mr: 2, width: 36, height: 36 }}>
+                            <Avatar sx={{ bgcolor: '#1967B2', mr: 2, width: 36, height: 36 }}>
                                 <BotIcon fontSize="small" />
                             </Avatar>
                             <Box sx={{

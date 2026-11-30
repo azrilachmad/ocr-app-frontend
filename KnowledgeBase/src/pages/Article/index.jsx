@@ -40,7 +40,7 @@ const Article = () => {
         return (
             <Box sx={{ textAlign: 'center', py: 10 }}>
                 <Typography sx={{ fontSize: '18px', color: '#64748B' }}>Dokumen tidak ditemukan</Typography>
-                <Button onClick={() => navigate('/home')} sx={{ mt: 2, color: '#6366F1' }}>Kembali ke Home</Button>
+                <Button onClick={() => navigate('/home')} sx={{ mt: 2, color: '#1967B2' }}>Kembali ke Home</Button>
             </Box>
         );
     }
@@ -137,7 +137,7 @@ const Article = () => {
                             {summary && (
                                 <Box sx={{ mb: 4 }}>
                                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 2 }}>
-                                        <AIIcon sx={{ fontSize: 20, color: '#6366F1' }} />
+                                        <AIIcon sx={{ fontSize: 20, color: '#1967B2' }} />
                                         <Typography sx={{ fontSize: '16px', fontWeight: 700, color: '#0F172A' }}>
                                             Ringkasan Dokumen
                                         </Typography>
@@ -273,9 +273,9 @@ const Article = () => {
                                     startIcon={<DownloadIcon />}
                                     onClick={handleDownload}
                                     sx={{
-                                        mt: 2, bgcolor: '#6366F1', textTransform: 'none',
+                                        mt: 2, bgcolor: '#1967B2', textTransform: 'none',
                                         fontWeight: 600, borderRadius: 2,
-                                        '&:hover': { bgcolor: '#4F46E5' }
+                                        '&:hover': { bgcolor: '#0E4378' }
                                     }}
                                 >
                                     Download File
@@ -286,7 +286,7 @@ const Article = () => {
                         {/* AI Insight CTA */}
                         <Paper elevation={0} sx={{
                             p: 3, borderRadius: 2,
-                            background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
+                            background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)',
                         }}>
                             <AIIcon sx={{ fontSize: 28, color: 'white', mb: 1 }} />
                             <Typography sx={{ fontSize: '14px', fontWeight: 700, color: 'white', mb: 0.5 }}>
@@ -299,7 +299,7 @@ const Article = () => {
                                 fullWidth variant="contained"
                                 onClick={() => navigate('/ai-assistant', { state: { targetDocumentId: article.id, docTitle: article.title } })}
                                 sx={{
-                                    bgcolor: 'white', color: '#6366F1', textTransform: 'none',
+                                    bgcolor: 'white', color: '#1967B2', textTransform: 'none',
                                     fontWeight: 600, borderRadius: 2,
                                     '&:hover': { bgcolor: '#F8FAFC' }
                                 }}

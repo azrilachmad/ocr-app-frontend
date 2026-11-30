@@ -214,7 +214,7 @@ const Header = ({ handleDrawerToggle, drawerWidth }) => {
               }}
             >
               <Avatar
-                sx={{ width: 36, height: 36, bgcolor: '#6366F1', fontSize: '14px', fontWeight: 600 }}
+                sx={{ width: 36, height: 36, bgcolor: '#1967B2', fontSize: '14px', fontWeight: 600 }}
               >
                 {initials}
               </Avatar>

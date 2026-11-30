@@ -98,13 +98,13 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
       {/* Role Badge */}
       {isSuperAdmin && (
         <Box sx={{ px: 3, py: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
-          <ShieldIcon sx={{ color: '#7C3AED', fontSize: 18 }} />
+          <ShieldIcon sx={{ color: '#0E4378', fontSize: 18 }} />
           <Chip
             label="Super Admin"
             size="small"
             sx={{
-              bgcolor: '#F3E8FF',
-              color: '#7C3AED',
+              bgcolor: '#E1EFFA',
+              color: '#0E4378',
               fontWeight: 600,
               fontSize: '11px',
               height: 24,
@@ -151,8 +151,8 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
                     color: isActive ? 'white' : '#374151',
                     background: isActive
                       ? isSuperAdmin
-                        ? 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)'
-                        : 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)'
+                        ? 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
+                        : 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)'
                       : 'transparent',
                     boxShadow: isActive
                       ? '0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.1)'
@@ -161,8 +161,8 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
                       bgcolor: isActive ? undefined : '#F9FAFB',
                       background: isActive
                         ? isSuperAdmin
-                          ? 'linear-gradient(135deg, #6D28D9 0%, #7E22CE 100%)'
-                          : 'linear-gradient(135deg, #5558E3 0%, #7C3AED 100%)'
+                          ? 'linear-gradient(135deg, #0B335C 0%, #135594 100%)'
+                          : 'linear-gradient(135deg, #155899 0%, #2A7BC7 100%)'
                         : undefined,
                     },
                     py: 1.5,

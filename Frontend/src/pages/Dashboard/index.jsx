@@ -377,8 +377,8 @@ const Dashboard = () => {
                         <svg width="100%" height="200" viewBox="0 0 600 200" preserveAspectRatio="none" style={{ position: 'absolute', top: 0, left: 0 }}>
                           <defs>
                             <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="#6366F1" stopOpacity="0.3" />
-                              <stop offset="100%" stopColor="#6366F1" stopOpacity="0.05" />
+                              <stop offset="0%" stopColor="#1967B2" stopOpacity="0.3" />
+                              <stop offset="100%" stopColor="#1967B2" stopOpacity="0.05" />
                             </linearGradient>
                           </defs>
                           {areaPath && <path d={areaPath} fill="url(#areaGradient)" />}
@@ -386,7 +386,7 @@ const Dashboard = () => {
                             <path
                               d={linePath}
                               fill="none"
-                              stroke="#6366F1"
+                              stroke="#1967B2"
                               strokeWidth="2.5"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -407,7 +407,7 @@ const Dashboard = () => {
                                 cx={p.x}
                                 cy={p.y}
                                 r={hoveredPoint?.index === i ? 6 : 4}
-                                fill="#6366F1"
+                                fill="#1967B2"
                                 style={{ transition: 'r 0.15s ease' }}
                               />
                             </g>
@@ -582,8 +582,8 @@ const Dashboard = () => {
             <Card elevation={0} sx={{ border: '1px solid #E5E7EB', borderRadius: 3, height: '100%' }}>
               <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
-                  <Box sx={{ width: 40, height: 40, borderRadius: 2, bgcolor: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <SpeedIcon sx={{ color: '#6366F1', fontSize: 22 }} />
+                  <Box sx={{ width: 40, height: 40, borderRadius: 2, bgcolor: '#E1EFFA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <SpeedIcon sx={{ color: '#1967B2', fontSize: 22 }} />
                   </Box>
                   <Box>
                     <Typography sx={{ color: '#111827', fontSize: '18px', fontWeight: 700 }}>AI Confidence</Typography>
@@ -599,7 +599,7 @@ const Dashboard = () => {
                 ) : (
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                     {confidenceData.slice(0, 5).map((item, index) => {
-                      const barColors = ['#6366F1', '#22C55E', '#3B82F6', '#F59E0B', '#EF4444'];
+                      const barColors = ['#1967B2', '#0284C7', '#22C55E', '#F59E0B', '#EF4444'];
                       const color = barColors[index % barColors.length];
                       const pct = item.avgConfidence || 0;
                       return (
@@ -765,7 +765,7 @@ const Dashboard = () => {
                     variant="contained"
                     startIcon={<UploadIcon />}
                     onClick={() => navigate('/upload')}
-                    sx={{ mt: 1, bgcolor: '#6366F1', '&:hover': { bgcolor: '#4F46E5' }, textTransform: 'none' }}
+                    sx={{ mt: 1, bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' }, textTransform: 'none' }}
                   >
                     Start Scanning
                   </Button>
@@ -790,7 +790,7 @@ const Dashboard = () => {
                           completed: { bg: '#DCFCE7', color: '#16A34A' },
                           processing: { bg: '#FEF3C7', color: '#D97706' },
                           saved: { bg: '#DBEAFE', color: '#2563EB' },
-                          verified: { bg: '#EDE9FE', color: '#7C3AED' },
+                          verified: { bg: '#E1EFFA', color: '#0E4378' },
                           failed: { bg: '#FEE2E2', color: '#DC2626' }
                         };
                         const statusStyle = statusColors[scan.status] || statusColors.processing;

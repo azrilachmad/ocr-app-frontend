@@ -171,7 +171,7 @@ const DocumentManagement = () => {
                                                 <Box sx={{
                                                     width: 36, height: 36, borderRadius: 1,
                                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                    bgcolor: '#EDE9FE', color: '#7C3AED'
+                                                    bgcolor: '#E1EFFA', color: '#1967B2'
                                                 }}>
                                                     <DocIcon sx={{ fontSize: 18 }} />
                                                 </Box>
@@ -187,7 +187,7 @@ const DocumentManagement = () => {
                                         </TableCell>
                                         <TableCell>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                <Avatar sx={{ width: 28, height: 28, bgcolor: '#6366F1', fontSize: '12px' }}>
+                                                <Avatar sx={{ width: 28, height: 28, bgcolor: '#1967B2', fontSize: '12px' }}>
                                                     {(doc.user?.name || doc.user?.email)?.[0]?.toUpperCase() || '?'}
                                                 </Avatar>
                                                 <Box>

@@ -166,7 +166,7 @@ const RegisterPage = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+                background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)',
                 py: 4
             }}
         >
@@ -330,10 +330,10 @@ const RegisterPage = () => {
                                         textTransform: 'none',
                                         fontSize: '16px',
                                         fontWeight: 600,
-                                        background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
-                                        boxShadow: '0 4px 14px 0 rgba(99, 102, 241, 0.4)',
+                                        background: 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)',
+                                        boxShadow: '0 4px 14px 0 rgba(25, 103, 178, 0.4)',
                                         '&:hover': {
-                                            background: 'linear-gradient(135deg, #5558E3 0%, #7C3AED 100%)',
+                                            background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)',
                                         }
                                     }}
                                 >
@@ -348,7 +348,7 @@ const RegisterPage = () => {
                                             component={RouterLink}
                                             to="/login"
                                             underline="hover"
-                                            sx={{ color: '#6366F1', fontWeight: 600 }}
+                                            sx={{ color: '#1967B2', fontWeight: 600 }}
                                         >
                                             Sign in
                                         </Link>

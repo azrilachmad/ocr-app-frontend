@@ -93,8 +93,8 @@ const StatusChip = ({ status }) => {
     },
     verified: {
       label: 'Verified',
-      color: '#7C3AED',
-      bgColor: '#F5F3FF',
+      color: '#1967B2',
+      bgColor: '#E1EFFA',
       icon: <CheckCircleIcon sx={{ fontSize: 12 }} />
     },
     failed: {
@@ -357,7 +357,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
             <Typography sx={{ color: '#9CA3AF', fontSize: '12px' }}>—</Typography>
           )}
           {Array.isArray(row.tags) && row.tags.length > 3 && (
-            <Chip label={`+${row.tags.length - 3}`} size="small" sx={{ fontSize: '10px', height: 20, bgcolor: '#EEF2FF', color: '#6366F1' }} />
+            <Chip label={`+${row.tags.length - 3}`} size="small" sx={{ fontSize: '10px', height: 20, bgcolor: '#E1EFFA', color: '#1967B2' }} />
           )}
         </Box>
 
@@ -389,7 +389,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
                     setItemToVerify(row);
                     setVerifyDialogOpen(true);
                   }}
-                  sx={{ color: '#7C3AED', bgcolor: '#F5F3FF', '&:hover': { bgcolor: '#EDE9FE' } }}
+                  sx={{ color: '#1967B2', bgcolor: '#E1EFFA', '&:hover': { bgcolor: '#D0E6F7' } }}
                   title="Verify"
                 >
                   <CheckCircleIcon sx={{ fontSize: 18 }} />
@@ -537,9 +537,9 @@ const ScanHistoryPage = ({ user: userProp }) => {
               component={RouterLink}
               to="/upload"
               sx={{
-                background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)',
+                background: 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)',
                 textTransform: 'none', px: 2.5, boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
-                '&:hover': { background: 'linear-gradient(135deg, #5558E3 0%, #7C3AED 100%)' }
+                '&:hover': { background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)' }
               }}
             >
               New Scan
@@ -620,7 +620,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
             </Box>
 
             <Button
-              sx={{ color: '#4F46E5', textTransform: 'none', fontSize: '14px', '&:hover': { bgcolor: '#EEF2FF' } }}
+              sx={{ color: '#1967B2', textTransform: 'none', fontSize: '14px', '&:hover': { bgcolor: '#E1EFFA' } }}
               onClick={handleClearFilters}
             >
               Clear Filters
@@ -636,11 +636,11 @@ const ScanHistoryPage = ({ user: userProp }) => {
           {/* Section Header */}
           <Box sx={{ bgcolor: '#F9FAFB', py: 2, px: 2, borderBottom: '1px solid #E5E7EB' }}>
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-              <SaveIcon sx={{ color: '#6366F1', fontSize: 24 }} />
+              <SaveIcon sx={{ color: '#1967B2', fontSize: 24 }} />
               <Typography sx={{ color: '#111827', fontSize: '16px', fontWeight: 600 }}>
                 Saved Documents
               </Typography>
-              <Chip label={pagination.total} size="small" sx={{ bgcolor: '#EEF2FF', color: '#6366F1', fontWeight: 600, ml: 1 }} />
+              <Chip label={pagination.total} size="small" sx={{ bgcolor: '#E1EFFA', color: '#1967B2', fontWeight: 600, ml: 1 }} />
             </Box>
           </Box>
 
@@ -704,7 +704,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
                     sx={{
                       minWidth: 35, px: 1.5,
                       ...(currentPage === pageNum
-                        ? { background: 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)', boxShadow: 'none' }
+                        ? { background: 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)', boxShadow: 'none' }
                         : { borderColor: '#D1D5DB', color: '#374151' })
                     }}
                   >
@@ -798,7 +798,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
 
       {/* Verify Confirmation Dialog */}
       <Dialog open={verifyDialogOpen} onClose={() => !isVerifying && setVerifyDialogOpen(false)} PaperProps={{ sx: { borderRadius: 3, minWidth: 400 } }}>
-        <DialogTitle sx={{ fontWeight: 600, color: '#7C3AED' }}>Verify Document</DialogTitle>
+        <DialogTitle sx={{ fontWeight: 600, color: '#0E4378' }}>Verify Document</DialogTitle>
         <DialogContent>
           <Typography sx={{ color: '#374151' }}>
             Are you sure you want to verify <strong>{itemToVerify?.fileName}</strong>?
@@ -830,7 +830,7 @@ const ScanHistoryPage = ({ user: userProp }) => {
             variant="contained"
             disabled={isVerifying}
             startIcon={isVerifying ? <CircularProgress size={16} color="inherit" /> : <CheckCircleIcon />}
-            sx={{ bgcolor: '#7C3AED', '&:hover': { bgcolor: '#6D28D9' }, borderRadius: 2, textTransform: 'none' }}
+            sx={{ bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' }, borderRadius: 2, textTransform: 'none' }}
           >
             {isVerifying ? 'Verifying...' : 'Verify'}
           </Button>

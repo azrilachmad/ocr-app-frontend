@@ -262,7 +262,7 @@ const AIAssistant = () => {
                     </Box>
                     <Tooltip title="New conversation">
                         <IconButton size="small" onClick={handleNewSession} sx={{
-                            bgcolor: '#6366F1', color: 'white', '&:hover': { bgcolor: '#4F46E5' }
+                            bgcolor: '#1967B2', color: 'white', '&:hover': { bgcolor: '#0E4378' }
                         }}>
                             <AddIcon fontSize="small" />
                         </IconButton>
@@ -273,7 +273,7 @@ const AIAssistant = () => {
                 <Box sx={{ flex: 1, overflowY: 'auto' }}>
                     {sessionsLoading ? (
                         <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
-                            <CircularProgress size={24} />
+                            <CircularProgress size={24} sx={{ color: '#1967B2' }} />
                         </Box>
                     ) : sessions.length === 0 ? (
                         <Box sx={{ textAlign: 'center', py: 4, px: 2 }}>
@@ -292,18 +292,18 @@ const AIAssistant = () => {
                                     sx={{
                                         borderRadius: 2, mb: 0.5, py: 1.2,
                                         '&.Mui-selected': {
-                                            bgcolor: '#EEF2FF', '&:hover': { bgcolor: '#E0E7FF' }
+                                            bgcolor: '#E1EFFA', '&:hover': { bgcolor: '#D0E6F7' }
                                         }
                                     }}
                                 >
                                     <ListItemIcon sx={{ minWidth: 32 }}>
-                                        <ChatIcon sx={{ fontSize: 18, color: activeSession === session.id ? '#6366F1' : '#94A3B8' }} />
+                                        <ChatIcon sx={{ fontSize: 18, color: activeSession === session.id ? '#1967B2' : '#94A3B8' }} />
                                     </ListItemIcon>
                                     <ListItemText
                                         primary={session.title || 'Untitled'}
                                         primaryTypographyProps={{
                                             fontSize: '13px', fontWeight: activeSession === session.id ? 600 : 400,
-                                            color: activeSession === session.id ? '#4F46E5' : '#374151',
+                                            color: activeSession === session.id ? '#0E4378' : '#374151',
                                             noWrap: true
                                         }}
                                     />
@@ -330,7 +330,7 @@ const AIAssistant = () => {
                     }}>
                         <Box sx={{
                             width: 36, height: 36, borderRadius: 2,
-                            background: 'linear-gradient(135deg, #8B5CF6, #6366F1)',
+                            background: 'linear-gradient(135deg, #0E4378, #1967B2)',
                             display: 'flex', alignItems: 'center', justifyContent: 'center'
                         }}>
                             <AIIcon sx={{ fontSize: 20, color: 'white' }} />
@@ -373,13 +373,13 @@ const AIAssistant = () => {
                                     Tanyakan apa saja tentang dokumen, laporan, atau data organisasi Anda
                                 </Typography>
                                 <Box sx={{ display: 'flex', gap: 1, justifyContent: 'center', flexWrap: 'wrap', mt: 3 }}>
-                                    {['Ringkas laporan keuangan 2025', 'Bandingkan data antar museum', 'Cari informasi cagar budaya'].map((q, i) => (
+                                    {['Ringkas laporan operasional', 'Bandingkan data antar dokumen', 'Cari informasi arsip organisasi'].map((q, i) => (
                                         <Button key={i} variant="outlined" size="small"
                                             onClick={() => setInput(q)}
                                             sx={{
                                                 borderRadius: 5, fontSize: '12px', borderColor: '#E2E8F0',
                                                 color: '#64748B', textTransform: 'none',
-                                                '&:hover': { borderColor: '#6366F1', color: '#6366F1', bgcolor: '#EEF2FF' }
+                                                '&:hover': { borderColor: '#1967B2', color: '#1967B2', bgcolor: '#E1EFFA' }
                                             }}>
                                             {q}
                                         </Button>
@@ -396,14 +396,14 @@ const AIAssistant = () => {
                                 {msg.role !== 'user' && (
                                     <Avatar sx={{
                                         width: 32, height: 32, mr: 1.5, mt: 0.5,
-                                        background: 'linear-gradient(135deg, #8B5CF6, #6366F1)', fontSize: '14px'
+                                        background: 'linear-gradient(135deg, #0E4378, #1967B2)', fontSize: '14px'
                                     }}>
                                         <AIIcon sx={{ fontSize: 18 }} />
                                     </Avatar>
                                 )}
                                 <Paper elevation={0} sx={{
                                     maxWidth: '70%', p: 2, borderRadius: 2.5,
-                                    bgcolor: msg.role === 'user' ? '#4F46E5' : 'white',
+                                    bgcolor: msg.role === 'user' ? '#1967B2' : 'white',
                                     color: msg.role === 'user' ? 'white' : '#1F2937',
                                     border: msg.role !== 'user' ? '1px solid #E2E8F0' : 'none',
                                     wordBreak: 'break-word', overflowX: 'auto',
@@ -436,7 +436,7 @@ const AIAssistant = () => {
                                 {msg.role === 'user' && (
                                     <Avatar sx={{
                                         width: 32, height: 32, ml: 1.5, mt: 0.5,
-                                        bgcolor: '#6366F1', fontSize: '13px'
+                                        bgcolor: '#1967B2', fontSize: '13px'
                                     }}>
                                         {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                                     </Avatar>
@@ -448,7 +448,7 @@ const AIAssistant = () => {
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
                                 <Avatar sx={{
                                     width: 32, height: 32,
-                                    background: 'linear-gradient(135deg, #8B5CF6, #6366F1)'
+                                    background: 'linear-gradient(135deg, #0E4378, #1967B2)'
                                 }}>
                                     <AIIcon sx={{ fontSize: 18 }} />
                                 </Avatar>
@@ -475,12 +475,12 @@ const AIAssistant = () => {
                         <Box sx={{
                             display: 'flex', alignItems: 'center', gap: 1,
                             border: '2px solid #E2E8F0', borderRadius: 3, px: 2, py: 0.5,
-                            transition: 'border-color 0.3s', '&:focus-within': { borderColor: '#6366F1' }
+                            transition: 'border-color 0.3s', '&:focus-within': { borderColor: '#1967B2' }
                         }}>
                             <Tooltip title="Mode Chat 1 Dokumen Spesifik">
                                 <IconButton onClick={handleOpenDocModal} sx={{
-                                    color: '#6366F1', bgcolor: '#EEF2FF', width: 36, height: 36,
-                                    '&:hover': { bgcolor: '#E0E7FF' }
+                                    color: '#1967B2', bgcolor: '#E1EFFA', width: 36, height: 36,
+                                    '&:hover': { bgcolor: '#D0E6F7' }
                                 }}>
                                     <AddIcon sx={{ fontSize: 20 }} />
                                 </IconButton>
@@ -493,9 +493,9 @@ const AIAssistant = () => {
                                 sx={{ '& .MuiInputBase-root': { p: 0 } }}
                             />
                             <IconButton type="submit" disabled={!input.trim() || loading} sx={{
-                                bgcolor: input.trim() ? '#4F46E5' : '#E2E8F0',
+                                bgcolor: input.trim() ? '#1967B2' : '#E2E8F0',
                                 color: 'white', width: 40, height: 40,
-                                '&:hover': { bgcolor: '#3730A3' },
+                                '&:hover': { bgcolor: '#0E4378' },
                                 '&.Mui-disabled': { bgcolor: '#E2E8F0', color: '#94A3B8' }
                             }}>
                                 <SendIcon sx={{ fontSize: 18 }} />
@@ -550,7 +550,7 @@ const AIAssistant = () => {
                                         <>
                                             {targetDocContent.content?.Summary ? (
                                                 <Box sx={{ mb: 4 }}>
-                                                    <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                                                    <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#0E4378', mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
                                                         Ringkasan Eksekutif
                                                     </Typography>
                                                     <Typography sx={{ fontSize: '13px', color: '#475569', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
@@ -569,7 +569,7 @@ const AIAssistant = () => {
                                         <>
                                             {targetDocContent.content?.raw_text ? (
                                                 <Box>
-                                                    <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#4F46E5', mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                                                    <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#0E4378', mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
                                                         Teks Mentah (Raw Content)
                                                     </Typography>
                                                     <Paper elevation={0} sx={{
@@ -606,7 +606,7 @@ const AIAssistant = () => {
             {/* Find In Page / Select Doc Modal */}
             <Dialog open={docModalOpen} onClose={() => setDocModalOpen(false)} maxWidth="sm" fullWidth>
                 <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, fontSize: '16px', fontWeight: 600 }}>
-                    <AddIcon sx={{ color: '#6366F1' }} />
+                    <AddIcon sx={{ color: '#1967B2' }} />
                     Pilih Dokumen untuk Deep Analysis
                 </DialogTitle>
                 <DialogContent dividers>
@@ -629,7 +629,7 @@ const AIAssistant = () => {
                                 <ListItemButton key={doc.id} onClick={() => handleSelectDeepScan(doc)}
                                     sx={{
                                         borderRadius: 2, mb: 1, border: '1px solid #E2E8F0',
-                                        '&:hover': { borderColor: '#6366F1', bgcolor: '#EEF2FF' }
+                                        '&:hover': { borderColor: '#1967B2', bgcolor: '#E1EFFA' }
                                     }}
                                 >
                                     <ListItemIcon sx={{ minWidth: 36 }}>

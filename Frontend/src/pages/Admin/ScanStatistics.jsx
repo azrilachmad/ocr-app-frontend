@@ -83,8 +83,8 @@ const DailyScanChart = ({ dailyScans, daysInRange, formatDate }) => {
                 <svg width={chartWidth} height={chartH} style={{ display: 'block' }}>
                     <defs>
                         <linearGradient id="scanAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stopColor="#6366F1" stopOpacity="0.2" />
-                            <stop offset="100%" stopColor="#6366F1" stopOpacity="0.01" />
+                            <stop offset="0%" stopColor="#1967B2" stopOpacity="0.2" />
+                            <stop offset="100%" stopColor="#1967B2" stopOpacity="0.01" />
                         </linearGradient>
                     </defs>
 
@@ -100,11 +100,11 @@ const DailyScanChart = ({ dailyScans, daysInRange, formatDate }) => {
                     <path d={areaPath} fill="url(#scanAreaGrad)" />
 
                     {/* Line */}
-                    <polyline points={linePts} fill="none" stroke="#6366F1" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                    <polyline points={linePts} fill="none" stroke="#1967B2" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
 
                     {/* Hover vertical line */}
                     {hovered !== null && (
-                        <line x1={getX(hovered)} y1={padT} x2={getX(hovered)} y2={padT + plotH} stroke="#6366F1" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
+                        <line x1={getX(hovered)} y1={padT} x2={getX(hovered)} y2={padT + plotH} stroke="#1967B2" strokeWidth="1" strokeDasharray="3 2" opacity="0.5" />
                     )}
 
                     {/* Data points + hover zones */}
@@ -123,13 +123,13 @@ const DailyScanChart = ({ dailyScans, daysInRange, formatDate }) => {
                                 />
                                 {/* Dot */}
                                 <circle cx={x} cy={y} r={isHovered ? 6 : d.total > 0 ? 4 : 2}
-                                    fill={isHovered ? '#6366F1' : 'white'}
-                                    stroke="#6366F1" strokeWidth="2"
+                                    fill={isHovered ? '#1967B2' : 'white'}
+                                    stroke="#1967B2" strokeWidth="2"
                                     style={{ transition: 'r 0.15s, fill 0.15s' }}
                                 />
                                 {/* Value label on hover or when has data */}
                                 {(isHovered || d.total > 0) && (
-                                    <text x={x} y={y - 10} textAnchor="middle" fontSize="11" fontWeight="600" fill="#4F46E5" fontFamily="sans-serif">
+                                    <text x={x} y={y - 10} textAnchor="middle" fontSize="11" fontWeight="600" fill="#0E4378" fontFamily="sans-serif">
                                         {d.total}
                                     </text>
                                 )}
@@ -179,7 +179,7 @@ const DailyScanChart = ({ dailyScans, daysInRange, formatDate }) => {
                     <Typography sx={{ fontSize: '11px', fontWeight: 600, color: '#374151', mb: 0.5 }}>
                         {formatDate(allDays[hovered].date)}
                     </Typography>
-                    <Typography sx={{ fontSize: '11px', color: '#6366F1' }}>Total: <b>{allDays[hovered].total}</b></Typography>
+                    <Typography sx={{ fontSize: '11px', color: '#1967B2' }}>Total: <b>{allDays[hovered].total}</b></Typography>
                     {allDays[hovered].saved > 0 && <Typography sx={{ fontSize: '11px', color: '#3B82F6' }}>Saved: <b>{allDays[hovered].saved}</b></Typography>}
                     {allDays[hovered].verified > 0 && <Typography sx={{ fontSize: '11px', color: '#10B981' }}>Verified: <b>{allDays[hovered].verified}</b></Typography>}
                     {allDays[hovered].failed > 0 && <Typography sx={{ fontSize: '11px', color: '#EF4444' }}>Failed: <b>{allDays[hovered].failed}</b></Typography>}
@@ -224,7 +224,7 @@ const ScanStatistics = () => {
     };
 
 
-    const typeColors = ['#6366F1', '#8B5CF6', '#EC4899', '#F59E0B', '#10B981', '#EF4444', '#3B82F6'];
+    const typeColors = ['#1967B2', '#0284C7', '#EC4899', '#F59E0B', '#10B981', '#EF4444', '#3B82F6'];
 
     return (
         <Box sx={{ p: { xs: 2, md: 4 }, pt: { xs: 11, md: 13 } }}>
@@ -247,8 +247,8 @@ const ScanStatistics = () => {
                     onClick={handleFilter}
                     sx={{
                         px: 3, py: 1, borderRadius: 1.5, border: 'none', cursor: 'pointer',
-                        bgcolor: '#7C3AED', color: 'white', fontWeight: 600, fontSize: '14px',
-                        '&:hover': { bgcolor: '#6D28D9' }
+                        bgcolor: '#1967B2', color: 'white', fontWeight: 600, fontSize: '14px',
+                        '&:hover': { bgcolor: '#0E4378' }
                     }}
                 >
                     Apply Filter
@@ -262,7 +262,7 @@ const ScanStatistics = () => {
                 ) : (
                     <>
                         <Paper elevation={0} sx={{ p: 3, borderRadius: 2, border: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', gap: 2 }}>
-                            <Box sx={{ width: 48, height: 48, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#EDE9FE', color: '#7C3AED' }}>
+                            <Box sx={{ width: 48, height: 48, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'center', bgcolor: '#E1EFFA', color: '#1967B2' }}>
                                 <TrendIcon />
                             </Box>
                             <Box>
@@ -296,14 +296,14 @@ const ScanStatistics = () => {
             {/* Daily Scan Trend (Area Chart) */}
             <Paper elevation={0} sx={{ p: 3, borderRadius: 2, border: '1px solid #E5E7EB', mb: 3 }}>
                 <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#1F2937', mb: 2, display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <ChartIcon sx={{ color: '#7C3AED' }} /> Daily Scan Trend
+                    <ChartIcon sx={{ color: '#1967B2' }} /> Daily Scan Trend
                 </Typography>
                 {loading ? (
                     <Skeleton variant="rounded" height={220} />
                 ) : <DailyScanChart dailyScans={data?.dailyScans} daysInRange={data?.summary?.daysInRange} formatDate={formatDate} />}
                 <Box sx={{ display: 'flex', gap: 3, justifyContent: 'center', mt: 1 }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                        <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#6366F1' }} />
+                        <Box sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: '#1967B2' }} />
                         <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>Total</Typography>
                     </Box>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
@@ -390,7 +390,7 @@ const ScanStatistics = () => {
                                             </TableCell>
                                             <TableCell>
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                                                    <Avatar sx={{ width: 28, height: 28, bgcolor: '#6366F1', fontSize: '12px' }}>
+                                                    <Avatar sx={{ width: 28, height: 28, bgcolor: '#1967B2', fontSize: '12px' }}>
                                                         {(u.user?.name || u.user?.email)?.[0]?.toUpperCase() || '?'}
                                                     </Avatar>
                                                     <Box>
@@ -400,7 +400,7 @@ const ScanStatistics = () => {
                                                 </Box>
                                             </TableCell>
                                             <TableCell align="right">
-                                                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#7C3AED' }}>
+                                                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#1967B2' }}>
                                                     {u.scanCount}
                                                 </Typography>
                                             </TableCell>

@@ -1,11 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 :root {
-  --primary: #4F46E5;
-  --primary-light: #6366F1;
-  --primary-dark: #3730A3;
-  --secondary: #0EA5E9;
-  --accent: #8B5CF6;
+  --primary: #1967B2;
+  --primary-light: #328CDE;
+  --primary-dark: #0E4378;
+  --secondary: #0284C7;
+  --accent: #328CDE;
   --success: #10B981;
   --warning: #F59E0B;
   --danger: #EF4444;

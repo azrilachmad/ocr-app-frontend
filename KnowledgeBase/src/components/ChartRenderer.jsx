@@ -6,7 +6,7 @@ import {
     Legend, ResponsiveContainer
 } from 'recharts';
 
-const COLORS = ['#6366F1', '#0EA5E9', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#14B8A6', '#F97316', '#84CC16'];
+const COLORS = ['#1967B2', '#0284C7', '#10B981', '#F59E0B', '#EF4444', '#328CDE', '#EC4899', '#14B8A6', '#F97316', '#84CC16'];
 
 /**
  * Parses AI response content and splits it into text segments and chart blocks.

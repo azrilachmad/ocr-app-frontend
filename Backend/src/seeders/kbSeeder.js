@@ -1,20 +1,20 @@
 /**
- * KB Data Seeder — Enriched with IHA Document Data
+ * KB Data Seeder — Enriched with Document Data
  * Seeds categories, articles, and file records for the Knowledge Base platform.
  */
 const { KBCategory, KBArticle, KBFile, sequelize } = require('../models');
 
 const CATEGORIES = [
-    { name: 'Laporan Operasional', slug: 'laporan-operasional', description: 'Laporan unit cagar budaya, museum, dan galeri nasional', icon: 'Assessment', color: '#6366F1', order: 1 },
+    { name: 'Laporan Operasional', slug: 'laporan-operasional', description: 'Laporan operasional divisi dan unit kerja', icon: 'Assessment', color: '#1967B2', order: 1 },
     { name: 'Laporan Keuangan', slug: 'laporan-keuangan', description: 'Data keuangan, anggaran, realisasi, dan audit organisasi', icon: 'TrendingUp', color: '#0EA5E9', order: 2 },
     { name: 'Policy & Regulasi', slug: 'policy-regulasi', description: 'Kebijakan, peraturan, dan panduan organisasi', icon: 'Gavel', color: '#F59E0B', order: 3 },
-    { name: 'Museum & Galeri', slug: 'museum-galeri', description: 'Informasi museum, galeri, artefak, dan koleksi warisan budaya', icon: 'AccountBalance', color: '#10B981', order: 4 },
-    { name: 'Cagar Budaya', slug: 'cagar-budaya', description: 'Pelestarian, inventarisasi, dan pemeliharaan situs cagar budaya', icon: 'FolderOpen', color: '#8B5CF6', order: 5 },
-    { name: 'Rencana Strategi Bisnis', slug: 'rencana-strategi-bisnis', description: 'RSB, roadmap digitalisasi, dan visi misi IHA-NDI', icon: 'Lightbulb', color: '#EC4899', order: 6 },
-    { name: 'Konservasi & Laboratorium', slug: 'konservasi-laboratorium', description: 'Kegiatan konservasi, restorasi, dan laboratorium pelestarian', icon: 'School', color: '#14B8A6', order: 7 },
+    { name: 'Manajemen Aset', slug: 'manajemen-aset', description: 'Informasi inventaris, fasilitas, dan arsip data organisasi', icon: 'AccountBalance', color: '#10B981', order: 4 },
+    { name: 'Dokumentasi & Arsip', slug: 'dokumentasi-arsip', description: 'Pelestarian, inventarisasi, dan pemeliharaan dokumen arsip', icon: 'FolderOpen', color: '#0284C7', order: 5 },
+    { name: 'Rencana Strategi Bisnis', slug: 'rencana-strategi-bisnis', description: 'RSB, roadmap digitalisasi, dan transformasi digital', icon: 'Lightbulb', color: '#EC4899', order: 6 },
+    { name: 'Penelitian & Pengembangan', slug: 'litbang', description: 'Kegiatan riset, pengembangan, dan standardisasi proses', icon: 'School', color: '#14B8A6', order: 7 },
     { name: 'Data & Informasi', slug: 'data-informasi', description: 'Tim data, sistem informasi, dan pengelolaan database', icon: 'Assessment', color: '#F97316', order: 8 },
-    { name: 'Hukum & Advokasi', slug: 'hukum-advokasi', description: 'Aspek hukum, advokasi, dan perlindungan cagar budaya', icon: 'Gavel', color: '#EF4444', order: 9 },
-    { name: 'Pemasaran & Pemanfaatan Aset', slug: 'pemasaran-aset', description: 'Pengembangan bisnis, pemasaran, dan pemanfaatan aset MCB', icon: 'TrendingUp', color: '#84CC16', order: 10 },
+    { name: 'Hukum & Kepatuhan', slug: 'hukum-kepatuhan', description: 'Aspek legalitas, kepatuhan hukum, dan perjanjian kerjasama', icon: 'Gavel', color: '#EF4444', order: 9 },
+    { name: 'Pemasaran & Kemitraan', slug: 'pemasaran-kemitraan', description: 'Pengembangan bisnis, kemitraan, dan pemanfaatan layanan', icon: 'TrendingUp', color: '#84CC16', order: 10 },
 ];
 
 const ARTICLES = [
@@ -381,7 +381,7 @@ Unit CB DIY mengelola situs cagar budaya di seluruh wilayah Daerah Istimewa Yogy
         categorySlug: 'cagar-budaya',
         title: 'MINHA MCB 2025',
         slug: 'minha-mcb-2025',
-        summary: 'Laporan Manajemen Indonesian Heritage Agency MCB 2025, overview pengelolaan cagar budaya secara nasional.',
+        summary: 'Laporan Manajemen Operasional MCB 2025, overview pengelolaan cagar budaya secara nasional.',
         content: `# MINHA MCB 2025
 ## Overview Pengelolaan Cagar Budaya Nasional
 
@@ -392,7 +392,7 @@ Mewujudkan pengelolaan warisan budaya Indonesia yang terintegrasi, berkelanjutan
 | Metrik | Jumlah |
 |--------|--------|
 | Total situs CB terdaftar | 3,200+ |
-| Museum di bawah IHA | 12 |
+| Unit terkelola | 12 |
 | Juru pelihara nasional | 450+ |
 | Unit CB wilayah | 8 unit |
 | Anggaran nasional | Rp 85 Miliar |
@@ -408,7 +408,7 @@ Mewujudkan pengelolaan warisan budaya Indonesia yang terintegrasi, berkelanjutan
 - Ancaman pembangunan di sekitar situs CB
 - Perubahan iklim mengancam situs pantai dan gua
 - Pendanaan terbatas untuk restorasi menyeluruh`,
-        tags: 'minha,mcb,nasional,cagar budaya,iha,2025',
+        tags: 'minha,mcb,nasional,cagar budaya,organisasi,2025',
         status: 'published'
     },
     {
@@ -419,7 +419,7 @@ Mewujudkan pengelolaan warisan budaya Indonesia yang terintegrasi, berkelanjutan
         content: `# Wardun Borobudur 2025
 
 ## Status UNESCO
-Candi Borobudur dikukuhkan sebagai Situs Warisan Dunia UNESCO sejak 1991. Pengelolaannya berada di bawah koordinasi BKB dan IHA.
+Candi Borobudur dikukuhkan sebagai Situs Warisan Dunia UNESCO sejak 1991. Pengelolaannya berada di bawah koordinasi unit pelestari cagar budaya.
 
 ## Monitoring 2025
 ### Kondisi Struktural
@@ -454,12 +454,12 @@ Candi Borobudur dikukuhkan sebagai Situs Warisan Dunia UNESCO sejak 1991. Pengel
         categorySlug: 'laporan-operasional',
         title: 'Laporan Komitra 2025',
         slug: 'laporan-komitra-2025',
-        summary: 'Laporan kegiatan Komite Mitigasi dan Penanggulangan Risiko (Komitra) IHA tahun 2025.',
+        summary: 'Laporan kegiatan Komite Mitigasi dan Penanggulangan Risiko (Komitra) tahun 2025.',
         content: `# Laporan Komitra 2025
 ## Komite Mitigasi dan Penanggulangan Risiko
 
 ## Mandat
-Komitra bertanggung jawab atas identifikasi, mitigasi, dan penanganan risiko terhadap aset cagar budaya dan museum di bawah pengelolaan IHA.
+Komitra bertanggung jawab atas identifikasi, mitigasi, dan penanganan risiko terhadap aset dan fasilitas operasional organisasi.
 
 ## Kegiatan 2025
 ### Identifikasi Risiko
@@ -486,12 +486,12 @@ Komitra bertanggung jawab atas identifikasi, mitigasi, dan penanganan risiko ter
         categorySlug: 'laporan-operasional',
         title: 'Laporan MRB 2025',
         slug: 'laporan-mrb-2025',
-        summary: 'Laporan Manajemen Risiko Bisnis (MRB) IHA tahun 2025, mencakup evaluasi risiko operasional dan strategis.',
+        summary: 'Laporan Manajemen Risiko Bisnis (MRB) tahun 2025, mencakup evaluasi risiko operasional dan strategis.',
         content: `# Laporan MRB 2025
 ## Manajemen Risiko Bisnis
 
 ## Tujuan
-Mengevaluasi dan mendokumentasikan risiko bisnis yang dihadapi IHA dalam pengelolaan warisan budaya dan operasional organisasi.
+Mengevaluasi dan mendokumentasikan risiko bisnis yang dihadapi dalam operasional dan pengelolaan aset organisasi.
 
 ## Kategori Risiko
 ### Risiko Operasional
@@ -560,11 +560,11 @@ Museum Benteng Vredeburg terletak di Jalan Margo Mulyo, Yogyakarta. Bekas benten
         categorySlug: 'konservasi-laboratorium',
         title: 'Laporan Laboratorium Konservasi 2025',
         slug: 'laporan-laboratorium-konservasi-2025',
-        summary: 'Laporan kegiatan Laboratorium Konservasi IHA, mencakup restorasi, analisis material, dan pengembangan teknik pelestarian.',
+        summary: 'Laporan kegiatan Laboratorium Konservasi, mencakup restorasi, analisis material, dan pengembangan teknik pelestarian.',
         content: `# Laporan Laboratorium Konservasi 2025
 
 ## Fungsi Laboratorium
-Laboratorium Konservasi IHA bertanggung jawab atas analisis material, restorasi artefak, dan pengembangan teknik konservasi untuk seluruh unit kerja.
+Laboratorium Konservasi bertanggung jawab atas analisis material, restorasi artefak, dan pengembangan teknik konservasi untuk seluruh unit kerja.
 
 ## Kegiatan Utama
 ### Analisis Material
@@ -597,11 +597,11 @@ Laboratorium Konservasi IHA bertanggung jawab atas analisis material, restorasi 
         categorySlug: 'data-informasi',
         title: 'Laporan Tim Data dan Informasi 2025',
         slug: 'laporan-tim-data-informasi-2025',
-        summary: 'Laporan kegiatan Tim Data dan Informasi IHA tahun 2025, mencakup pengelolaan database, sistem informasi, dan digitalisasi.',
+        summary: 'Laporan kegiatan Tim Data dan Informasi tahun 2025, mencakup pengelolaan database, sistem informasi, dan digitalisasi.',
         content: `# Laporan Tim Data dan Informasi 2025
 
 ## Mandat
-Tim Data dan Informasi bertanggung jawab atas pengelolaan seluruh data digital IHA, termasuk database artefak, sistem informasi manajemen, dan infrastruktur IT.
+Tim Data dan Informasi bertanggung jawab atas pengelolaan seluruh data digital organisasi, termasuk database artefak, sistem informasi manajemen, dan infrastruktur IT.
 
 ## Pencapaian 2025
 ### Database & Sistem
@@ -634,7 +634,7 @@ Tim Data dan Informasi bertanggung jawab atas pengelolaan seluruh data digital I
         categorySlug: 'hukum-advokasi',
         title: 'Overview Tim Hukum dan Advokasi — November 2025',
         slug: 'overview-tim-hukum-advokasi-2025',
-        summary: 'Overview kegiatan Tim Hukum dan Advokasi IHA, mencakup perlindungan hukum cagar budaya dan penanganan kasus.',
+        summary: 'Overview kegiatan Tim Hukum dan Advokasi, mencakup perlindungan hukum cagar budaya dan penanganan kasus.',
         content: `# Overview Tim Hukum dan Advokasi
 ## November 2025
 
@@ -710,16 +710,16 @@ Mengoptimalkan potensi ekonomi aset cagar budaya dan museum tanpa mengorbankan n
     // ============ RENCANA STRATEGI BISNIS ============
     {
         categorySlug: 'rencana-strategi-bisnis',
-        title: 'Rencana Strategi Bisnis IHA-NDI',
-        slug: 'rencana-strategi-bisnis-iha-ndi',
-        summary: 'Dokumen Rencana Strategi Bisnis kerjasama Indonesian Heritage Agency dengan NDI untuk transformasi digital.',
-        content: `# Rencana Strategi Bisnis IHA-NDI
+        title: 'Rencana Strategi Bisnis Transformasi Digital',
+        slug: 'rencana-strategi-bisnis-transformasi-digital',
+        summary: 'Dokumen Rencana Strategi Bisnis untuk akselerasi transformasi digital dan otomatisasi dokumen organisasi.',
+        content: `# Rencana Strategi Bisnis Transformasi Digital
 
 ## Visi
-Mewujudkan pengelolaan warisan budaya Indonesia yang modern, efisien, dan berbasis teknologi digital.
+Mewujudkan tata kelola dokumen dan data organisasi yang modern, efisien, dan berbasis teknologi digital.
 
 ## Misi
-1. Digitalisasi seluruh aset warisan budaya Indonesia
+1. Digitalisasi seluruh aset dan dokumen organisasi
 2. Membangun platform knowledge management terintegrasi
 3. Meningkatkan kapasitas SDM melalui pelatihan teknologi
 4. Mengembangkan sistem monitoring dan evaluasi berbasis data
@@ -744,14 +744,14 @@ Mewujudkan pengelolaan warisan budaya Indonesia yang modern, efisien, dan berbas
 | User aktif platform | 50 | 200 | 500 |
 | Uptime sistem | 95% | 99% | 99.5% |
 | Kepuasan pengguna | 75% | 85% | 90% |`,
-        tags: 'RSB,strategi bisnis,digitalisasi,NDI,IHA,transformasi digital',
+        tags: 'RSB,strategi bisnis,digitalisasi,NDI,transformasi digital',
         status: 'published'
     },
     {
         categorySlug: 'rencana-strategi-bisnis',
         title: 'Wishlist & Pending Matters Storage 2025-2026',
         slug: 'wishlist-pending-matters-2025-2026',
-        summary: 'Daftar wishlist dan pending matters untuk pengembangan sistem storage dan infrastruktur IHA periode 2025-2026.',
+        summary: 'Daftar wishlist dan pending matters untuk pengembangan sistem storage dan infrastruktur periode 2025-2026.',
         content: `# Wishlist & Pending Matters Storage 2025-2026
 
 ## Cloud Infrastructure
@@ -797,7 +797,7 @@ Mewujudkan pengelolaan warisan budaya Indonesia yang modern, efisien, dan berbas
         categorySlug: 'policy-regulasi',
         title: 'Panduan Inventarisasi Artefak Cagar Budaya',
         slug: 'panduan-inventarisasi-artefak',
-        summary: 'SOP untuk inventarisasi dan dokumentasi artefak cagar budaya di seluruh unit kerja IHA.',
+        summary: 'SOP untuk inventarisasi dan dokumentasi artefak cagar budaya di seluruh unit kerja organisasi.',
         content: `# Panduan Inventarisasi Artefak Cagar Budaya
 
 ## Tujuan
@@ -848,8 +848,8 @@ const FILES = [
     { fileName: 'Laporan Komitra.pdf', filePath: 'kb-files/Laporan Komitra.pdf', fileSize: '12.5 MB', fileType: 'pdf', categorySlug: 'laporan-operasional', description: 'Laporan Komitra — Mitigasi dan Penanggulangan Risiko 2025' },
     { fileName: 'Laporan MRB 2025.pdf', filePath: 'kb-files/Laporan MRB 2025.pdf', fileSize: '11.9 MB', fileType: 'pdf', categorySlug: 'laporan-operasional', description: 'Laporan Manajemen Risiko Bisnis 2025' },
     { fileName: 'Laporan Evaluasi serta Rencana MBV.pdf', filePath: 'kb-files/laporan evaluasi serta rencana MBV.pdf', fileSize: '1.1 MB', fileType: 'pdf', categorySlug: 'laporan-operasional', description: 'Evaluasi Museum Benteng Vredeburg dan rencana pengembangan' },
-    { fileName: 'Laporan Laboratorium Konservasi.pdf', filePath: 'kb-files/Laporan Laboratorium Konservasi.pdf', fileSize: '793 KB', fileType: 'pdf', categorySlug: 'konservasi-laboratorium', description: 'Laporan Laboratorium Konservasi IHA 2025' },
-    { fileName: 'Laporan Tim Data dan Informasi 2025.pdf', filePath: 'kb-files/2025 - Laporan Tim Data dan Informasi.pdf', fileSize: '98 KB', fileType: 'pdf', categorySlug: 'data-informasi', description: 'Laporan Tim Data dan Informasi IHA 2025' },
+    { fileName: 'Laporan Laboratorium Konservasi.pdf', filePath: 'kb-files/Laporan Laboratorium Konservasi.pdf', fileSize: '793 KB', fileType: 'pdf', categorySlug: 'konservasi-laboratorium', description: 'Laporan Laboratorium Konservasi 2025' },
+    { fileName: 'Laporan Tim Data dan Informasi 2025.pdf', filePath: 'kb-files/2025 - Laporan Tim Data dan Informasi.pdf', fileSize: '98 KB', fileType: 'pdf', categorySlug: 'data-informasi', description: 'Laporan Tim Data dan Informasi 2025' },
     { fileName: 'Overview Tim Hukum dan Advokasi.pdf', filePath: 'kb-files/Overview Tim Hukum dan Advokasi_071125.pdf', fileSize: '1.0 MB', fileType: 'pdf', categorySlug: 'hukum-advokasi', description: 'Overview Tim Hukum dan Advokasi November 2025' },
     { fileName: 'Laporan Tim Pengembangan Bisnis Pemasaran Aset MCB 2025.pdf', filePath: 'kb-files/UPDATE LAPORAN TIM PENGEMBANGAN BISNIS, PEMASARAN, DAN PEMANFAATAN ASET MCB - 2025 (2).pdf', fileSize: '1.9 MB', fileType: 'pdf', categorySlug: 'pemasaran-aset', description: 'Laporan Tim Pengembangan Bisnis dan Pemasaran Aset MCB 2025' },
     { fileName: 'Wishlist & Pending Matters Storage 2025-2026.pdf', filePath: 'kb-files/Whislist & Pending Matters Storage 2025-2026.pdf', fileSize: '7.5 MB', fileType: 'pdf', categorySlug: 'rencana-strategi-bisnis', description: 'Wishlist dan Pending Matters infrastruktur 2025-2026' },

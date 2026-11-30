@@ -310,8 +310,8 @@ const UserManagement = () => {
                         setCreateDialog(true);
                     }}
                     sx={{
-                        bgcolor: '#6366F1', borderRadius: 2, textTransform: 'none', fontWeight: 600,
-                        '&:hover': { bgcolor: '#4F46E5' }
+                        bgcolor: '#1967B2', borderRadius: 2, textTransform: 'none', fontWeight: 600,
+                        '&:hover': { bgcolor: '#0E4378' }
                     }}
                 >
                     Add User
@@ -367,7 +367,7 @@ const UserManagement = () => {
                             {loading ? (
                                 <TableRow>
                                     <TableCell colSpan={6} align="center" sx={{ py: 6 }}>
-                                        <CircularProgress size={32} sx={{ color: '#6366F1' }} />
+                                        <CircularProgress size={32} sx={{ color: '#1967B2' }} />
                                     </TableCell>
                                 </TableRow>
                             ) : users.length === 0 ? (
@@ -381,7 +381,7 @@ const UserManagement = () => {
                                     <TableRow key={user.id} sx={{ '&:hover': { bgcolor: '#F9FAFB' } }}>
                                         <TableCell>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                <Avatar sx={{ width: 36, height: 36, bgcolor: '#6366F1', fontSize: '14px' }}>
+                                                <Avatar sx={{ width: 36, height: 36, bgcolor: '#1967B2', fontSize: '14px' }}>
                                                     {(user.name || user.email)?.[0]?.toUpperCase()}
                                                 </Avatar>
                                                 <Box>
@@ -392,8 +392,8 @@ const UserManagement = () => {
                                         </TableCell>
                                         <TableCell>
                                             <Chip label={user.role} size="small" sx={{
-                                                bgcolor: user.role === 'admin' ? '#EDE9FE' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
-                                                color: user.role === 'admin' ? '#7C3AED' : user.role === 'verificator' ? '#2563EB' : '#374151',
+                                                bgcolor: user.role === 'admin' ? '#E1EFFA' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
+                                                color: user.role === 'admin' ? '#0E4378' : user.role === 'verificator' ? '#2563EB' : '#374151',
                                                 fontWeight: 500, fontSize: '12px', height: 24,
                                             }} />
                                         </TableCell>
@@ -412,7 +412,7 @@ const UserManagement = () => {
                                             <Typography sx={{ fontSize: '13px', color: '#6B7280' }}>{formatDate(user.createdAt)}</Typography>
                                         </TableCell>
                                         <TableCell align="right">
-                                            <Tooltip title="API Key"><IconButton size="small" onClick={() => openApiKeyDialog(user)}><ApiKeyIcon sx={{ fontSize: 18, color: '#7C3AED' }} /></IconButton></Tooltip>
+                                            <Tooltip title="API Key"><IconButton size="small" onClick={() => openApiKeyDialog(user)}><ApiKeyIcon sx={{ fontSize: 18, color: '#1967B2' }} /></IconButton></Tooltip>
                                             <Tooltip title="Manage Templates"><IconButton size="small" onClick={() => openTemplatesDialog(user)}><FileCopyIcon sx={{ fontSize: 18, color: '#10B981' }} /></IconButton></Tooltip>
                                             <Tooltip title="Edit"><IconButton size="small" onClick={() => openEditDialog(user)}><EditIcon sx={{ fontSize: 18, color: '#6B7280' }} /></IconButton></Tooltip>
                                             <Tooltip title="Reset Password"><IconButton size="small" onClick={() => { setSelectedUser(user); setResetDialog(true); }}><ResetIcon sx={{ fontSize: 18, color: '#F59E0B' }} /></IconButton></Tooltip>
@@ -456,7 +456,7 @@ const UserManagement = () => {
                 <DialogActions sx={{ px: 3, pb: 3 }}>
                     <Button onClick={() => setCreateDialog(false)} sx={{ textTransform: 'none' }}>Cancel</Button>
                     <Button onClick={handleCreate} variant="contained" disabled={formLoading || !formData.email || !formData.password}
-                        sx={{ bgcolor: '#6366F1', textTransform: 'none', '&:hover': { bgcolor: '#4F46E5' } }}>
+                        sx={{ bgcolor: '#1967B2', textTransform: 'none', '&:hover': { bgcolor: '#0E4378' } }}>
                         {formLoading ? <CircularProgress size={20} /> : 'Create'}
                     </Button>
                 </DialogActions>
@@ -480,7 +480,7 @@ const UserManagement = () => {
                 <DialogActions sx={{ px: 3, pb: 3 }}>
                     <Button onClick={() => setEditDialog(false)} sx={{ textTransform: 'none' }}>Cancel</Button>
                     <Button onClick={handleUpdate} variant="contained" disabled={formLoading}
-                        sx={{ bgcolor: '#6366F1', textTransform: 'none', '&:hover': { bgcolor: '#4F46E5' } }}>
+                        sx={{ bgcolor: '#1967B2', textTransform: 'none', '&:hover': { bgcolor: '#0E4378' } }}>
                         {formLoading ? <CircularProgress size={20} /> : 'Save Changes'}
                     </Button>
                 </DialogActions>
@@ -575,7 +575,7 @@ const UserManagement = () => {
                                             variant="contained"
                                             onClick={handleSaveTemplate}
                                             disabled={!templateForm.name.trim() || formLoading}
-                                            sx={{ textTransform: 'none', bgcolor: '#6366F1' }}
+                                            sx={{ textTransform: 'none', bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' } }}
                                         >
                                             {formLoading ? <CircularProgress size={16} /> : (editingTemplate ? 'Update Template' : 'Add Template')}
                                         </Button>
@@ -601,7 +601,7 @@ const UserManagement = () => {
                                                 <Box sx={{ display: 'flex', gap: 0.5 }}>
                                                     <Tooltip title="Edit">
                                                         <IconButton size="small" onClick={() => handleEditTemplateForm(template)} disabled={editingTemplate?.id === template.id}>
-                                                            <EditIcon sx={{ fontSize: 18, color: '#6366F1' }} />
+                                                            <EditIcon sx={{ fontSize: 18, color: '#1967B2' }} />
                                                         </IconButton>
                                                     </Tooltip>
                                                     <Tooltip title="Delete">
@@ -626,7 +626,7 @@ const UserManagement = () => {
             {/* AI Settings Dialog */}
             <Dialog open={apiKeyDialog} onClose={() => setApiKeyDialog(false)} maxWidth="sm" fullWidth PaperProps={{ sx: { borderRadius: 3 } }}>
                 <DialogTitle sx={{ fontWeight: 600, display: 'flex', alignItems: 'center', gap: 1 }}>
-                    <ApiKeyIcon sx={{ color: '#7C3AED' }} /> AI Configuration
+                    <ApiKeyIcon sx={{ color: '#1967B2' }} /> AI Configuration
                 </DialogTitle>
                 <DialogContent sx={{ pt: '16px !important' }}>
                     <Typography sx={{ fontSize: '13px', color: '#6B7280', mb: 2 }}>
@@ -683,15 +683,15 @@ const UserManagement = () => {
                                         <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#374151' }}>Confidence Threshold</Typography>
                                         <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>Batas keyakinan AI minimal untuk menerima hasil OCR.</Typography>
                                     </Box>
-                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#6366F1' }}>{userAiSettings.confidenceThreshold}%</Typography>
+                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#1967B2' }}>{userAiSettings.confidenceThreshold}%</Typography>
                                 </Box>
                                 <Slider
                                     value={userAiSettings.confidenceThreshold}
                                     onChange={(e, val) => setUserAiSettings(s => ({ ...s, confidenceThreshold: val }))}
                                     min={0} step={5} max={100}
                                     sx={{
-                                        color: '#6366F1',
-                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #6366F1' },
+                                        color: '#1967B2',
+                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #1967B2' },
                                         '& .MuiSlider-track': { height: 6 },
                                         '& .MuiSlider-rail': { height: 6, bgcolor: '#E5E7EB' }
                                     }}
@@ -705,15 +705,15 @@ const UserManagement = () => {
                                         <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#374151' }}>Temperature</Typography>
                                         <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>Lebih rendah = lebih presisi (Optimal untuk OCR: 0.0 - 0.2)</Typography>
                                     </Box>
-                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#6366F1' }}>{userAiSettings.temperature}</Typography>
+                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#1967B2' }}>{userAiSettings.temperature}</Typography>
                                 </Box>
                                 <Slider
                                     value={userAiSettings.temperature}
                                     onChange={(e, val) => setUserAiSettings(s => ({ ...s, temperature: val }))}
                                     min={0} step={0.05} max={1}
                                     sx={{
-                                        color: '#6366F1',
-                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #6366F1' },
+                                        color: '#1967B2',
+                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #1967B2' },
                                         '& .MuiSlider-track': { height: 6 },
                                         '& .MuiSlider-rail': { height: 6, bgcolor: '#E5E7EB' }
                                     }}
@@ -727,15 +727,15 @@ const UserManagement = () => {
                                         <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#374151' }}>Top-p (Nucleus Sampling)</Typography>
                                         <Typography sx={{ fontSize: '11px', color: '#6B7280' }}>Membatasi pool variasi token (Optimal untuk OCR: 0.8 - 0.95)</Typography>
                                     </Box>
-                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#6366F1' }}>{userAiSettings.topP}</Typography>
+                                    <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#1967B2' }}>{userAiSettings.topP}</Typography>
                                 </Box>
                                 <Slider
                                     value={userAiSettings.topP}
                                     onChange={(e, val) => setUserAiSettings(s => ({ ...s, topP: val }))}
                                     min={0} step={0.05} max={1}
                                     sx={{
-                                        color: '#6366F1',
-                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #6366F1' },
+                                        color: '#1967B2',
+                                        '& .MuiSlider-thumb': { width: 18, height: 18, bgcolor: 'white', border: '3px solid #1967B2' },
                                         '& .MuiSlider-track': { height: 6 },
                                         '& .MuiSlider-rail': { height: 6, bgcolor: '#E5E7EB' }
                                     }}
@@ -756,7 +756,7 @@ const UserManagement = () => {
                                         <ToggleButton key={lang} value={lang} sx={{
                                             textTransform: 'none', px: 2.5, py: 0.5,
                                             border: '1px solid #E5E7EB', borderRadius: '6px !important', fontSize: '13px',
-                                            '&.Mui-selected': { bgcolor: '#6366F1', color: 'white', '&:hover': { bgcolor: '#5558E3' } }
+                                            '&.Mui-selected': { bgcolor: '#1967B2', color: 'white', '&:hover': { bgcolor: '#0E4378' } }
                                         }}>
                                             {lang === 'AUTO' ? 'Auto' : lang === 'ID' ? 'Indonesian' : 'English'}
                                         </ToggleButton>
@@ -773,7 +773,7 @@ const UserManagement = () => {
                                 <Switch
                                     checked={userAiSettings.autoCorrect}
                                     onChange={(e) => setUserAiSettings(s => ({ ...s, autoCorrect: e.target.checked }))}
-                                    sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#6366F1' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#6366F1' } }}
+                                    sx={{ '& .MuiSwitch-switchBase.Mui-checked': { color: '#1967B2' }, '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#1967B2' } }}
                                 />
                             </Box>
                         </Box>
@@ -785,7 +785,7 @@ const UserManagement = () => {
                         onClick={handleSaveApiKey}
                         variant="contained"
                         disabled={apiKeyLoading}
-                        sx={{ bgcolor: '#7C3AED', textTransform: 'none', '&:hover': { bgcolor: '#6D28D9' } }}
+                        sx={{ bgcolor: '#1967B2', textTransform: 'none', '&:hover': { bgcolor: '#0E4378' } }}
                     >
                         {apiKeyLoading ? <CircularProgress size={20} /> : 'Save Settings'}
                     </Button>

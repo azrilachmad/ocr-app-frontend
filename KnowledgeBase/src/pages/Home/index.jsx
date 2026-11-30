@@ -204,19 +204,18 @@ const Home = () => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: 1200, mx: 'auto' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                        <Box sx={{
-                            width: 36, height: 36, borderRadius: 1.5,
-                            background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center'
-                        }}>
-                            <ArticleIcon sx={{ fontSize: 20, color: 'white' }} />
-                        </Box>
+                        <Box
+                            component="img"
+                            src="/logo.png"
+                            alt="Synchro Knowledge Base Logo"
+                            sx={{ width: 36, height: 36, borderRadius: 1.5, objectFit: 'contain' }}
+                        />
                         <Box>
                             <Typography sx={{ fontSize: '15px', fontWeight: 700, color: '#0F172A', lineHeight: 1.2 }}>
-                                IHA Knowledge Base
+                                Synchro Knowledge Base
                             </Typography>
                             <Typography sx={{ fontSize: '11px', color: '#94A3B8' }}>
-                                Indonesian Heritage Agency
+                                Document & Knowledge Platform
                             </Typography>
                         </Box>
                     </Box>
@@ -224,7 +223,7 @@ const Home = () => {
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                         <Button variant="outlined" startIcon={<FolderIcon />}
                             onClick={() => navigate('/files')}
-                            sx={{ mr: 0.5, fontSize: '13px', px: 2, borderColor: '#E2E8F0', color: '#64748B', '&:hover': { borderColor: '#6366F1', color: '#6366F1' } }}>
+                            sx={{ mr: 0.5, fontSize: '13px', px: 2, borderColor: '#E2E8F0', color: '#64748B', '&:hover': { borderColor: '#1967B2', color: '#1967B2' } }}>
                             Files
                         </Button>
                         <Button variant="contained" startIcon={<UploadIcon />}
@@ -239,14 +238,14 @@ const Home = () => {
                         <Button variant="contained" startIcon={<AIIcon />}
                             onClick={() => navigate('/ai-assistant')}
                             sx={{
-                                mr: 1, background: 'linear-gradient(135deg, #8B5CF6, #6366F1)',
+                                mr: 1, background: 'linear-gradient(135deg, #0E4378, #1967B2)',
                                 fontSize: '13px', px: 2.5, py: 0.8,
-                                '&:hover': { boxShadow: '0 4px 14px rgba(99,102,241,0.4)' }
+                                '&:hover': { boxShadow: '0 4px 14px rgba(25,103,178,0.4)' }
                             }}>
                             Ask AI
                         </Button>
                         <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
-                            <Avatar sx={{ width: 34, height: 34, bgcolor: '#6366F1', fontSize: '14px' }}>
+                            <Avatar sx={{ width: 34, height: 34, bgcolor: '#1967B2', fontSize: '14px' }}>
                                 {user?.name?.charAt(0)?.toUpperCase() || 'U'}
                             </Avatar>
                         </IconButton>
@@ -286,9 +285,9 @@ const Home = () => {
                         <Paper component="form" onSubmit={handleSearch} elevation={0} sx={{
                             display: 'flex', alignItems: 'center',
                             borderRadius: showSuggestions && suggestions.length > 0 ? '24px 24px 0 0' : '24px',
-                            overflow: 'hidden', border: '2px solid rgba(99,102,241,0.3)',
+                            overflow: 'hidden', border: '2px solid rgba(25,103,178,0.3)',
                             transition: 'all 0.2s',
-                            '&:focus-within': { borderColor: '#6366F1', boxShadow: '0 4px 20px rgba(99,102,241,0.15)' }
+                            '&:focus-within': { borderColor: '#1967B2', boxShadow: '0 4px 20px rgba(25,103,178,0.15)' }
                         }}>
                             <TextField
                                 fullWidth placeholder="Cari dokumen, artikel, atau topik..."
@@ -310,7 +309,7 @@ const Home = () => {
                                 sx={{ flex: 1 }}
                             />
                             <Button type="submit" variant="contained" disabled={searching} sx={{
-                                m: 0.5, px: 3, borderRadius: '20px', background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
+                                m: 0.5, px: 3, borderRadius: '20px', background: 'linear-gradient(135deg, #0E4378, #1967B2)',
                             }}>
                                 {searching ? <CircularProgress size={20} sx={{ color: 'white' }} /> : 'Cari'}
                             </Button>
@@ -320,7 +319,7 @@ const Home = () => {
                         {showSuggestions && (suggestions.length > 0 || suggestionsLoading) && (
                             <Paper elevation={8} sx={{
                                 position: 'absolute', top: '100%', left: 0, right: 0,
-                                borderRadius: '0 0 16px 16px', border: '2px solid rgba(99,102,241,0.3)', borderTop: 'none',
+                                borderRadius: '0 0 16px 16px', border: '2px solid rgba(25,103,178,0.3)', borderTop: 'none',
                                 bgcolor: 'white', zIndex: 9999, maxHeight: 400, overflowY: 'auto',
                                 boxShadow: '0 8px 30px rgba(0,0,0,0.12)'
                             }}>
@@ -341,7 +340,7 @@ const Home = () => {
                                                 '&:last-child': { borderRadius: '0 0 14px 14px' }
                                             }}>
                                             {item.type === 'file' ? <PdfIcon sx={{ fontSize: 20, color: '#EF4444', flexShrink: 0 }} />
-                                                : item.type === 'article' ? <ArticleIcon sx={{ fontSize: 20, color: '#6366F1', flexShrink: 0 }} />
+                                                : item.type === 'article' ? <ArticleIcon sx={{ fontSize: 20, color: '#1967B2', flexShrink: 0 }} />
                                                     : <SearchIcon sx={{ fontSize: 20, color: '#94A3B8', flexShrink: 0 }} />}
                                             <Box sx={{ flex: 1, minWidth: 0 }}>
                                                 <Typography sx={{ fontSize: '14px', color: '#1F2937', fontWeight: 500 }} noWrap>{item.title}</Typography>
@@ -355,7 +354,7 @@ const Home = () => {
                                 )}
                                 {!suggestionsLoading && suggestions.length > 0 && (
                                     <Box sx={{ px: 2.5, py: 1.5, borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'center' }}>
-                                        <Button size="small" onClick={handleSearch} sx={{ fontSize: '12px', color: '#6366F1' }}>
+                                        <Button size="small" onClick={handleSearch} sx={{ fontSize: '12px', color: '#1967B2' }}>
                                             Lihat semua hasil untuk "{searchQuery}"
                                         </Button>
                                     </Box>
@@ -371,7 +370,7 @@ const Home = () => {
                 <Box sx={{ maxWidth: 1200, mx: 'auto', px: 4, mt: 4, position: 'relative', zIndex: 1 }}>
                     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', md: '1fr 1fr 1fr 1fr' }, gap: 2 }}>
                         {[
-                            { label: 'Total Dokumen', value: stats.totalDocuments, icon: <ArticleIcon />, color: '#6366F1' },
+                            { label: 'Total Dokumen', value: stats.totalDocuments, icon: <ArticleIcon />, color: '#1967B2' },
                             { label: 'Tipe Dokumen', value: stats.totalCategories, icon: <CatIcon />, color: '#0EA5E9' },
                             { label: 'Total File', value: stats.totalFiles, icon: <FolderIcon />, color: '#10B981' },
                             { label: 'Terakhir Update', value: stats.lastUpdated ? new Date(stats.lastUpdated).toLocaleDateString('id-ID') : '-', icon: <UpdateIcon />, color: '#F59E0B', isText: true },
@@ -417,7 +416,7 @@ const Home = () => {
                             {searchResults.articles.map(art => (
                                 <Paper key={art.id} elevation={0} onClick={() => navigate(`/articles/${art.slug}`)} sx={{
                                     p: 2.5, mb: 1.5, borderRadius: 2, border: '1px solid #E2E8F0', cursor: 'pointer',
-                                    '&:hover': { borderColor: '#6366F1', transform: 'translateX(4px)' }, transition: 'all 0.2s'
+                                    '&:hover': { borderColor: '#1967B2', transform: 'translateX(4px)' }, transition: 'all 0.2s'
                                 }}>
                                     <Typography sx={{ fontSize: '15px', fontWeight: 600, color: '#0F172A' }}>{art.title}</Typography>
                                     {art.summary && <Typography sx={{ fontSize: '13px', color: '#64748B', mt: 0.5 }}>{art.summary}</Typography>}
@@ -493,7 +492,7 @@ const Home = () => {
                                     }} />
                                     <Chip label="AI Ready" size="small" sx={{
                                         height: 20, fontSize: '10px', fontWeight: 600,
-                                        bgcolor: '#EEF2FF', color: '#6366F1'
+                                        bgcolor: '#E1EFFA', color: '#1967B2'
                                     }} />
                                 </Box>
                             </Paper>
@@ -518,8 +517,8 @@ const Home = () => {
                             endIcon={<ArrowIcon />}
                             onClick={() => navigate('/files')}
                             sx={{
-                                color: '#6366F1', fontWeight: 600, textTransform: 'none',
-                                '&:hover': { bgcolor: '#EEF2FF' }
+                                color: '#1967B2', fontWeight: 600, textTransform: 'none',
+                                '&:hover': { bgcolor: '#E1EFFA' }
                             }}
                         >
                             Lihat Semua
@@ -534,11 +533,11 @@ const Home = () => {
                                     p: 2.5, borderRadius: 2, border: '1px solid #E2E8F0', cursor: 'pointer',
                                     display: 'flex', alignItems: 'center', gap: 2,
                                     transition: 'all 0.2s', overflow: 'hidden', position: 'relative',
-                                    '&:hover': { borderColor: '#6366F1', transform: 'translateX(4px)', boxShadow: '0 4px 12px rgba(99,102,241,0.08)', '& .delete-btn': { opacity: 1 } }
+                                    '&:hover': { borderColor: '#1967B2', transform: 'translateX(4px)', boxShadow: '0 4px 12px rgba(25,103,178,0.08)', '& .delete-btn': { opacity: 1 } }
                                 }}>
                                 <Box sx={{
                                     width: 40, height: 40, borderRadius: 2, flexShrink: 0,
-                                    bgcolor: '#EEF2FF', color: '#6366F1',
+                                    bgcolor: '#E1EFFA', color: '#1967B2',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center'
                                 }}>
                                     <DocIcon sx={{ fontSize: 20 }} />
@@ -567,7 +566,7 @@ const Home = () => {
                                         <DeleteIcon sx={{ fontSize: 16 }} />
                                     </IconButton>
                                 )}
-                                <Button size="small" sx={{ fontSize: '12px', color: '#6366F1', flexShrink: 0, minWidth: 'auto', whiteSpace: 'nowrap' }}>
+                                <Button size="small" sx={{ fontSize: '12px', color: '#1967B2', flexShrink: 0, minWidth: 'auto', whiteSpace: 'nowrap' }}>
                                     Lihat <ArrowIcon sx={{ fontSize: 14, ml: 0.3 }} />
                                 </Button>
                             </Paper>
@@ -580,7 +579,7 @@ const Home = () => {
             <Box sx={{ maxWidth: 1200, mx: 'auto', px: 4, pb: 6 }}>
                 <Paper elevation={0} sx={{
                     p: 5, borderRadius: 3, textAlign: 'center',
-                    background: 'linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%)',
+                    background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)',
                     position: 'relative', overflow: 'hidden'
                 }}>
                     <Box sx={{
@@ -597,9 +596,9 @@ const Home = () => {
                     <Button variant="contained" size="large" startIcon={<AIIcon />}
                         onClick={() => navigate('/ai-assistant')}
                         sx={{
-                            bgcolor: 'white', color: '#4F46E5', fontWeight: 700, px: 4, py: 1.5,
+                            bgcolor: 'white', color: '#0E4378', fontWeight: 700, px: 4, py: 1.5,
                             borderRadius: 2, fontSize: '15px',
-                            '&:hover': { bgcolor: '#F0F0FF' }
+                            '&:hover': { bgcolor: '#F0F7FF' }
                         }}>
                         Mulai Bertanya
                     </Button>
@@ -609,7 +608,7 @@ const Home = () => {
             {/* Footer */}
             <Box sx={{ textAlign: 'center', py: 3, borderTop: '1px solid #E2E8F0' }}>
                 <Typography sx={{ fontSize: '12px', color: '#94A3B8' }}>
-                    © Synchro 2017 – 2026 | IHA Knowledge Base Platform
+                    © Synchro 2017 – 2026 | Synchro Knowledge Base Platform
                 </Typography>
             </Box>
 
@@ -622,18 +621,18 @@ const Home = () => {
                     </Typography>
 
                     <FormControlLabel
-                        control={<Checkbox checked={allowDuplicate} onChange={(e) => setAllowDuplicate(e.target.checked)} disabled={uploadingFiles} sx={{ color: '#6366F1', '&.Mui-checked': { color: '#4F46E5' } }} />}
+                        control={<Checkbox checked={allowDuplicate} onChange={(e) => setAllowDuplicate(e.target.checked)} disabled={uploadingFiles} sx={{ color: '#1967B2', '&.Mui-checked': { color: '#0E4378' } }} />}
                         label={<Typography sx={{ fontSize: '13px', color: '#475569' }}>Izinkan Duplikasi Dokumen (Abaikan pengecekan file yang sama)</Typography>}
                         sx={{ mb: 3 }}
                     />
 
                     <Box sx={{
-                        border: `2px dashed ${isDragging ? '#6366F1' : '#CBD5E1'}`, 
+                        border: `2px dashed ${isDragging ? '#1967B2' : '#CBD5E1'}`, 
                         borderRadius: 2, p: 4, textAlign: 'center',
-                        bgcolor: isDragging ? '#EEF2FF' : '#F8FAFC', 
+                        bgcolor: isDragging ? '#E1EFFA' : '#F8FAFC', 
                         cursor: uploadingFiles ? 'not-allowed' : 'pointer',
                         transition: 'all 0.2s ease',
-                        '&:hover': { borderColor: uploadingFiles ? '#CBD5E1' : '#6366F1', bgcolor: uploadingFiles ? '#F8FAFC' : '#EEF2FF' }
+                        '&:hover': { borderColor: uploadingFiles ? '#CBD5E1' : '#1967B2', bgcolor: uploadingFiles ? '#F8FAFC' : '#E1EFFA' }
                     }} 
                     onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); !uploadingFiles && setIsDragging(true); }}
                     onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
@@ -646,7 +645,7 @@ const Home = () => {
                         }
                     }}
                     onClick={() => !uploadingFiles && fileInputRef.current?.click()}>
-                        <UploadIcon sx={{ fontSize: 48, color: isDragging ? '#6366F1' : '#94A3B8', mb: 1 }} />
+                        <UploadIcon sx={{ fontSize: 48, color: isDragging ? '#1967B2' : '#94A3B8', mb: 1 }} />
                         <Typography sx={{ fontWeight: 600, color: '#475569' }}>Klik atau Drag & Drop file di sini</Typography>
                         <Typography sx={{ fontSize: '12px', color: '#94A3B8' }}>Mendukung multiple file upload</Typography>
                     </Box>

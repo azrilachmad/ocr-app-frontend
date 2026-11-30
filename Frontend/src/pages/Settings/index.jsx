@@ -245,7 +245,7 @@ const SettingsPage = () => {
         return (
             <Box sx={{ minHeight: '100vh', bgcolor: '#F9FAFB', pt: 3 }}>
                 <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh' }}>
-                    <CircularProgress sx={{ color: '#6366F1' }} />
+                    <CircularProgress sx={{ color: '#1967B2' }} />
                 </Box>
             </Box>
         );
@@ -261,12 +261,12 @@ const SettingsPage = () => {
                     {/* Info Banner */}
                     <Box sx={{
                         p: 2.5, mb: 3, borderRadius: 3,
-                        bgcolor: '#EEF2FF', border: '1px solid #C7D2FE',
+                        bgcolor: '#E1EFFA', border: '1px solid #B9DCF5',
                         display: 'flex', alignItems: 'center', gap: 2
                     }}>
                         <Box sx={{
                             width: 40, height: 40, borderRadius: 1,
-                            bgcolor: '#6366F1', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                            bgcolor: '#1967B2', display: 'flex', alignItems: 'center', justifyContent: 'center'
                         }}>
                             <AiIcon sx={{ color: 'white' }} />
                         </Box>
@@ -372,7 +372,7 @@ const SettingsPage = () => {
                                                     }}
                                                 />
                                                 <IconButton size="small" onClick={() => handleOpenDialog(docType)}>
-                                                    <EditIcon fontSize="small" sx={{ color: '#6366F1' }} />
+                                                    <EditIcon fontSize="small" sx={{ color: '#1967B2' }} />
                                                 </IconButton>
                                                 <IconButton size="small" onClick={() => handleOpenDeleteConfirm(docType)}>
                                                     <DeleteIcon fontSize="small" sx={{ color: '#DC2626' }} />
@@ -421,8 +421,8 @@ const SettingsPage = () => {
                                                                     checked
                                                                     size="small"
                                                                     sx={{
-                                                                        color: '#6366F1',
-                                                                        '&.Mui-checked': { color: '#6366F1' }
+                                                                        color: '#1967B2',
+                                                                        '&.Mui-checked': { color: '#1967B2' }
                                                                     }}
                                                                 />
                                                                 <Typography sx={{ fontSize: '14px', color: '#374151' }}>
@@ -490,10 +490,10 @@ const SettingsPage = () => {
                                 value={newDocType.extractionMode}
                                 onChange={(e) => setNewDocType({ ...newDocType, extractionMode: e.target.value })}
                             >
-                                <Box sx={{ p: 1.5, mb: 1, border: '1px solid', borderColor: newDocType.extractionMode === 'field_only' ? '#6366F1' : '#E5E7EB', borderRadius: 1.5, bgcolor: newDocType.extractionMode === 'field_only' ? '#EEF2FF' : 'transparent' }}>
+                                <Box sx={{ p: 1.5, mb: 1, border: '1px solid', borderColor: newDocType.extractionMode === 'field_only' ? '#1967B2' : '#E5E7EB', borderRadius: 1.5, bgcolor: newDocType.extractionMode === 'field_only' ? '#E1EFFA' : 'transparent' }}>
                                     <FormControlLabel
                                         value="field_only"
-                                        control={<Radio size="small" sx={{ color: '#6366F1', '&.Mui-checked': { color: '#6366F1' } }} />}
+                                        control={<Radio size="small" sx={{ color: '#1967B2', '&.Mui-checked': { color: '#1967B2' } }} />}
                                         label={
                                             <Box>
                                                 <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#111827' }}>Field Only</Typography>
@@ -606,8 +606,8 @@ const SettingsPage = () => {
                                                 alignItems: 'center',
                                                 justifyContent: 'space-between',
                                                 p: 1.5,
-                                                bgcolor: draggedFieldIndex === index ? '#EEF2FF' : '#F9FAFB',
-                                                border: dragOverFieldIndex === index && draggedFieldIndex !== index ? '2px dashed #6366F1' : '1px solid #E5E7EB',
+                                                bgcolor: draggedFieldIndex === index ? '#E1EFFA' : '#F9FAFB',
+                                                border: dragOverFieldIndex === index && draggedFieldIndex !== index ? '2px dashed #1967B2' : '1px solid #E5E7EB',
                                                 borderRadius: 1,
                                                 mb: 1,
                                                 cursor: 'grab',
@@ -659,7 +659,7 @@ const SettingsPage = () => {
                         onClick={handleSaveDocType}
                         disabled={isSavingDocType}
                         startIcon={isSavingDocType ? <CircularProgress size={16} color="inherit" /> : null}
-                        sx={{ textTransform: 'none', bgcolor: '#6366F1', '&:hover': { bgcolor: '#5558E3' } }}
+                        sx={{ textTransform: 'none', bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' } }}
                     >
                         {isSavingDocType ? 'Saving...' : (editingDocType ? 'Save Changes' : 'Create Document Type')}
                     </Button>

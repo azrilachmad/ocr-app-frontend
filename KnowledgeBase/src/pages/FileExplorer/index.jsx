@@ -20,7 +20,7 @@ const FILE_ICONS = {
     xls: <TableChart sx={{ fontSize: 32, color: '#10B981' }} />,
     docx: <DocIcon sx={{ fontSize: 32, color: '#3B82F6' }} />,
     doc: <DocIcon sx={{ fontSize: 32, color: '#3B82F6' }} />,
-    default: <FileIcon sx={{ fontSize: 32, color: '#6366F1' }} />
+    default: <FileIcon sx={{ fontSize: 32, color: '#1967B2' }} />
 };
 
 const FileExplorer = () => {
@@ -81,7 +81,7 @@ const FileExplorer = () => {
                 display: 'flex', alignItems: 'center', gap: 2
             }}>
                 <IconButton onClick={() => navigate('/home')} size="small"><ArrowBack /></IconButton>
-                <FolderIcon sx={{ color: '#6366F1' }} />
+                <FolderIcon sx={{ color: '#1967B2' }} />
                 <Typography sx={{ fontSize: '16px', fontWeight: 600, color: '#0F172A' }}>
                     File Directory
                 </Typography>
@@ -147,7 +147,7 @@ const FileExplorer = () => {
                             <Paper key={file.id} elevation={0} sx={{
                                 p: 3, borderRadius: 2, border: '1px solid #E2E8F0', textAlign: 'center',
                                 cursor: 'pointer', transition: 'all 0.2s', minWidth: 0, overflow: 'hidden', position: 'relative',
-                                '&:hover': { borderColor: '#6366F1', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', transform: 'translateY(-2px)', '& .delete-btn': { opacity: 1 } }
+                                '&:hover': { borderColor: '#1967B2', boxShadow: '0 4px 12px rgba(0,0,0,0.05)', transform: 'translateY(-2px)', '& .delete-btn': { opacity: 1 } }
                             }}
                                 onClick={() => handleViewDetail(file.id)}
                             >
@@ -220,7 +220,7 @@ const FileExplorer = () => {
                                         <DeleteIcon sx={{ fontSize: 18 }} />
                                     </IconButton>
                                 )}
-                                <IconButton size="small" sx={{ color: '#6366F1' }}>
+                                <IconButton size="small" sx={{ color: '#1967B2' }}>
                                     <DownloadIcon sx={{ fontSize: 18 }} />
                                 </IconButton>
                             </Box>

@@ -66,7 +66,7 @@ const FeatureToggle = () => {
             <Paper elevation={0} sx={{ p: 2, mb: 3, borderRadius: 2, border: '1px solid #E5E7EB', display: 'flex', gap: 3, flexWrap: 'wrap' }}>
                 {FEATURE_LIST.map(f => (
                     <Box key={f.key} sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
-                        <Chip label={f.label} size="small" sx={{ bgcolor: '#EDE9FE', color: '#7C3AED', fontWeight: 600, fontSize: '12px' }} />
+                        <Chip label={f.label} size="small" sx={{ bgcolor: '#E1EFFA', color: '#1967B2', fontWeight: 600, fontSize: '12px' }} />
                         <Typography sx={{ color: '#6B7280', fontSize: '13px' }}>{f.description}</Typography>
                     </Box>
                 ))}
@@ -103,7 +103,7 @@ const FeatureToggle = () => {
                             {loading ? (
                                 <TableRow>
                                     <TableCell colSpan={2 + FEATURE_LIST.length} align="center" sx={{ py: 6 }}>
-                                        <CircularProgress size={32} sx={{ color: '#6366F1' }} />
+                                        <CircularProgress size={32} sx={{ color: '#1967B2' }} />
                                     </TableCell>
                                 </TableRow>
                             ) : users.length === 0 ? (
@@ -117,7 +117,7 @@ const FeatureToggle = () => {
                                     <TableRow key={user.id} sx={{ '&:hover': { bgcolor: '#F9FAFB' } }}>
                                         <TableCell>
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                <Avatar sx={{ width: 32, height: 32, bgcolor: '#6366F1', fontSize: '14px' }}>
+                                                <Avatar sx={{ width: 32, height: 32, bgcolor: '#1967B2', fontSize: '14px' }}>
                                                     {(user.name || user.email)?.[0]?.toUpperCase()}
                                                 </Avatar>
                                                 <Box>
@@ -128,8 +128,8 @@ const FeatureToggle = () => {
                                         </TableCell>
                                         <TableCell>
                                             <Chip label={user.role} size="small" sx={{
-                                                bgcolor: user.role === 'admin' ? '#EDE9FE' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
-                                                color: user.role === 'admin' ? '#7C3AED' : user.role === 'verificator' ? '#2563EB' : '#374151',
+                                                bgcolor: user.role === 'admin' ? '#E1EFFA' : user.role === 'verificator' ? '#DBEAFE' : '#F3F4F6',
+                                                color: user.role === 'admin' ? '#0E4378' : user.role === 'verificator' ? '#2563EB' : '#374151',
                                                 fontWeight: 500, fontSize: '12px', height: 24,
                                             }} />
                                         </TableCell>
@@ -139,15 +139,15 @@ const FeatureToggle = () => {
                                             return (
                                                 <TableCell key={f.key} align="center">
                                                     {isUpdating ? (
-                                                        <CircularProgress size={20} sx={{ color: '#6366F1' }} />
+                                                        <CircularProgress size={20} sx={{ color: '#1967B2' }} />
                                                     ) : (
                                                         <Switch
                                                             checked={isEnabled}
                                                             onChange={() => handleToggleFeature(user.id, f.key, isEnabled)}
                                                             size="small"
                                                             sx={{
-                                                                '& .MuiSwitch-switchBase.Mui-checked': { color: '#7C3AED' },
-                                                                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#7C3AED' }
+                                                                '& .MuiSwitch-switchBase.Mui-checked': { color: '#1967B2' },
+                                                                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': { bgcolor: '#1967B2' }
                                                             }}
                                                         />
                                                     )}

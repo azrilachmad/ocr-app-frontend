@@ -183,7 +183,7 @@ const FileResultCard = ({
                 <CardContent sx={{ p: 3 }}>
                     {fileResult.status === 'processing' && (
                         <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', py: 4 }}>
-                            <CircularProgress size={32} sx={{ color: '#6366F1', mb: 2 }} />
+                            <CircularProgress size={32} sx={{ color: '#1967B2', mb: 2 }} />
                             <Typography sx={{ color: '#6B7280', fontSize: '14px' }}>
                                 Processing with AI...
                             </Typography>
@@ -263,7 +263,7 @@ const FileResultCard = ({
                                         download={fileResult.fileName}
                                         sx={{
                                             borderRadius: 0,
-                                            color: '#6366F1',
+                                            color: '#1967B2',
                                             textTransform: 'none',
                                             fontWeight: 600,
                                             py: 1.5,
@@ -390,8 +390,8 @@ const FileResultCard = ({
                                         disabled={isSaving}
                                         sx={{
                                             textTransform: 'none',
-                                            bgcolor: '#6366F1',
-                                            '&:hover': { bgcolor: '#4F46E5' }
+                                            bgcolor: '#1967B2',
+                                            '&:hover': { bgcolor: '#0E4378' }
                                         }}
                                     >
                                         {isSaving ? 'Saving...' : (isVerificator ? 'Save This' : 'Submit for Review')}
@@ -577,9 +577,9 @@ const UploadPhase = ({
                         {/* Upload Area with Drag & Drop */}
                         <Box
                             sx={{
-                                border: isDragging ? '2px dashed #6366F1' : '2px dashed #E5E7EB',
+                                border: isDragging ? '2px dashed #1967B2' : '2px dashed #E5E7EB',
                                 borderRadius: 3,
-                                bgcolor: isDragging ? '#EEF2FF' : '#F9FAFB',
+                                bgcolor: isDragging ? '#E1EFFA' : '#F9FAFB',
                                 minHeight: 200,
                                 display: 'flex',
                                 flexDirection: 'column',
@@ -588,10 +588,10 @@ const UploadPhase = ({
                                 cursor: 'pointer',
                                 transition: 'all 0.2s',
                                 transform: isDragging ? 'scale(1.01)' : 'scale(1)',
-                                boxShadow: isDragging ? '0 0 0 4px rgba(99, 102, 241, 0.1)' : 'none',
+                                boxShadow: isDragging ? '0 0 0 4px rgba(25, 103, 178, 0.1)' : 'none',
                                 '&:hover': {
-                                    borderColor: '#6366F1',
-                                    bgcolor: '#EEF2FF'
+                                    borderColor: '#1967B2',
+                                    bgcolor: '#E1EFFA'
                                 }
                             }}
                             onClick={() => fileInputRef.current.click()}
@@ -610,14 +610,14 @@ const UploadPhase = ({
                             />
                             <Box sx={{
                                 width: 64, height: 64, borderRadius: '50%',
-                                bgcolor: isDragging ? '#4F46E5' : '#6366F1',
+                                bgcolor: isDragging ? '#0E4378' : '#1967B2',
                                 display: 'flex', alignItems: 'center', justifyContent: 'center', mb: 2,
-                                boxShadow: '0 4px 6px -1px rgba(99, 102, 241, 0.4)',
+                                boxShadow: '0 4px 6px -1px rgba(25, 103, 178, 0.4)',
                                 transition: 'all 0.2s'
                             }}>
                                 <CloudUploadIcon sx={{ fontSize: 32, color: 'white' }} />
                             </Box>
-                            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: isDragging ? '#4F46E5' : '#374151', mb: 0.5 }}>
+                            <Typography sx={{ fontSize: '16px', fontWeight: 600, color: isDragging ? '#0E4378' : '#374151', mb: 0.5 }}>
                                 {isDragging ? 'Release to upload files' : 'Drop your documents here or click to browse'}
                             </Typography>
                             <Typography sx={{ fontSize: '13px', color: '#9CA3AF' }}>
@@ -816,7 +816,7 @@ const UploadPhase = ({
                             >
                                 <FormControlLabel
                                     value="template"
-                                    control={<Radio sx={{ color: '#6366F1', '&.Mui-checked': { color: '#6366F1' } }} />}
+                                    control={<Radio sx={{ color: '#1967B2', '&.Mui-checked': { color: '#1967B2' } }} />}
                                     label={<Box><Typography sx={{ fontWeight: 600, fontSize: '14px' }}>Template Mode</Typography><Typography sx={{ fontSize: '12px', color: '#6B7280' }}>Extract specific fields like KTP, Invoice, SIM.</Typography></Box>}
                                 />
                                 <FormControlLabel
@@ -889,14 +889,14 @@ const UploadPhase = ({
                         disabled={selectedFiles.length === 0 || isProcessing}
                         startIcon={isProcessing ? <CircularProgress size={20} color="inherit" /> : <AutoAwesomeIcon />}
                         sx={{
-                            bgcolor: '#6366F1',
+                            bgcolor: '#1967B2',
                             py: 1.5, px: 4,
                             textTransform: 'none',
                             fontSize: '15px',
                             fontWeight: 600,
                             borderRadius: 2,
-                            boxShadow: '0 4px 6px -1px rgba(99, 102, 241, 0.4)',
-                            '&:hover': { bgcolor: '#4F46E5' }
+                            boxShadow: '0 4px 6px -1px rgba(25, 103, 178, 0.4)',
+                            '&:hover': { bgcolor: '#0E4378' }
                         }}
                     >
                         {isProcessing ? 'Processing...' : `Process ${selectedFiles.length || ''} File${selectedFiles.length > 1 ? 's' : ''} with AI`}
@@ -1426,7 +1426,7 @@ function DocumentUploadPage({ user: userProp }) {
                                 <Card elevation={0} sx={{ border: '1px solid #E5E7EB', borderRadius: 3, mb: 3 }}>
                                     <CardContent sx={{ p: 3 }}>
                                         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, mb: 2 }}>
-                                            <CircularProgress size={24} sx={{ color: '#6366F1' }} />
+                                            <CircularProgress size={24} sx={{ color: '#1967B2' }} />
                                             <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#374151' }}>
                                                 Processing files with AI...
                                             </Typography>
@@ -1438,7 +1438,7 @@ function DocumentUploadPage({ user: userProp }) {
                                                 height: 8,
                                                 borderRadius: 4,
                                                 bgcolor: '#E5E7EB',
-                                                '& .MuiLinearProgress-bar': { bgcolor: '#6366F1' }
+                                                '& .MuiLinearProgress-bar': { bgcolor: '#1967B2' }
                                             }}
                                         />
                                     </CardContent>
@@ -1510,11 +1510,11 @@ function DocumentUploadPage({ user: userProp }) {
                         variant="contained"
                         startIcon={<SaveIcon />}
                         sx={{
-                            bgcolor: '#6366F1',
+                            bgcolor: '#1967B2',
                             borderRadius: 2,
                             textTransform: 'none',
                             fontWeight: 600,
-                            '&:hover': { bgcolor: '#4F46E5' }
+                            '&:hover': { bgcolor: '#0E4378' }
                         }}
                     >
                         Save
@@ -1556,7 +1556,7 @@ function DocumentUploadPage({ user: userProp }) {
                                             <Typography noWrap sx={{ fontSize: '13px', fontWeight: 500 }}>{dup.uploadedFileName}</Typography>
                                         </TableCell>
                                         <TableCell sx={{ fontSize: '13px', maxWidth: 180 }}>
-                                            <Typography noWrap sx={{ fontSize: '13px', color: '#6366F1', fontWeight: 500 }}>{dup.existingFileName}</Typography>
+                                            <Typography noWrap sx={{ fontSize: '13px', color: '#1967B2', fontWeight: 500 }}>{dup.existingFileName}</Typography>
                                         </TableCell>
                                         <TableCell>
                                             <Chip label={dup.existingDocumentType} size="small" sx={{ fontSize: '11px', height: 22 }} />

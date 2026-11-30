@@ -14,8 +14,8 @@ import {
 import { getSystemConfig, updateSystemConfig } from '../../services/adminService';
 
 const CONFIG_META = {
-    max_upload_size: { label: 'Max Upload Size', icon: <UploadIcon />, suffix: 'MB', color: '#6366F1', type: 'number', help: 'Leave empty for default' },
-    allowed_file_types: { label: 'Allowed File Types', icon: <FileIcon />, suffix: '', color: '#8B5CF6', type: 'text' },
+    max_upload_size: { label: 'Max Upload Size', icon: <UploadIcon />, suffix: 'MB', color: '#1967B2', type: 'number', help: 'Leave empty for default' },
+    allowed_file_types: { label: 'Allowed File Types', icon: <FileIcon />, suffix: '', color: '#0284C7', type: 'text' },
     max_scans_per_day: { label: 'Max Scans Per Day', icon: <SpeedIcon />, suffix: 'scans', color: '#EC4899', type: 'number', help: '(Leave empty for Unlimited)' },
     auto_delete_unsaved_days: { label: 'Auto-Delete Unsaved After', icon: <ScheduleIcon />, suffix: 'days', color: '#F59E0B', type: 'number' },
     maintenance_mode: { label: 'Maintenance Mode', icon: <BuildIcon />, suffix: '', color: '#EF4444', type: 'boolean' }
@@ -145,7 +145,7 @@ const SystemSettings = () => {
                     <Box sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', mt: 1.5 }}>
                         {value.split(',').filter(Boolean).map(item => (
                             <Chip key={item} label={`.${item.trim()}`} size="small"
-                                sx={{ bgcolor: '#EDE9FE', color: '#7C3AED', fontWeight: 500, fontSize: '11px', height: 22 }} />
+                                sx={{ bgcolor: '#E1EFFA', color: '#1967B2', fontWeight: 500, fontSize: '11px', height: 22 }} />
                         ))}
                     </Box>
                 )}
@@ -166,8 +166,8 @@ const SystemSettings = () => {
                         borderRadius: 1.5,
                         textTransform: 'none',
                         fontWeight: 600,
-                        bgcolor: '#7C3AED',
-                        '&:hover': { bgcolor: '#6D28D9' }
+                        bgcolor: '#1967B2',
+                        '&:hover': { bgcolor: '#0E4378' }
                     }}
                 >
                     {saving ? 'Saving...' : 'Save Changes'}

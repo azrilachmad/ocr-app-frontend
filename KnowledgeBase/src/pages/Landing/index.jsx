@@ -44,17 +44,17 @@ const Landing = () => {
     };
 
     const features = [
-        { icon: <KBIcon sx={{ fontSize: 36 }} />, title: 'Knowledge Articles', desc: 'Akses pustaka pengetahuan organisasi dengan kategori topik terstruktur, artikel, dan konten wiki yang selalu terupdate.', color: '#6366F1' },
+        { icon: <KBIcon sx={{ fontSize: 36 }} />, title: 'Knowledge Articles', desc: 'Akses pustaka pengetahuan organisasi dengan kategori topik terstruktur, artikel, dan konten wiki yang selalu terupdate.', color: '#1967B2' },
         { icon: <FolderIcon sx={{ fontSize: 36 }} />, title: 'File Directory', desc: 'Telusuri dan unduh dokumen asli — laporan PDF, spreadsheet, policy, dan file-file penting dari satu tempat.', color: '#0EA5E9' },
-        { icon: <AIIcon sx={{ fontSize: 36 }} />, title: 'AI Analytics', desc: 'Tanya apa saja dan dapatkan insight dari seluruh basis data menggunakan AI yang memahami konteks dokumen Anda.', color: '#8B5CF6' },
+        { icon: <AIIcon sx={{ fontSize: 36 }} />, title: 'AI Analytics', desc: 'Tanya apa saja dan dapatkan insight dari seluruh basis data menggunakan AI yang memahami konteks dokumen Anda.', color: '#0284C7' },
         { icon: <SearchIcon sx={{ fontSize: 36 }} />, title: 'Smart Search', desc: 'Pencarian cerdas lintas artikel, file, dan data OCR. Temukan informasi dalam hitungan detik.', color: '#10B981' },
     ];
 
     const stats = [
-        { number: '12,500+', label: 'Artefak Tercatat', icon: <MuseumIcon /> },
-        { number: '8,400+', label: 'Dokumen Digital', icon: <DocIcon /> },
-        { number: '45,000+', label: 'Arsip Foto', icon: <CloudIcon /> },
-        { number: '340+', label: 'Situs Budaya', icon: <TrendIcon /> },
+        { number: '15,000+', label: 'Dokumen Terarsip', icon: <DocIcon /> },
+        { number: '99.8%', label: 'Akurasi Ekstraksi', icon: <TrendIcon /> },
+        { number: '45,000+', label: 'Halaman Terproses', icon: <CloudIcon /> },
+        { number: '24/7', label: 'AI Retrieval Ready', icon: <AIIcon /> },
     ];
 
     const capabilities = [
@@ -84,19 +84,18 @@ const Landing = () => {
             }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: 1200, mx: 'auto' }}>
                     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                        <Box sx={{
-                            width: 40, height: 40, borderRadius: 2,
-                            background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center'
-                        }}>
-                            <KBIcon sx={{ fontSize: 22, color: 'white' }} />
-                        </Box>
+                        <Box
+                            component="img"
+                            src="/logo.png"
+                            alt="Synchro Knowledge Base Logo"
+                            sx={{ width: 40, height: 40, borderRadius: 1.5, objectFit: 'contain' }}
+                        />
                         <Box>
                             <Typography sx={{ fontSize: '16px', fontWeight: 700, color: 'white', lineHeight: 1.2 }}>
-                                IHA Knowledge Base
+                                Synchro Knowledge Base
                             </Typography>
-                            <Typography sx={{ fontSize: '10px', color: '#64748B', letterSpacing: '1px', textTransform: 'uppercase' }}>
-                                Indonesian Heritage Agency
+                            <Typography sx={{ fontSize: '10px', color: '#94A3B8', letterSpacing: '1px', textTransform: 'uppercase' }}>
+                                Document & Knowledge Platform
                             </Typography>
                         </Box>
                     </Box>
@@ -111,9 +110,9 @@ const Landing = () => {
                             Kapabilitas
                         </Typography>
                         <Button variant="contained" onClick={() => setShowLogin(true)} sx={{
-                            background: 'linear-gradient(135deg, #4F46E5, #6366F1)', fontSize: '13px',
+                            background: 'linear-gradient(135deg, #0E4378, #1967B2)', fontSize: '13px',
                             px: 3, py: 0.8, borderRadius: 2, fontWeight: 600,
-                            '&:hover': { boxShadow: '0 4px 20px rgba(99,102,241,0.4)' }
+                            '&:hover': { boxShadow: '0 4px 20px rgba(25,103,178,0.4)' }
                         }}>
                             Sign In
                         </Button>
@@ -127,13 +126,13 @@ const Landing = () => {
                 textAlign: 'center', px: 4, pt: 10, position: 'relative'
             }}>
                 {/* Background decorations */}
-                <Box sx={{ position: 'absolute', top: '10%', left: '5%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(79,70,229,0.08) 0%, transparent 70%)' }} />
-                <Box sx={{ position: 'absolute', bottom: '10%', right: '5%', width: 350, height: 350, borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%)' }} />
-                <Box sx={{ position: 'absolute', top: '30%', right: '20%', width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(139,92,246,0.06) 0%, transparent 70%)' }} />
+                <Box sx={{ position: 'absolute', top: '10%', left: '5%', width: 400, height: 400, borderRadius: '50%', background: 'radial-gradient(circle, rgba(25,103,178,0.12) 0%, transparent 70%)' }} />
+                <Box sx={{ position: 'absolute', bottom: '10%', right: '5%', width: 350, height: 350, borderRadius: '50%', background: 'radial-gradient(circle, rgba(2,132,199,0.08) 0%, transparent 70%)' }} />
+                <Box sx={{ position: 'absolute', top: '30%', right: '20%', width: 200, height: 200, borderRadius: '50%', background: 'radial-gradient(circle, rgba(14,67,120,0.08) 0%, transparent 70%)' }} />
 
                 <Box sx={{ maxWidth: 800, position: 'relative', zIndex: 1 }} className="fade-in-up">
                     <Typography sx={{
-                        fontSize: '13px', fontWeight: 600, color: '#6366F1', letterSpacing: '3px',
+                        fontSize: '13px', fontWeight: 600, color: '#1967B2', letterSpacing: '3px',
                         textTransform: 'uppercase', mb: 3
                     }}>
                         Platform Manajemen Pengetahuan
@@ -144,12 +143,12 @@ const Landing = () => {
                     }}>
                         Pusat Pengetahuan{' '}
                         <Box component="span" sx={{
-                            background: 'linear-gradient(135deg, #6366F1, #0EA5E9)',
+                            background: 'linear-gradient(135deg, #1967B2, #0284C7)',
                             WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
                         }}>
-                            Warisan Budaya
+                            Arsip & Dokumen
                         </Box>
-                        {' '}Indonesia
+                        {' '}Organisasi
                     </Typography>
                     <Typography sx={{
                         fontSize: { xs: '16px', md: '18px' }, color: '#94A3B8', maxWidth: 600, mx: 'auto',
@@ -163,9 +162,9 @@ const Landing = () => {
                             onClick={() => setShowLogin(true)}
                             sx={{
                                 px: 4, py: 1.5, borderRadius: 2, fontSize: '15px', fontWeight: 600,
-                                background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                                boxShadow: '0 4px 20px rgba(79,70,229,0.4)',
-                                '&:hover': { boxShadow: '0 8px 30px rgba(79,70,229,0.5)', transform: 'translateY(-2px)' },
+                                background: 'linear-gradient(135deg, #0E4378, #1967B2)',
+                                boxShadow: '0 4px 20px rgba(25,103,178,0.4)',
+                                '&:hover': { boxShadow: '0 8px 30px rgba(25,103,178,0.5)', transform: 'translateY(-2px)' },
                                 transition: 'all 0.3s'
                             }}>
                             Mulai Sekarang
@@ -175,7 +174,7 @@ const Landing = () => {
                             sx={{
                                 px: 4, py: 1.5, borderRadius: 2, fontSize: '15px', fontWeight: 600,
                                 borderColor: 'rgba(255,255,255,0.15)', color: '#CBD5E1',
-                                '&:hover': { borderColor: '#6366F1', color: 'white', bgcolor: 'rgba(99,102,241,0.05)' }
+                                '&:hover': { borderColor: '#1967B2', color: 'white', bgcolor: 'rgba(25,103,178,0.08)' }
                             }}>
                             Pelajari Lebih
                         </Button>
@@ -196,7 +195,7 @@ const Landing = () => {
                 }}>
                     {stats.map((s, i) => (
                         <Box key={i} sx={{ textAlign: 'center' }} className="fade-in-up" style={{ animationDelay: `${i * 0.1}s` }}>
-                            <Box sx={{ color: '#6366F1', mb: 1 }}>{s.icon}</Box>
+                            <Box sx={{ color: '#1967B2', mb: 1 }}>{s.icon}</Box>
                             <Typography sx={{ fontSize: '32px', fontWeight: 800, color: 'white', lineHeight: 1 }}>
                                 {s.number}
                             </Typography>
@@ -210,7 +209,7 @@ const Landing = () => {
             <Box id="features" sx={{ py: 10, px: 4 }}>
                 <Box sx={{ maxWidth: 1100, mx: 'auto' }}>
                     <Box sx={{ textAlign: 'center', mb: 6 }}>
-                        <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#6366F1', letterSpacing: '2px', textTransform: 'uppercase', mb: 1.5 }}>
+                        <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#1967B2', letterSpacing: '2px', textTransform: 'uppercase', mb: 1.5 }}>
                             Fitur Utama
                         </Typography>
                         <Typography sx={{ fontSize: '32px', fontWeight: 800, color: 'white', mb: 1.5 }}>
@@ -281,9 +280,9 @@ const Landing = () => {
                             }}>
                                 <Box sx={{
                                     width: 64, height: 64, borderRadius: '50%', mx: 'auto', mb: 2,
-                                    background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
+                                    background: 'linear-gradient(135deg, #0E4378, #1967B2)',
                                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                    boxShadow: '0 4px 20px rgba(99,102,241,0.3)',
+                                    boxShadow: '0 4px 20px rgba(25,103,178,0.3)',
                                     position: 'relative', zIndex: 1
                                 }}>
                                     <Typography sx={{ fontSize: '20px', fontWeight: 800, color: 'white' }}>
@@ -293,7 +292,7 @@ const Landing = () => {
                                 {i < 3 && (
                                     <Box sx={{
                                         position: 'absolute', top: 32, left: '60%', width: '80%', height: '2px',
-                                        background: 'linear-gradient(90deg, rgba(99,102,241,0.3), transparent)',
+                                        background: 'linear-gradient(90deg, rgba(25,103,178,0.3), transparent)',
                                         display: { xs: 'none', md: 'block' }
                                     }} />
                                 )}
@@ -313,7 +312,7 @@ const Landing = () => {
             <Box id="capabilities" sx={{ py: 10, px: 4 }}>
                 <Box sx={{ maxWidth: 1100, mx: 'auto' }}>
                     <Box sx={{ textAlign: 'center', mb: 6 }}>
-                        <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#8B5CF6', letterSpacing: '2px', textTransform: 'uppercase', mb: 1.5 }}>
+                        <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#1967B2', letterSpacing: '2px', textTransform: 'uppercase', mb: 1.5 }}>
                             Kapabilitas
                         </Typography>
                         <Typography sx={{ fontSize: '32px', fontWeight: 800, color: 'white', mb: 1.5 }}>
@@ -348,12 +347,12 @@ const Landing = () => {
             <Box sx={{ py: 10, px: 4 }}>
                 <Box sx={{
                     maxWidth: 800, mx: 'auto', textAlign: 'center', p: 6, borderRadius: 4,
-                    background: 'linear-gradient(135deg, rgba(79,70,229,0.15) 0%, rgba(139,92,246,0.1) 100%)',
-                    border: '1px solid rgba(99,102,241,0.15)',
+                    background: 'linear-gradient(135deg, rgba(14,67,120,0.2) 0%, rgba(25,103,178,0.15) 100%)',
+                    border: '1px solid rgba(25,103,178,0.25)',
                     position: 'relative', overflow: 'hidden'
                 }}>
-                    <Box sx={{ position: 'absolute', top: -60, right: -60, width: 200, height: 200, borderRadius: '50%', background: 'rgba(99,102,241,0.08)' }} />
-                    <Box sx={{ position: 'absolute', bottom: -40, left: -40, width: 150, height: 150, borderRadius: '50%', background: 'rgba(14,165,233,0.06)' }} />
+                    <Box sx={{ position: 'absolute', top: -60, right: -60, width: 200, height: 200, borderRadius: '50%', background: 'rgba(25,103,178,0.08)' }} />
+                    <Box sx={{ position: 'absolute', bottom: -40, left: -40, width: 150, height: 150, borderRadius: '50%', background: 'rgba(2,132,199,0.06)' }} />
                     <Box sx={{ position: 'relative', zIndex: 1 }}>
                         <Typography sx={{ fontSize: '28px', fontWeight: 800, color: 'white', mb: 1.5 }}>
                             Siap Memulai?
@@ -365,9 +364,9 @@ const Landing = () => {
                             onClick={() => setShowLogin(true)}
                             sx={{
                                 px: 5, py: 1.5, fontSize: '16px', fontWeight: 700, borderRadius: 2,
-                                background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                                boxShadow: '0 4px 20px rgba(99,102,241,0.4)',
-                                '&:hover': { boxShadow: '0 8px 30px rgba(99,102,241,0.5)' }
+                                background: 'linear-gradient(135deg, #0E4378, #1967B2)',
+                                boxShadow: '0 4px 20px rgba(25,103,178,0.4)',
+                                '&:hover': { boxShadow: '0 8px 30px rgba(25,103,178,0.5)' }
                             }}>
                             Sign In ke Platform
                         </Button>
@@ -381,7 +380,7 @@ const Landing = () => {
                 borderTop: '1px solid rgba(255,255,255,0.05)'
             }}>
                 <Typography sx={{ fontSize: '12px', color: '#64748B' }}>
-                    © Synchro 2017 – 2026 | Indonesian Heritage Agency Knowledge Base Platform
+                    © Synchro 2017 – 2026 | Synchro Knowledge Base Platform
                 </Typography>
                 <Typography sx={{ fontSize: '11px', color: '#475569', mt: 0.5 }}>
                     Powered by Synchro Scan — AI Document Processing & Knowledge Management
@@ -406,13 +405,12 @@ const Landing = () => {
                         animation: 'fadeInUp 0.3s ease-out'
                     }}>
                         <Box sx={{ textAlign: 'center', mb: 4 }}>
-                            <Box sx={{
-                                width: 56, height: 56, borderRadius: 2, mx: 'auto', mb: 2,
-                                background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                                display: 'flex', alignItems: 'center', justifyContent: 'center'
-                            }}>
-                                <KBIcon sx={{ fontSize: 28, color: 'white' }} />
-                            </Box>
+                            <Box
+                                component="img"
+                                src="/logo.png"
+                                alt="Synchro Knowledge Base Logo"
+                                sx={{ width: 56, height: 56, borderRadius: 2, mx: 'auto', mb: 2, objectFit: 'contain' }}
+                            />
                             <Typography sx={{ fontSize: '24px', fontWeight: 700, color: '#0F172A' }}>Welcome Back</Typography>
                             <Typography sx={{ fontSize: '14px', color: '#64748B', mt: 0.5 }}>Sign in to access knowledge base</Typography>
                         </Box>
@@ -444,9 +442,9 @@ const Landing = () => {
                                 type="submit" fullWidth variant="contained" size="large" disabled={loading}
                                 sx={{
                                     py: 1.5, borderRadius: 2, fontSize: '15px',
-                                    background: 'linear-gradient(135deg, #4F46E5, #6366F1)',
-                                    boxShadow: '0 4px 14px rgba(79,70,229,0.4)',
-                                    '&:hover': { boxShadow: '0 6px 20px rgba(79,70,229,0.5)' }
+                                    background: 'linear-gradient(135deg, #0E4378, #1967B2)',
+                                    boxShadow: '0 4px 14px rgba(25,103,178,0.4)',
+                                    '&:hover': { boxShadow: '0 6px 20px rgba(25,103,178,0.5)' }
                                 }}
                             >
                                 {loading ? <CircularProgress size={22} sx={{ color: 'white' }} /> : 'Sign In'}

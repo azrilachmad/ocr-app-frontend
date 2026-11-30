@@ -340,7 +340,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                                             startIcon={isSaving ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
                                             onClick={handleSave}
                                             disabled={isSaving}
-                                            sx={{ textTransform: 'none', bgcolor: '#6366F1', '&:hover': { bgcolor: '#4F46E5' } }}
+                                            sx={{ textTransform: 'none', bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' } }}
                                         >
                                             {isSaving ? 'Saving...' : 'Save Changes'}
                                         </Button>
@@ -510,7 +510,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                                     fullWidth
                                     variant="contained"
                                     startIcon={<DownloadIcon />}
-                                    sx={{ bgcolor: '#6366F1', textTransform: 'none', mb: 1.5, '&:hover': { bgcolor: '#4F46E5' } }}
+                                    sx={{ bgcolor: '#1967B2', textTransform: 'none', mb: 1.5, '&:hover': { bgcolor: '#0E4378' } }}
                                     href={document.filePath ? getImageUrl(document.filePath) : '#'}
                                     target="_blank"
                                     disabled={!document.filePath}
@@ -752,7 +752,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                         startIcon={<DownloadIcon />}
                         href={document?.filePath ? getImageUrl(document?.filePath) : '#'}
                         target="_blank"
-                        sx={{ bgcolor: '#6366F1', textTransform: 'none', '&:hover': { bgcolor: '#4F46E5' } }}
+                        sx={{ bgcolor: '#1967B2', textTransform: 'none', '&:hover': { bgcolor: '#0E4378' } }}
                     >
                         Download Original
                     </Button>

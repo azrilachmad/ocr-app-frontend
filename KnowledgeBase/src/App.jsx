@@ -16,8 +16,8 @@ const theme = createTheme({
     fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
   },
   palette: {
-    primary: { main: '#4F46E5', light: '#6366F1', dark: '#3730A3' },
-    secondary: { main: '#0EA5E9' },
+    primary: { main: '#1967B2', light: '#328CDE', dark: '#0E4378' },
+    secondary: { main: '#0284C7' },
   },
   shape: { borderRadius: 12 },
   components: {

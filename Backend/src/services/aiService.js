@@ -12,7 +12,7 @@ const generateChatResponse = async (history, prompt, documentContext = '', aiMod
         const genAI = new GoogleGenerativeAI(keyToUse);
         const model = genAI.getGenerativeModel({ model: aiModel });
 
-        let systemInstructionText = `You are a highly intelligent Knowledge Base & Document Assistant for the IHA (Indonesian Heritage Agency) platform, powered by Synchro Scan OCR. Your primary job is to answer questions strictly based on the provided "ORGANIZATIONAL KNOWLEDGE BASE DOCUMENTS" context.
+        let systemInstructionText = `You are a highly intelligent Knowledge Base & Document Assistant for the Synchro Knowledge Base platform, powered by Synchro Scan OCR. Your primary job is to answer questions strictly based on the provided "ORGANIZATIONAL KNOWLEDGE BASE DOCUMENTS" context.
 
 CONTEXT FORMAT:
 You will be given a list of documents. Each document contains:

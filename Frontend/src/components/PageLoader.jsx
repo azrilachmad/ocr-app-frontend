@@ -18,7 +18,7 @@ const PageLoader = () => {
                 size={40}
                 thickness={4}
                 sx={{
-                    color: '#6366F1',
+                    color: '#1967B2',
                     animationDuration: '750ms'
                 }}
             />
