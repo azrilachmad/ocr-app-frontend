@@ -46,7 +46,7 @@ services:
       COOKIE_DOMAIN: ${COOKIE_DOMAIN:-.synchro.co.id}
       UPLOAD_PATH: ./uploads
       MAX_FILE_SIZE: 52428800
-      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost,http://localhost:3000}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://internal-ocr-ai.synchro.co.id,https://internal-kb.synchro.co.id,http://localhost,http://localhost:3000}
       REDIS_HOST: redis
       REDIS_PORT: 6379
       QUEUE_CONCURRENCY: ${QUEUE_CONCURRENCY:-3}
