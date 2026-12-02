@@ -2,7 +2,7 @@ const jwt = require('jsonwebtoken');
 const { User, Document, Settings, SystemConfig, ActivityLog } = require('../models');
 const { Op, fn, col } = require('sequelize');
 const bcrypt = require('bcryptjs');
-const { COOKIE_OPTIONS, getClearCookieOptions } = require('../config/cookieConfig');
+const { COOKIE_OPTIONS, COOKIE_NAME, ADMIN_COOKIE_NAME, getClearCookieOptions } = require('../config/cookieConfig');
 const { logFromController } = require('../middleware/activityLogger');
 
 /**
@@ -948,9 +948,9 @@ const impersonateUser = async (req, res, next) => {
         }
 
         // Backup current admin token to admin_token cookie
-        const currentToken = req.cookies?.token;
+        const currentToken = req.cookies?.[COOKIE_NAME];
         if (currentToken) {
-            res.cookie('admin_token', currentToken, COOKIE_OPTIONS);
+            res.cookie(ADMIN_COOKIE_NAME, currentToken, COOKIE_OPTIONS);
         }
 
         // Generate impersonation token with impersonatorId embedded
@@ -961,7 +961,7 @@ const impersonateUser = async (req, res, next) => {
         );
 
         // Set impersonation token as the active token
-        res.cookie('token', impersonationToken, {
+        res.cookie(COOKIE_NAME, impersonationToken, {
             ...COOKIE_OPTIONS,
             maxAge: 2 * 60 * 60 * 1000 // 2 hours
         });
@@ -1014,7 +1014,7 @@ const stopImpersonate = async (req, res, next) => {
         });
 
         // Restore admin token from admin_token cookie
-        const adminToken = req.cookies?.admin_token;
+        const adminToken = req.cookies?.[ADMIN_COOKIE_NAME];
 
         if (!adminToken) {
             // Fallback: generate fresh token for the impersonator
@@ -1031,8 +1031,8 @@ const stopImpersonate = async (req, res, next) => {
                 process.env.JWT_SECRET,
                 { expiresIn: '24h' }
             );
-            res.cookie('token', freshToken, COOKIE_OPTIONS);
-            res.clearCookie('admin_token', getClearCookieOptions());
+            res.cookie(COOKIE_NAME, freshToken, COOKIE_OPTIONS);
+            res.clearCookie(ADMIN_COOKIE_NAME, getClearCookieOptions());
 
             return res.json({
                 success: true,
@@ -1044,8 +1044,8 @@ const stopImpersonate = async (req, res, next) => {
         }
 
         // Restore the backup admin token
-        res.cookie('token', adminToken, COOKIE_OPTIONS);
-        res.clearCookie('admin_token', getClearCookieOptions());
+        res.cookie(COOKIE_NAME, adminToken, COOKIE_OPTIONS);
+        res.clearCookie(ADMIN_COOKIE_NAME, getClearCookieOptions());
 
         // Verify and decode admin token to return admin user data
         try {

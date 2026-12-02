@@ -1,5 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
+const { COOKIE_NAME } = require('../config/cookieConfig');
 
 /**
  * Middleware to verify JWT token from cookie and attach user to request
@@ -7,7 +8,7 @@ const { User } = require('../models');
 const authenticate = async (req, res, next) => {
     try {
         // Get token from cookie first, then from header as fallback
-        let token = req.cookies?.token;
+        let token = req.cookies?.[COOKIE_NAME];
 
         // Fallback to Authorization header (for API clients)
         if (!token) {
@@ -122,7 +123,7 @@ const isActiveUser = (req, res, next) => {
  */
 const optionalAuth = async (req, res, next) => {
     try {
-        let token = req.cookies?.token;
+        let token = req.cookies?.[COOKIE_NAME];
 
         if (!token) {
             const authHeader = req.headers.authorization;

@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { User, Settings, DocumentType } = require('../models');
-const { COOKIE_OPTIONS, getClearCookieOptions } = require('../config/cookieConfig');
+const { COOKIE_OPTIONS, COOKIE_NAME, ADMIN_COOKIE_NAME, getClearCookieOptions } = require('../config/cookieConfig');
 const { logFromController } = require('../middleware/activityLogger');
 
 /**
@@ -77,7 +77,7 @@ const login = async (req, res, next) => {
         }
 
         // Set HTTP-only cookie
-        res.cookie('token', token, cookieOptions);
+        res.cookie(COOKIE_NAME, token, cookieOptions);
 
         // Log login event (fire-and-forget)
         logFromController(req, 'LOGIN', 'auth', {
@@ -189,7 +189,7 @@ const register = async (req, res, next) => {
         const token = generateToken(user.id);
 
         // Set HTTP-only cookie
-        res.cookie('token', token, COOKIE_OPTIONS);
+        res.cookie(COOKIE_NAME, token, COOKIE_OPTIONS);
 
         // Log register event (fire-and-forget)
         logFromController(req, 'REGISTER', 'auth', {
@@ -247,9 +247,9 @@ const logout = async (req, res, next) => {
         logFromController(req, 'LOGOUT', 'auth');
 
         const clearOpts = getClearCookieOptions();
-        res.clearCookie('token', clearOpts);
+        res.clearCookie(COOKIE_NAME, clearOpts);
         // Also clear admin_token if exists (from impersonation)
-        res.clearCookie('admin_token', clearOpts);
+        res.clearCookie(ADMIN_COOKIE_NAME, clearOpts);
 
         res.json({
             success: true,
