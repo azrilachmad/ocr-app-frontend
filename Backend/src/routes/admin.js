@@ -40,6 +40,7 @@ router.delete('/users/:id', adminController.deleteUser);
 
 // Activity log
 router.get('/activity', adminController.getActivityLog);
+router.get('/activity/export', adminController.exportActivityLog);
 
 // Document management
 router.get('/documents', adminController.getDocuments);
@@ -51,5 +52,6 @@ router.put('/system-config', adminController.updateSystemConfig);
 
 // Scan statistics
 router.get('/scan-statistics', adminController.getScanStatistics);
+router.get('/scan-statistics/export', adminController.exportScanStatistics);
 
 module.exports = router;

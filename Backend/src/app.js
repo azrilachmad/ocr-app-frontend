@@ -143,6 +143,15 @@ app.use('/kb-files', express.static(path.join(__dirname, '../kb-files'), {
     index: false
 }));
 
+// Prevent browsers and CDNs (e.g. Cloudflare) from caching dynamic API responses
+app.use('/api', (req, res, next) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+    res.set('Pragma', 'no-cache');
+    res.set('Expires', '0');
+    res.set('Surrogate-Control', 'no-store');
+    next();
+});
+
 // Health check (no rate limiting)
 app.get('/api/health', (req, res) => {
     res.json({

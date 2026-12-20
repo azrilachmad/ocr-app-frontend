@@ -74,6 +74,26 @@ export const getActivityLog = async (params = {}) => {
 };
 
 /**
+ * Export activity log to CSV or Excel (.xlsx)
+ */
+export const exportActivityLog = async (params = {}) => {
+    const format = params.format || 'csv';
+    const response = await api.get('/admin/activity/export', {
+        params,
+        responseType: 'blob'
+    });
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    const stamp = new Date().toISOString().slice(0, 10);
+    link.setAttribute('download', `activity-log-${stamp}.${format}`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+};
+
+/**
  * Get all documents (admin)
  */
 export const getAdminDocuments = async (params = {}) => {
@@ -111,6 +131,26 @@ export const updateSystemConfig = async (configData) => {
 export const getScanStatistics = async (params = {}) => {
     const response = await api.get('/admin/scan-statistics', { params });
     return response.data;
+};
+
+/**
+ * Export scan statistics to CSV or Excel (.xlsx)
+ */
+export const exportScanStatistics = async (params = {}) => {
+    const format = params.format || 'xlsx';
+    const response = await api.get('/admin/scan-statistics/export', {
+        params,
+        responseType: 'blob'
+    });
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    const stamp = new Date().toISOString().slice(0, 10);
+    link.setAttribute('download', `scan-statistics-${stamp}.${format}`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
 };
 
 // --- User Document Type Management ---

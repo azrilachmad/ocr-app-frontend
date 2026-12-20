@@ -2,15 +2,16 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
     Box, Typography, Paper, Skeleton, TextField, Avatar,
     Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
-    Chip, LinearProgress
+    Chip, LinearProgress, Button
 } from '@mui/material';
 import {
     TrendingUp as TrendIcon,
     CalendarToday as CalendarIcon,
     Speed as SpeedIcon,
-    BarChart as ChartIcon
+    BarChart as ChartIcon,
+    Download as DownloadIcon
 } from '@mui/icons-material';
-import { getScanStatistics } from '../../services/adminService';
+import { getScanStatistics, exportScanStatistics } from '../../services/adminService';
 
 // --- Extracted Chart Component ---
 const DailyScanChart = ({ dailyScans, daysInRange, formatDate }) => {
@@ -194,6 +195,21 @@ const ScanStatistics = () => {
     const [loading, setLoading] = useState(true);
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
+    const [exporting, setExporting] = useState(false);
+
+    const handleExport = async (format) => {
+        try {
+            setExporting(true);
+            const params = { format };
+            if (startDate) params.startDate = startDate;
+            if (endDate) params.endDate = endDate;
+            await exportScanStatistics(params);
+        } catch (err) {
+            console.error('Failed to export scan statistics:', err);
+        } finally {
+            setExporting(false);
+        }
+    };
 
     useEffect(() => {
         fetchStats();
@@ -252,6 +268,28 @@ const ScanStatistics = () => {
                     }}
                 >
                     Apply Filter
+                </Box>
+                <Box sx={{ display: 'flex', gap: 1, ml: { sm: 'auto' } }}>
+                    <Button
+                        size="small"
+                        variant="outlined"
+                        startIcon={<DownloadIcon />}
+                        disabled={exporting || loading}
+                        onClick={() => handleExport('csv')}
+                        sx={{ textTransform: 'none', borderRadius: 1.5, borderColor: '#D1D5DB', color: '#374151', '&:hover': { borderColor: '#7C3AED', color: '#7C3AED' } }}
+                    >
+                        Export CSV
+                    </Button>
+                    <Button
+                        size="small"
+                        variant="contained"
+                        startIcon={<DownloadIcon />}
+                        disabled={exporting || loading}
+                        onClick={() => handleExport('xlsx')}
+                        sx={{ textTransform: 'none', borderRadius: 1.5, bgcolor: '#7C3AED', '&:hover': { bgcolor: '#6D28D9' } }}
+                    >
+                        Export Excel
+                    </Button>
                 </Box>
             </Paper>
 

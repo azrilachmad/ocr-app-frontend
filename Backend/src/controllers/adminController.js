@@ -1141,6 +1141,274 @@ const getUserApiKey = async (req, res, next) => {
     }
 };
 
+/**
+ * Helper: escape single CSV field
+ */
+const escapeCsv = (val) => {
+    if (val === null || val === undefined) return '';
+    const str = typeof val === 'object' ? JSON.stringify(val) : String(val);
+    if (str.includes(',') || str.includes('"') || str.includes('\n') || str.includes('\r')) {
+        return `"${str.replace(/"/g, '""')}"`;
+    }
+    return str;
+};
+
+/**
+ * GET /api/admin/activity/export
+ * Export filtered activity logs to CSV or Excel (.xlsx)
+ */
+const exportActivityLog = async (req, res, next) => {
+    try {
+        const { action = '', search = '', startDate = '', endDate = '', format = 'csv' } = req.query;
+        const fmt = String(format).toLowerCase();
+        if (!['csv', 'xlsx'].includes(fmt)) {
+            return res.status(400).json({ success: false, message: 'Invalid export format. Use csv or xlsx.' });
+        }
+
+        const where = {};
+        if (action && action !== 'all') where.action = action;
+        if (startDate || endDate) {
+            where.createdAt = {};
+            if (startDate) where.createdAt[Op.gte] = new Date(startDate + 'T00:00:00.000+07:00');
+            if (endDate) where.createdAt[Op.lte] = new Date(endDate + 'T23:59:59.999+07:00');
+        }
+
+        const userWhere = search
+            ? { [Op.or]: [{ name: { [Op.like]: `%${search}%` } }, { email: { [Op.like]: `%${search}%` } }] }
+            : undefined;
+
+        const logs = await ActivityLog.findAll({
+            where,
+            include: [{
+                model: User,
+                as: 'user',
+                attributes: ['id', 'name', 'email', 'role'],
+                where: userWhere
+            }],
+            order: [['createdAt', 'DESC']],
+            limit: 5000
+        });
+
+        const stamp = new Date().toISOString().slice(0, 10);
+
+        if (fmt === 'csv') {
+            const headers = ['Time', 'User Name', 'User Email', 'Role', 'Action', 'Resource', 'Resource ID', 'IP Address', 'Details'];
+            const lines = [headers.join(',')];
+            for (const log of logs) {
+                lines.push([
+                    escapeCsv(log.createdAt ? new Date(log.createdAt).toISOString() : ''),
+                    escapeCsv(log.user?.name || ''),
+                    escapeCsv(log.user?.email || ''),
+                    escapeCsv(log.user?.role || ''),
+                    escapeCsv(log.action || ''),
+                    escapeCsv(log.resource || ''),
+                    escapeCsv(log.resourceId || ''),
+                    escapeCsv(log.ipAddress || ''),
+                    escapeCsv(log.details || '')
+                ].join(','));
+            }
+            res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+            res.setHeader('Content-Disposition', `attachment; filename="activity-log-${stamp}.csv"`);
+            return res.send('\uFEFF' + lines.join('\r\n'));
+        }
+
+        const ExcelJS = require('exceljs');
+        const wb = new ExcelJS.Workbook();
+        const ws = wb.addWorksheet('Activity Log');
+        ws.columns = [
+            { header: 'Time', key: 'time', width: 24 },
+            { header: 'User Name', key: 'userName', width: 22 },
+            { header: 'User Email', key: 'userEmail', width: 28 },
+            { header: 'Role', key: 'role', width: 14 },
+            { header: 'Action', key: 'action', width: 18 },
+            { header: 'Resource', key: 'resource', width: 18 },
+            { header: 'Resource ID', key: 'resourceId', width: 16 },
+            { header: 'IP Address', key: 'ipAddress', width: 18 },
+            { header: 'Details', key: 'details', width: 45 }
+        ];
+        ws.getRow(1).font = { bold: true };
+        for (const log of logs) {
+            ws.addRow({
+                time: log.createdAt ? new Date(log.createdAt).toISOString() : '',
+                userName: log.user?.name || '-',
+                userEmail: log.user?.email || '-',
+                role: log.user?.role || '-',
+                action: log.action || '-',
+                resource: log.resource || '-',
+                resourceId: log.resourceId || '-',
+                ipAddress: log.ipAddress || '-',
+                details: log.details ? (typeof log.details === 'object' ? JSON.stringify(log.details) : String(log.details)) : ''
+            });
+        }
+        const buffer = await wb.xlsx.writeBuffer();
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', `attachment; filename="activity-log-${stamp}.xlsx"`);
+        return res.send(Buffer.from(buffer));
+    } catch (error) {
+        next(error);
+    }
+};
+
+/**
+ * GET /api/admin/scan-statistics/export
+ * Export global scan statistics (summary, daily trend, type breakdown, top users) to CSV or Excel (.xlsx)
+ */
+const exportScanStatistics = async (req, res, next) => {
+    try {
+        const { startDate, endDate, format = 'xlsx' } = req.query;
+        const fmt = String(format).toLowerCase();
+        if (!['csv', 'xlsx'].includes(fmt)) {
+            return res.status(400).json({ success: false, message: 'Invalid export format. Use csv or xlsx.' });
+        }
+
+        const end = endDate ? new Date(endDate + 'T23:59:59.999+07:00') : new Date();
+        const start = startDate
+            ? new Date(startDate + 'T00:00:00.000+07:00')
+            : new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
+
+        const { literal } = require('sequelize');
+        const dailyScans = await Document.findAll({
+            where: { scannedAt: { [Op.between]: [start, end] } },
+            attributes: [
+                [literal("DATE(scanned_at + INTERVAL 7 HOUR)"), 'date'],
+                [fn('COUNT', col('id')), 'total'],
+                [literal("SUM(CASE WHEN status = 'saved' THEN 1 ELSE 0 END)"), 'saved'],
+                [literal("SUM(CASE WHEN status = 'verified' THEN 1 ELSE 0 END)"), 'verified'],
+                [literal("SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END)"), 'failed']
+            ],
+            group: [literal("DATE(scanned_at + INTERVAL 7 HOUR)")],
+            order: [[literal("DATE(scanned_at + INTERVAL 7 HOUR)"), 'ASC']],
+            raw: true
+        });
+
+        const byType = await Document.findAll({
+            attributes: ['documentType', [fn('COUNT', col('id')), 'count']],
+            group: ['documentType'],
+            order: [[fn('COUNT', col('id')), 'DESC']],
+            raw: true
+        });
+        const totalDocs = byType.reduce((sum, t) => sum + parseInt(t.count, 10), 0);
+        const typeBreakdown = byType.map((t) => ({
+            type: t.documentType,
+            count: parseInt(t.count, 10),
+            percentage: totalDocs > 0 ? parseFloat(((parseInt(t.count, 10) / totalDocs) * 100).toFixed(1)) : 0
+        }));
+
+        const topUsers = await Document.findAll({
+            attributes: ['userId', [fn('COUNT', col('Document.id')), 'scanCount']],
+            include: [{ model: User, attributes: ['name', 'email'], as: 'user' }],
+            group: ['userId', 'user.id', 'user.name', 'user.email'],
+            order: [[fn('COUNT', col('Document.id')), 'DESC']],
+            limit: 10,
+            raw: true,
+            nest: true
+        });
+
+        const daysDiff = Math.max(1, Math.ceil((end - start) / (24 * 60 * 60 * 1000)));
+        const totalScansInRange = dailyScans.reduce((sum, d) => sum + parseInt(d.total, 10), 0);
+        const avgPerDay = parseFloat((totalScansInRange / daysDiff).toFixed(1));
+        const stamp = new Date().toISOString().slice(0, 10);
+
+        if (fmt === 'csv') {
+            const lines = [];
+            lines.push('=== SUMMARY ===');
+            lines.push('Metric,Value');
+            lines.push(`Start Date,${escapeCsv(start.toISOString().slice(0, 10))}`);
+            lines.push(`End Date,${escapeCsv(end.toISOString().slice(0, 10))}`);
+            lines.push(`Total Scans (Period),${totalScansInRange}`);
+            lines.push(`Avg Scans / Day,${avgPerDay}`);
+            lines.push(`Days in Range,${daysDiff}`);
+            lines.push('');
+            lines.push('=== DAILY SCAN TREND ===');
+            lines.push('Date,Total,Saved,Verified,Failed');
+            for (const d of dailyScans) {
+                lines.push([escapeCsv(d.date), d.total, d.saved, d.verified, d.failed].join(','));
+            }
+            lines.push('');
+            lines.push('=== DOCUMENT TYPES ===');
+            lines.push('Document Type,Count,Percentage (%)');
+            for (const t of typeBreakdown) {
+                lines.push([escapeCsv(t.type), t.count, t.percentage].join(','));
+            }
+            lines.push('');
+            lines.push('=== TOP USERS ===');
+            lines.push('Rank,Name,Email,Scan Count');
+            topUsers.forEach((u, i) => {
+                lines.push([i + 1, escapeCsv(u.user?.name || '-'), escapeCsv(u.user?.email || '-'), u.scanCount].join(','));
+            });
+            res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+            res.setHeader('Content-Disposition', `attachment; filename="scan-statistics-${stamp}.csv"`);
+            return res.send('\uFEFF' + lines.join('\r\n'));
+        }
+
+        const ExcelJS = require('exceljs');
+        const wb = new ExcelJS.Workbook();
+
+        const wsSum = wb.addWorksheet('Summary');
+        wsSum.columns = [{ header: 'Metric', key: 'metric', width: 28 }, { header: 'Value', key: 'value', width: 24 }];
+        wsSum.getRow(1).font = { bold: true };
+        wsSum.addRows([
+            { metric: 'Start Date', value: start.toISOString().slice(0, 10) },
+            { metric: 'End Date', value: end.toISOString().slice(0, 10) },
+            { metric: 'Total Scans (Period)', value: totalScansInRange },
+            { metric: 'Average Scans / Day', value: avgPerDay },
+            { metric: 'Days in Range', value: daysDiff }
+        ]);
+
+        const wsDaily = wb.addWorksheet('Daily Trend');
+        wsDaily.columns = [
+            { header: 'Date', key: 'date', width: 16 },
+            { header: 'Total', key: 'total', width: 12 },
+            { header: 'Saved', key: 'saved', width: 12 },
+            { header: 'Verified', key: 'verified', width: 12 },
+            { header: 'Failed', key: 'failed', width: 12 }
+        ];
+        wsDaily.getRow(1).font = { bold: true };
+        for (const d of dailyScans) {
+            wsDaily.addRow({
+                date: String(d.date),
+                total: parseInt(d.total, 10),
+                saved: parseInt(d.saved, 10),
+                verified: parseInt(d.verified, 10),
+                failed: parseInt(d.failed, 10)
+            });
+        }
+
+        const wsType = wb.addWorksheet('Document Types');
+        wsType.columns = [
+            { header: 'Document Type', key: 'type', width: 26 },
+            { header: 'Count', key: 'count', width: 14 },
+            { header: 'Percentage (%)', key: 'percentage', width: 18 }
+        ];
+        wsType.getRow(1).font = { bold: true };
+        wsType.addRows(typeBreakdown);
+
+        const wsUsers = wb.addWorksheet('Top Users');
+        wsUsers.columns = [
+            { header: 'Rank', key: 'rank', width: 8 },
+            { header: 'Name', key: 'name', width: 24 },
+            { header: 'Email', key: 'email', width: 30 },
+            { header: 'Scan Count', key: 'scanCount', width: 14 }
+        ];
+        wsUsers.getRow(1).font = { bold: true };
+        topUsers.forEach((u, i) => {
+            wsUsers.addRow({
+                rank: i + 1,
+                name: u.user?.name || '-',
+                email: u.user?.email || '-',
+                scanCount: parseInt(u.scanCount, 10)
+            });
+        });
+
+        const buffer = await wb.xlsx.writeBuffer();
+        res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+        res.setHeader('Content-Disposition', `attachment; filename="scan-statistics-${stamp}.xlsx"`);
+        return res.send(Buffer.from(buffer));
+    } catch (error) {
+        next(error);
+    }
+};
+
 module.exports = {
     getDashboardStats,
     getUsers,
@@ -1151,11 +1419,13 @@ module.exports = {
     deleteUser,
     updateUserFeatures,
     getActivityLog,
+    exportActivityLog,
     getDocuments,
     adminDeleteDocument,
     getSystemConfig,
     updateSystemConfig,
     getScanStatistics,
+    exportScanStatistics,
     getUserDocumentTypes,
     createUserDocumentType,
     updateUserDocumentType,

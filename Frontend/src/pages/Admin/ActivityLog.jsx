@@ -17,7 +17,7 @@ import {
     Add as CreateIcon,
     ManageSearch as SearchActionIcon
 } from '@mui/icons-material';
-import { getActivityLog } from '../../services/adminService';
+import { getActivityLog, exportActivityLog } from '../../services/adminService';
 
 // Action config: icon, color, label
 const ACTION_CONFIG = {
@@ -44,6 +44,23 @@ const ActivityLog = () => {
     const [actionFilter, setActionFilter] = useState('');
     const [startDate, setStartDate] = useState('');
     const [endDate, setEndDate] = useState('');
+    const [exporting, setExporting] = useState(false);
+
+    const handleExport = async (format) => {
+        try {
+            setExporting(true);
+            const params = { format };
+            if (search) params.search = search;
+            if (actionFilter) params.action = actionFilter;
+            if (startDate) params.startDate = startDate;
+            if (endDate) params.endDate = endDate;
+            await exportActivityLog(params);
+        } catch (err) {
+            console.error('Failed to export activity log:', err);
+        } finally {
+            setExporting(false);
+        }
+    };
 
     const fetchLogs = useCallback(async (page = 1) => {
         try {
@@ -189,6 +206,29 @@ const ActivityLog = () => {
                     <Button sx={{ color: '#4F46E5', textTransform: 'none', fontSize: '14px', '&:hover': { bgcolor: '#EEF2FF' } }} onClick={handleClearFilters}>
                         Clear Filters
                     </Button>
+
+                    <Box sx={{ display: 'flex', gap: 1, ml: { sm: 'auto' } }}>
+                        <Button
+                            size="small"
+                            variant="outlined"
+                            startIcon={<DownloadIcon />}
+                            disabled={exporting}
+                            onClick={() => handleExport('csv')}
+                            sx={{ textTransform: 'none', borderRadius: 1.5, borderColor: '#D1D5DB', color: '#374151', '&:hover': { borderColor: '#6366F1', color: '#6366F1' } }}
+                        >
+                            Export CSV
+                        </Button>
+                        <Button
+                            size="small"
+                            variant="contained"
+                            startIcon={<DownloadIcon />}
+                            disabled={exporting}
+                            onClick={() => handleExport('xlsx')}
+                            sx={{ textTransform: 'none', borderRadius: 1.5, bgcolor: '#4F46E5', '&:hover': { bgcolor: '#4338CA' } }}
+                        >
+                            Export Excel
+                        </Button>
+                    </Box>
                 </Box>
             </Paper>
 

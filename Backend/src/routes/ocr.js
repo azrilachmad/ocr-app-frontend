@@ -88,12 +88,82 @@ const buildAiOptions = async (userId, requestedMode = 'template') => {
 };
 
 /**
- * Helper: check daily scan limit.
+ * Helper: safely clean up temporary uploaded files on policy rejection.
  */
-const checkScanLimit = async (userId, fileCount) => {
-    const maxScansConfig = await SystemConfig.findOne({ where: { key: 'max_scans_per_day' } });
-    if (maxScansConfig && maxScansConfig.value && maxScansConfig.value.trim() !== '' && maxScansConfig.value !== '0') {
-        const scanLimit = parseInt(maxScansConfig.value, 10);
+const cleanupTempFiles = (files = []) => {
+    for (const file of files) {
+        if (file?.path && fs.existsSync(file.path)) {
+            try { fs.unlinkSync(file.path); } catch { /* ignore */ }
+        }
+    }
+};
+
+/**
+ * Helper: enforce SystemConfig policies (maintenance_mode, max_upload_size,
+ * allowed_file_types, and max_scans_per_day) in a single query.
+ */
+const checkScanLimit = async (userId, fileCount, files = []) => {
+    const configs = await SystemConfig.findAll({
+        where: {
+            key: {
+                [Op.in]: ['maintenance_mode', 'max_upload_size', 'allowed_file_types', 'max_scans_per_day']
+            }
+        }
+    });
+    const configMap = {};
+    for (const c of configs) {
+        configMap[c.key] = c.value;
+    }
+
+    // 1. Maintenance mode check
+    if (String(configMap.maintenance_mode).toLowerCase() === 'true') {
+        cleanupTempFiles(files);
+        throw {
+            status: 503,
+            message: 'System is currently under maintenance. Document scanning is temporarily disabled.'
+        };
+    }
+
+    // 2. Max upload size check (MB)
+    if (files.length > 0 && configMap.max_upload_size && configMap.max_upload_size.trim() !== '') {
+        const maxMb = parseFloat(configMap.max_upload_size);
+        if (!isNaN(maxMb) && maxMb > 0) {
+            const maxBytes = maxMb * 1024 * 1024;
+            const oversized = files.find((f) => f.size > maxBytes);
+            if (oversized) {
+                cleanupTempFiles(files);
+                throw {
+                    status: 400,
+                    message: `File "${oversized.originalname}" exceeds the maximum allowed size of ${maxMb} MB.`
+                };
+            }
+        }
+    }
+
+    // 3. Allowed file types check
+    if (files.length > 0 && configMap.allowed_file_types && configMap.allowed_file_types.trim() !== '') {
+        const allowedExts = configMap.allowed_file_types
+            .split(',')
+            .map((ext) => ext.trim().toLowerCase().replace(/^\./, ''))
+            .filter(Boolean);
+        if (allowedExts.length > 0) {
+            for (const file of files) {
+                const ext = path.extname(file.originalname || '').toLowerCase().replace(/^\./, '');
+                if (!ext || !allowedExts.includes(ext)) {
+                    cleanupTempFiles(files);
+                    throw {
+                        status: 400,
+                        message: `File type ".${ext || 'unknown'}" is not allowed. Allowed types: ${allowedExts.join(', ')}.`
+                    };
+                }
+            }
+        }
+    }
+
+    // 4. Daily scan limit check
+    const maxScansVal = configMap.max_scans_per_day;
+    if (maxScansVal && maxScansVal.trim() !== '' && maxScansVal !== '0') {
+        const scanLimit = parseInt(maxScansVal, 10);
         if (!isNaN(scanLimit) && scanLimit > 0) {
             const startOfDay = new Date();
             startOfDay.setHours(0, 0, 0, 0);
@@ -101,6 +171,7 @@ const checkScanLimit = async (userId, fileCount) => {
                 where: { userId, scannedAt: { [Op.gte]: startOfDay } }
             });
             if (todayScansCount + fileCount > scanLimit) {
+                cleanupTempFiles(files);
                 throw {
                     status: 403,
                     message: `Daily scan limit reached. You can only scan up to ${scanLimit} documents per day. You have already scanned ${todayScansCount} today.`
@@ -134,9 +205,9 @@ router.post('/process', authenticate, uploadMiddleware.multiple, async (req, res
             return res.status(err.status || 400).json({ success: false, message: err.message });
         }
 
-        // Check scan limit
+        // Check system config policies (maintenance mode, max size, allowed types, daily scan limit)
         try {
-            await checkScanLimit(req.userId, files.length);
+            await checkScanLimit(req.userId, files.length, files);
         } catch (err) {
             return res.status(err.status || 403).json({ success: false, message: err.message });
         }
@@ -532,9 +603,9 @@ router.post('/process-batch', authenticate, uploadMiddleware.batch, async (req, 
             return res.status(err.status || 400).json({ success: false, message: err.message });
         }
 
-        // Check scan limit
+        // Check system config policies (maintenance mode, max size, allowed types, daily scan limit)
         try {
-            await checkScanLimit(req.userId, files.length);
+            await checkScanLimit(req.userId, files.length, files);
         } catch (err) {
             return res.status(err.status || 403).json({ success: false, message: err.message });
         }
@@ -838,8 +909,18 @@ router.post('/rescan/:id', authenticate, async (req, res, next) => {
             return res.status(404).json({ success: false, message: 'Document not found.' });
         }
 
+        if (existingDoc.status === 'verified') {
+            return res.status(403).json({ success: false, message: 'Verified documents are finalized and cannot be re-scanned.' });
+        }
+
         if (!existingDoc.filePath || !fs.existsSync(existingDoc.filePath)) {
             return res.status(400).json({ success: false, message: 'Original file not found. Cannot rescan.' });
+        }
+
+        try {
+            await checkScanLimit(req.userId, 1);
+        } catch (err) {
+            return res.status(err.status || 403).json({ success: false, message: err.message });
         }
 
         let aiOptions;
