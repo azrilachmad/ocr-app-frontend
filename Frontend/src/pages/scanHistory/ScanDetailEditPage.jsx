@@ -627,43 +627,43 @@ const ScanDetailEditPage = ({ user: userProp }) => {
 
                         {/* Actions — hide entire card if no actions available */}
                         {(document.status !== 'verified' || canVerify) && (
-                        <Card elevation={0} sx={{ borderRadius: 3, border: '1px solid #E5E7EB' }}>
-                            <CardContent sx={{ p: 2 }}>
-                                <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#111827', mb: 2 }}>Actions</Typography>
-                                <Box sx={{ display: 'flex', gap: 2 }}>
-                                    {document.status !== 'verified' && (
-                                        <Button
-                                            fullWidth
-                                            variant="outlined"
-                                            startIcon={<RefreshIcon />}
-                                            onClick={() => navigate(`/upload?rescan=${id}`)}
-                                            sx={{ textTransform: 'none', py: 1.5, color: '#4B5563', borderColor: '#E5E7EB', bgcolor: 'white' }}
-                                        >
-                                            Re-scan
-                                        </Button>
-                                    )}
-                                    {canVerify && (
-                                        <Button
-                                            fullWidth
-                                            variant="outlined"
-                                            startIcon={isDeleting ? <CircularProgress size={16} /> : <DeleteIcon />}
-                                            onClick={() => setDeleteDialogOpen(true)}
-                                            disabled={isDeleting}
-                                            sx={{
-                                                textTransform: 'none',
-                                                py: 1.5,
-                                                color: '#EF4444',
-                                                borderColor: '#FCA5A5',
-                                                bgcolor: '#FEF2F2',
-                                                '&:hover': { bgcolor: '#FEE2E2' }
-                                            }}
-                                        >
-                                            Delete
-                                        </Button>
-                                    )}
-                                </Box>
-                            </CardContent>
-                        </Card>
+                            <Card elevation={0} sx={{ borderRadius: 3, border: '1px solid #E5E7EB' }}>
+                                <CardContent sx={{ p: 2 }}>
+                                    <Typography sx={{ fontSize: '14px', fontWeight: 700, color: '#111827', mb: 2 }}>Actions</Typography>
+                                    <Box sx={{ display: 'flex', gap: 2 }}>
+                                        {document.status !== 'verified' && (
+                                            <Button
+                                                fullWidth
+                                                variant="outlined"
+                                                startIcon={<RefreshIcon />}
+                                                onClick={() => navigate(`/upload?rescan=${id}`)}
+                                                sx={{ textTransform: 'none', py: 1.5, color: '#4B5563', borderColor: '#E5E7EB', bgcolor: 'white' }}
+                                            >
+                                                Re-scan
+                                            </Button>
+                                        )}
+                                        {canVerify && (
+                                            <Button
+                                                fullWidth
+                                                variant="outlined"
+                                                startIcon={isDeleting ? <CircularProgress size={16} /> : <DeleteIcon />}
+                                                onClick={() => setDeleteDialogOpen(true)}
+                                                disabled={isDeleting}
+                                                sx={{
+                                                    textTransform: 'none',
+                                                    py: 1.5,
+                                                    color: '#EF4444',
+                                                    borderColor: '#FCA5A5',
+                                                    bgcolor: '#FEF2F2',
+                                                    '&:hover': { bgcolor: '#FEE2E2' }
+                                                }}
+                                            >
+                                                Delete
+                                            </Button>
+                                        )}
+                                    </Box>
+                                </CardContent>
+                            </Card>
                         )}
                     </Grid>
                 </Grid>

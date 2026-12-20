@@ -617,7 +617,7 @@ const SettingsPage = () => {
                                         >
                                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flex: 1 }}>
                                                 <DragIndicatorIcon sx={{ color: '#9CA3AF', fontSize: 20 }} />
-                                                <TextField 
+                                                <TextField
                                                     size="small"
                                                     variant="standard"
                                                     value={field.name}

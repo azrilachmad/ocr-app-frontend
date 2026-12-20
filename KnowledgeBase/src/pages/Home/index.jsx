@@ -627,24 +627,24 @@ const Home = () => {
                     />
 
                     <Box sx={{
-                        border: `2px dashed ${isDragging ? '#1967B2' : '#CBD5E1'}`, 
+                        border: `2px dashed ${isDragging ? '#1967B2' : '#CBD5E1'}`,
                         borderRadius: 2, p: 4, textAlign: 'center',
-                        bgcolor: isDragging ? '#E1EFFA' : '#F8FAFC', 
+                        bgcolor: isDragging ? '#E1EFFA' : '#F8FAFC',
                         cursor: uploadingFiles ? 'not-allowed' : 'pointer',
                         transition: 'all 0.2s ease',
                         '&:hover': { borderColor: uploadingFiles ? '#CBD5E1' : '#1967B2', bgcolor: uploadingFiles ? '#F8FAFC' : '#E1EFFA' }
-                    }} 
-                    onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); !uploadingFiles && setIsDragging(true); }}
-                    onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
-                    onDrop={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setIsDragging(false);
-                        if (!uploadingFiles && e.dataTransfer.files?.length > 0) {
-                            handleBulkUpload({ target: { files: e.dataTransfer.files } });
-                        }
                     }}
-                    onClick={() => !uploadingFiles && fileInputRef.current?.click()}>
+                        onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); !uploadingFiles && setIsDragging(true); }}
+                        onDragLeave={(e) => { e.preventDefault(); e.stopPropagation(); setIsDragging(false); }}
+                        onDrop={(e) => {
+                            e.preventDefault();
+                            e.stopPropagation();
+                            setIsDragging(false);
+                            if (!uploadingFiles && e.dataTransfer.files?.length > 0) {
+                                handleBulkUpload({ target: { files: e.dataTransfer.files } });
+                            }
+                        }}
+                        onClick={() => !uploadingFiles && fileInputRef.current?.click()}>
                         <UploadIcon sx={{ fontSize: 48, color: isDragging ? '#1967B2' : '#94A3B8', mb: 1 }} />
                         <Typography sx={{ fontWeight: 600, color: '#475569' }}>Klik atau Drag & Drop file di sini</Typography>
                         <Typography sx={{ fontSize: '12px', color: '#94A3B8' }}>Mendukung multiple file upload</Typography>

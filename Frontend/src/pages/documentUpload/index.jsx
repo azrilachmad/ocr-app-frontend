@@ -627,16 +627,16 @@ const UploadPhase = ({
 
                         {/* Google Drive Import — File Browser + URL Paste */}
                         {false && (
-                        <Box sx={{ mt: 3 }}>
-                            <Divider sx={{ mb: 2.5 }}>
-                                <Typography sx={{ fontSize: '12px', color: '#9CA3AF', px: 2 }}>or import from Google Drive</Typography>
-                            </Divider>
+                            <Box sx={{ mt: 3 }}>
+                                <Divider sx={{ mb: 2.5 }}>
+                                    <Typography sx={{ fontSize: '12px', color: '#9CA3AF', px: 2 }}>or import from Google Drive</Typography>
+                                </Divider>
 
-                            {!googleDrive?.isConfigured && (
-                                <Alert severity="warning" sx={{ mb: 2, fontSize: '12px' }}>
-                                    Google Drive integration is not fully configured. You can still paste public links, but to browse files, please configure the API keys in your environment variables.
-                                </Alert>
-                            )}
+                                {!googleDrive?.isConfigured && (
+                                    <Alert severity="warning" sx={{ mb: 2, fontSize: '12px' }}>
+                                        Google Drive integration is not fully configured. You can still paste public links, but to browse files, please configure the API keys in your environment variables.
+                                    </Alert>
+                                )}
 
                                 {/* Tab selector: Browse / Paste Link */}
                                 <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
@@ -726,7 +726,7 @@ const UploadPhase = ({
                                                 Public/shared files can be added without signing in.
                                             </Alert>
                                         )}
-                                </Box>
+                                    </Box>
                                 )}
                             </Box>
                         )}
@@ -1121,21 +1121,21 @@ function DocumentUploadPage({ user: userProp }) {
                 } catch (cloudError) {
                     if (cloudError.code === 'DUPLICATE_DETECTED') throw cloudError;
                     console.error('Cloud processing error:', cloudError);
-                    
+
                     setFileResults(prev => prev.map((f, idx) => {
                         if (!cloudIndices.includes(idx)) return f;
-                        
+
                         let errorMessage = cloudError.message;
                         if (cloudError.fileErrors) {
                             const specificError = cloudError.fileErrors.find(e => e.fileName === f.fileName || e.fileName === f.file?.name);
                             if (specificError) errorMessage = specificError.error;
                         }
-                        
+
                         // Make error message more user friendly if it's the Drive size limit
                         if (errorMessage && errorMessage.includes('too large to be exported')) {
                             errorMessage = 'File too large. Google Docs/Sheets/Slides must be under 10 MB.';
                         }
-                        
+
                         return { ...f, status: 'failed', error: errorMessage };
                     }));
                     cloudIndices.forEach(() => allResults.push({ status: 'failed' }));

@@ -551,11 +551,11 @@ const Dashboard = () => {
                     </Box>
 
                     {/* Legend */}
-                    <Box sx={{ 
-                      display: 'grid', 
-                      gridTemplateColumns: '1fr 1fr', 
-                      gap: 2, 
-                      maxHeight: 220, 
+                    <Box sx={{
+                      display: 'grid',
+                      gridTemplateColumns: '1fr 1fr',
+                      gap: 2,
+                      maxHeight: 220,
                       overflowY: 'auto',
                       pr: 1,
                       '&::-webkit-scrollbar': { width: '4px' },

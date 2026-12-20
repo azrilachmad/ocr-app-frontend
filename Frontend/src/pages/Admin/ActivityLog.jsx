@@ -21,19 +21,19 @@ import { getActivityLog } from '../../services/adminService';
 
 // Action config: icon, color, label
 const ACTION_CONFIG = {
-    LOGIN:              { icon: <LoginIcon fontSize="small" />,       bgcolor: '#D1FAE5', color: '#059669', label: 'Login' },
-    LOGOUT:             { icon: <LogoutIcon fontSize="small" />,      bgcolor: '#FEE2E2', color: '#DC2626', label: 'Logout' },
-    REGISTER:           { icon: <CreateIcon fontSize="small" />,      bgcolor: '#DBEAFE', color: '#2563EB', label: 'Register' },
-    VIEW:               { icon: <ViewIcon fontSize="small" />,        bgcolor: '#E1EFFA', color: '#1967B2', label: 'View' },
-    CREATE:             { icon: <CreateIcon fontSize="small" />,      bgcolor: '#D1FAE5', color: '#059669', label: 'Create' },
-    UPDATE:             { icon: <EditIcon fontSize="small" />,        bgcolor: '#FEF3C7', color: '#D97706', label: 'Update' },
-    DELETE:             { icon: <DeleteIcon fontSize="small" />,      bgcolor: '#FEE2E2', color: '#DC2626', label: 'Delete' },
-    UPLOAD:             { icon: <UploadIcon fontSize="small" />,      bgcolor: '#DBEAFE', color: '#2563EB', label: 'Upload' },
-    DOWNLOAD:           { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#E1EFFA', color: '#1967B2', label: 'Download' },
-    EXPORT:             { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#E1EFFA', color: '#1967B2', label: 'Export' },
-    IMPERSONATE:        { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#FEF3C7', color: '#D97706', label: 'Impersonate' },
-    STOP_IMPERSONATE:   { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#F3F4F6', color: '#6B7280', label: 'Stop Impersonate' },
-    SEARCH:             { icon: <SearchActionIcon fontSize="small" />,bgcolor: '#F3F4F6', color: '#6B7280', label: 'Search' },
+    LOGIN: { icon: <LoginIcon fontSize="small" />, bgcolor: '#D1FAE5', color: '#059669', label: 'Login' },
+    LOGOUT: { icon: <LogoutIcon fontSize="small" />, bgcolor: '#FEE2E2', color: '#DC2626', label: 'Logout' },
+    REGISTER: { icon: <CreateIcon fontSize="small" />, bgcolor: '#DBEAFE', color: '#2563EB', label: 'Register' },
+    VIEW: { icon: <ViewIcon fontSize="small" />, bgcolor: '#E1EFFA', color: '#1967B2', label: 'View' },
+    CREATE: { icon: <CreateIcon fontSize="small" />, bgcolor: '#D1FAE5', color: '#059669', label: 'Create' },
+    UPDATE: { icon: <EditIcon fontSize="small" />, bgcolor: '#FEF3C7', color: '#D97706', label: 'Update' },
+    DELETE: { icon: <DeleteIcon fontSize="small" />, bgcolor: '#FEE2E2', color: '#DC2626', label: 'Delete' },
+    UPLOAD: { icon: <UploadIcon fontSize="small" />, bgcolor: '#DBEAFE', color: '#2563EB', label: 'Upload' },
+    DOWNLOAD: { icon: <DownloadIcon fontSize="small" />, bgcolor: '#E1EFFA', color: '#1967B2', label: 'Download' },
+    EXPORT: { icon: <DownloadIcon fontSize="small" />, bgcolor: '#E1EFFA', color: '#1967B2', label: 'Export' },
+    IMPERSONATE: { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#FEF3C7', color: '#D97706', label: 'Impersonate' },
+    STOP_IMPERSONATE: { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#F3F4F6', color: '#6B7280', label: 'Stop Impersonate' },
+    SEARCH: { icon: <SearchActionIcon fontSize="small" />, bgcolor: '#F3F4F6', color: '#6B7280', label: 'Search' },
 };
 
 const ActivityLog = () => {
