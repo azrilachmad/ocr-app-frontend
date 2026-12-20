@@ -14,8 +14,10 @@ const startServer = async () => {
         // Test database connection
         await testConnection();
 
-        // Sync models — 'alter' mode ensures new columns are added to existing tables
-        await syncModels('alter');
+        // Sync models — use safe mode by default to prevent MySQL duplicate UNIQUE index accumulation.
+        // Set DB_SYNC_ALTER=true explicitly only when schema alterations are needed.
+        const syncMode = process.env.DB_SYNC_ALTER === 'true' ? 'alter' : 'safe';
+        await syncModels(syncMode);
 
         // Seed default document types if none exist
         await seedDocumentTypes();
