@@ -7,9 +7,14 @@ import App from './App';
 const theme = createTheme({
   palette: {
     primary: {
-      main: '#122155',
+      main: '#1967B2',
+      dark: '#0E4378',
+      light: '#328CDE',
       text: '#fafafa',
       title: '#b9babb',
+    },
+    secondary: {
+      main: '#0284C7',
     }
   },
   typography: {
@@ -21,8 +26,8 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 
 root.render(
   <React.StrictMode>
-      <ThemeProvider theme={theme}>
-        <App />
-      </ThemeProvider>
+    <ThemeProvider theme={theme}>
+      <App />
+    </ThemeProvider>
   </React.StrictMode>
 );

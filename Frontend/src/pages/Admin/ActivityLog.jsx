@@ -24,13 +24,13 @@ const ACTION_CONFIG = {
     LOGIN:              { icon: <LoginIcon fontSize="small" />,       bgcolor: '#D1FAE5', color: '#059669', label: 'Login' },
     LOGOUT:             { icon: <LogoutIcon fontSize="small" />,      bgcolor: '#FEE2E2', color: '#DC2626', label: 'Logout' },
     REGISTER:           { icon: <CreateIcon fontSize="small" />,      bgcolor: '#DBEAFE', color: '#2563EB', label: 'Register' },
-    VIEW:               { icon: <ViewIcon fontSize="small" />,        bgcolor: '#EDE9FE', color: '#7C3AED', label: 'View' },
+    VIEW:               { icon: <ViewIcon fontSize="small" />,        bgcolor: '#E1EFFA', color: '#0E4378', label: 'View' },
     CREATE:             { icon: <CreateIcon fontSize="small" />,      bgcolor: '#D1FAE5', color: '#059669', label: 'Create' },
     UPDATE:             { icon: <EditIcon fontSize="small" />,        bgcolor: '#FEF3C7', color: '#D97706', label: 'Update' },
     DELETE:             { icon: <DeleteIcon fontSize="small" />,      bgcolor: '#FEE2E2', color: '#DC2626', label: 'Delete' },
     UPLOAD:             { icon: <UploadIcon fontSize="small" />,      bgcolor: '#DBEAFE', color: '#2563EB', label: 'Upload' },
-    DOWNLOAD:           { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#E0E7FF', color: '#4F46E5', label: 'Download' },
-    EXPORT:             { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#E0E7FF', color: '#4F46E5', label: 'Export' },
+    DOWNLOAD:           { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#CBE2F6', color: '#0E4378', label: 'Download' },
+    EXPORT:             { icon: <DownloadIcon fontSize="small" />,    bgcolor: '#CBE2F6', color: '#0E4378', label: 'Export' },
     IMPERSONATE:        { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#FEF3C7', color: '#D97706', label: 'Impersonate' },
     STOP_IMPERSONATE:   { icon: <ImpersonateIcon fontSize="small" />, bgcolor: '#F3F4F6', color: '#6B7280', label: 'Stop Impersonate' },
     SEARCH:             { icon: <SearchActionIcon fontSize="small" />,bgcolor: '#F3F4F6', color: '#6B7280', label: 'Search' },
@@ -203,7 +203,7 @@ const ActivityLog = () => {
                         <TextField size="small" type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} InputProps={{ sx: { fontSize: '13px' } }} sx={{ width: 150 }} />
                     </Box>
 
-                    <Button sx={{ color: '#4F46E5', textTransform: 'none', fontSize: '14px', '&:hover': { bgcolor: '#EEF2FF' } }} onClick={handleClearFilters}>
+                    <Button sx={{ color: '#0E4378', textTransform: 'none', fontSize: '14px', '&:hover': { bgcolor: '#E1EFFA' } }} onClick={handleClearFilters}>
                         Clear Filters
                     </Button>
 
@@ -214,7 +214,7 @@ const ActivityLog = () => {
                             startIcon={<DownloadIcon />}
                             disabled={exporting}
                             onClick={() => handleExport('csv')}
-                            sx={{ textTransform: 'none', borderRadius: 1.5, borderColor: '#D1D5DB', color: '#374151', '&:hover': { borderColor: '#6366F1', color: '#6366F1' } }}
+                            sx={{ textTransform: 'none', borderRadius: 1.5, borderColor: '#D1D5DB', color: '#374151', '&:hover': { borderColor: '#1967B2', color: '#1967B2' } }}
                         >
                             Export CSV
                         </Button>
@@ -224,7 +224,7 @@ const ActivityLog = () => {
                             startIcon={<DownloadIcon />}
                             disabled={exporting}
                             onClick={() => handleExport('xlsx')}
-                            sx={{ textTransform: 'none', borderRadius: 1.5, bgcolor: '#4F46E5', '&:hover': { bgcolor: '#4338CA' } }}
+                            sx={{ textTransform: 'none', borderRadius: 1.5, bgcolor: '#0E4378', '&:hover': { bgcolor: '#4338CA' } }}
                         >
                             Export Excel
                         </Button>
@@ -250,7 +250,7 @@ const ActivityLog = () => {
                             {loading ? (
                                 <TableRow>
                                     <TableCell colSpan={6} align="center" sx={{ py: 6 }}>
-                                        <CircularProgress size={32} sx={{ color: '#6366F1' }} />
+                                        <CircularProgress size={32} sx={{ color: '#1967B2' }} />
                                     </TableCell>
                                 </TableRow>
                             ) : logs.length === 0 ? (
@@ -268,7 +268,7 @@ const ActivityLog = () => {
                                             {/* User */}
                                             <TableCell>
                                                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-                                                    <Avatar sx={{ width: 32, height: 32, bgcolor: '#6366F1', fontSize: '13px' }}>
+                                                    <Avatar sx={{ width: 32, height: 32, bgcolor: '#1967B2', fontSize: '13px' }}>
                                                         {(user?.name || user?.email)?.[0]?.toUpperCase() || '?'}
                                                     </Avatar>
                                                     <Box sx={{ minWidth: 0 }}>

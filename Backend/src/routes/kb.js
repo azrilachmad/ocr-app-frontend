@@ -10,6 +10,25 @@ router.use(authenticate, requireFeature('knowledgeBase'));
 const path = require('path');
 const fs = require('fs');
 
+const slugifyDocType = (docType) =>
+    (docType || 'lainnya').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const KB_ICON_MAP = {
+    'KTP': 'Assessment',
+    'NPWP': 'TrendingUp',
+    'Invoice': 'Article',
+    'Receipt': 'FolderOpen',
+    'General': 'Article',
+};
+
+const KB_COLOR_MAP = {
+    'KTP': '#1967B2',
+    'NPWP': '#0EA5E9',
+    'Invoice': '#10B981',
+    'Receipt': '#F59E0B',
+    'General': '#328CDE',
+};
+
 // =============================================
 // STATS & DASHBOARD
 // =============================================
@@ -91,29 +110,13 @@ router.get('/categories', authenticate, async (req, res, next) => {
             raw: true
         });
 
-        // Map to category-like structure for frontend compatibility
-        const ICON_MAP = {
-            'KTP': 'Assessment',
-            'NPWP': 'TrendingUp',
-            'Invoice': 'Article',
-            'Receipt': 'FolderOpen',
-            'General': 'Article',
-        };
-        const COLOR_MAP = {
-            'KTP': '#6366F1',
-            'NPWP': '#0EA5E9',
-            'Invoice': '#10B981',
-            'Receipt': '#F59E0B',
-            'General': '#8B5CF6',
-        };
-
         const categories = results.map((row, idx) => ({
             id: idx + 1,
             name: row.documentType || 'Lainnya',
-            slug: (row.documentType || 'lainnya').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+            slug: slugifyDocType(row.documentType),
             description: `Dokumen tipe ${row.documentType || 'Lainnya'} yang sudah di-scan`,
-            icon: ICON_MAP[row.documentType] || 'Article',
-            color: COLOR_MAP[row.documentType] || '#6366F1',
+            icon: KB_ICON_MAP[row.documentType] || 'Article',
+            color: KB_COLOR_MAP[row.documentType] || '#1967B2',
             articleCount: parseInt(row.documentCount) || 0,
             fileCount: parseInt(row.documentCount) || 0,
             order: idx + 1
@@ -164,6 +167,7 @@ router.get('/categories/:slug/articles', authenticate, async (req, res, next) =>
         const category = {
             name: exactDocumentType,
             slug: slug,
+            color: KB_COLOR_MAP[exactDocumentType] || '#1967B2',
             description: `Dokumen tipe ${exactDocumentType}`,
             articles: documents.map(doc => ({
                 id: doc.id,
@@ -231,8 +235,8 @@ router.get('/articles/:slug', authenticate, async (req, res, next) => {
             createdAt: document.scannedAt,
             category: {
                 name: document.documentType,
-                slug: document.documentType?.toLowerCase().replace(/\s+/g, '-'),
-                color: '#6366F1'
+                slug: slugifyDocType(document.documentType),
+                color: KB_COLOR_MAP[document.documentType] || '#1967B2'
             },
             // Extra OCR data
             uploadedBy: document.user?.name || 'Unknown',
@@ -260,7 +264,7 @@ router.get('/articles/:slug', authenticate, async (req, res, next) => {
  */
 router.get('/files', authenticate, async (req, res, next) => {
     try {
-        const { documentType, search } = req.query;
+        const { documentType, search, fileType } = req.query;
         const where = { status: { [Op.in]: ['saved', 'verified'] } };
 
         if (documentType) {
@@ -276,8 +280,15 @@ router.get('/files', authenticate, async (req, res, next) => {
             order: [['scannedAt', 'DESC']]
         });
 
+        const FILE_TYPE_GROUPS = {
+            pdf: ['pdf'],
+            xlsx: ['xlsx', 'xls', 'csv'],
+            docx: ['docx', 'doc'],
+            image: ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'tiff', 'image']
+        };
+
         // Map to file-like structure for frontend compatibility
-        const files = documents.map(doc => {
+        let files = documents.map(doc => {
             const ext = doc.fileName ? path.extname(doc.fileName).replace('.', '').toLowerCase() : '';
             return {
                 id: doc.id,
@@ -290,11 +301,17 @@ router.get('/files', authenticate, async (req, res, next) => {
                 category: {
                     id: null,
                     name: doc.documentType,
-                    slug: doc.documentType?.toLowerCase().replace(/\s+/g, '-')
+                    slug: slugifyDocType(doc.documentType)
                 },
                 createdAt: doc.scannedAt
             };
         });
+
+        if (fileType) {
+            const normalizedType = fileType.toLowerCase();
+            const allowedExts = FILE_TYPE_GROUPS[normalizedType] || [normalizedType];
+            files = files.filter(f => allowedExts.includes(f.fileType));
+        }
 
         res.json({ success: true, data: files });
     } catch (error) {
@@ -432,7 +449,7 @@ router.get('/search', authenticate, async (req, res, next) => {
             category: {
                 name: doc.documentType,
                 slug: doc.documentType?.toLowerCase().replace(/\s+/g, '-'),
-                color: '#6366F1'
+                color: '#1967B2'
             }
         }));
 

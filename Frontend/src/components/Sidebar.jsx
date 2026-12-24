@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Drawer,
   Box,
@@ -8,8 +8,8 @@ import {
   ListItemIcon,
   ListItemText,
   Typography,
-  Divider,
-  Chip
+  Chip,
+  Collapse
 } from '@mui/material';
 import {
   Dashboard as DashboardIcon,
@@ -19,27 +19,52 @@ import {
   People as PeopleIcon,
   ToggleOn as ToggleOnIcon,
   Timeline as TimelineIcon,
-  AdminPanelSettings as AdminIcon,
   Shield as ShieldIcon,
   Description as DescriptionIcon,
   BarChart as BarChartIcon,
-  Chat as ChatIcon
+  AutoStories as KnowledgeBaseIcon,
+  FolderOpen as FolderOpenIcon,
+  SmartToy as SmartToyIcon,
+  Explore as ExploreIcon,
+  ExpandLess,
+  ExpandMore
 } from '@mui/icons-material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
 
 const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
   const location = useLocation();
+  const isKbRoute = location.pathname.startsWith('/knowledge-base');
+  const [kbMenuOpen, setKbMenuOpen] = useState(isKbRoute);
 
-  // Base user navigation (always show Dashboard and Settings)
+  useEffect(() => {
+    if (isKbRoute) {
+      setKbMenuOpen(true);
+    }
+  }, [isKbRoute]);
+
+  const canAccessKB = user?.role === 'admin' || user?.features?.knowledgeBase === true;
+
+  // Base user navigation
   const userNavItems = [
     { text: 'Dashboard', path: '/dashboard', icon: <DashboardIcon /> },
+    { text: 'Upload Document', path: '/upload', icon: <CloudUploadIcon /> },
+    { text: 'Scan History', path: '/history', icon: <HistoryIcon /> },
   ];
 
+  // Dynamic Knowledge Base collapsible menu (shown only when feature toggle is enabled or admin)
+  if (canAccessKB) {
+    userNavItems.push({
+      text: 'Knowledge Base',
+      icon: <KnowledgeBaseIcon />,
+      isCollapsible: true,
+      children: [
+        { text: 'Overview', path: '/knowledge-base', icon: <ExploreIcon /> },
+        { text: 'File Directory', path: '/knowledge-base/files', icon: <FolderOpenIcon /> },
+        { text: 'AI Assistant', path: '/knowledge-base/ai-assistant', icon: <SmartToyIcon /> },
+      ],
+    });
+  }
 
-
-  // These might not be toggled right now, but we can add safeguards
-  userNavItems.push({ text: 'Upload Document', path: '/upload', icon: <CloudUploadIcon /> });
-  userNavItems.push({ text: 'Scan History', path: '/history', icon: <HistoryIcon /> });
   userNavItems.push({ text: 'Settings', path: '/settings', icon: <SettingsIcon /> });
 
   // Superadmin navigation
@@ -98,13 +123,13 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
       {/* Role Badge */}
       {isSuperAdmin && (
         <Box sx={{ px: 3, py: 1.5, display: 'flex', alignItems: 'center', gap: 1 }}>
-          <ShieldIcon sx={{ color: '#7C3AED', fontSize: 18 }} />
+          <ShieldIcon sx={{ color: '#0E4378', fontSize: 18 }} />
           <Chip
             label="Super Admin"
             size="small"
             sx={{
-              bgcolor: '#F3E8FF',
-              color: '#7C3AED',
+              bgcolor: '#E1EFFA',
+              color: '#0E4378',
               fontWeight: 600,
               fontSize: '11px',
               height: 24,
@@ -138,6 +163,103 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
         )}
         <List sx={{ px: 1.5 }}>
           {navItems.map((item) => {
+            if (item.isCollapsible) {
+              const hasActiveChild = isKbRoute;
+              return (
+                <React.Fragment key={item.text}>
+                  <ListItem disablePadding sx={{ mb: 0.5 }}>
+                    <ListItemButton
+                      onClick={() => setKbMenuOpen((prev) => !prev)}
+                      sx={{
+                        borderRadius: 1,
+                        color: hasActiveChild ? '#0E4378' : '#374151',
+                        bgcolor: hasActiveChild ? '#E1EFFA' : 'transparent',
+                        '&:hover': {
+                          bgcolor: hasActiveChild ? '#CBE2F6' : '#F9FAFB',
+                        },
+                        py: 1.5,
+                        px: 2,
+                      }}
+                    >
+                      <ListItemIcon sx={{
+                        color: 'inherit',
+                        minWidth: 40,
+                        '& svg': { fontSize: 20 }
+                      }}>
+                        {item.icon}
+                      </ListItemIcon>
+                      <ListItemText
+                        primary={item.text}
+                        primaryTypographyProps={{
+                          fontSize: '16px',
+                          fontWeight: hasActiveChild ? 600 : 500,
+                          lineHeight: '24px'
+                        }}
+                      />
+                      {kbMenuOpen ? <ExpandLess fontSize="small" /> : <ExpandMore fontSize="small" />}
+                    </ListItemButton>
+                  </ListItem>
+
+                  <Collapse in={kbMenuOpen} timeout="auto" unmountOnExit>
+                    <List component="div" disablePadding sx={{ pl: 2, mb: 0.5 }}>
+                      {item.children.map((child) => {
+                        const isChildActive =
+                          child.path === '/knowledge-base'
+                            ? location.pathname === '/knowledge-base' ||
+                            location.pathname.startsWith('/knowledge-base/categories/') ||
+                            location.pathname.startsWith('/knowledge-base/articles/')
+                            : location.pathname === child.path;
+
+                        return (
+                          <ListItem key={child.text} disablePadding sx={{ mb: 0.5 }}>
+                            <ListItemButton
+                              component={RouterLink}
+                              to={child.path}
+                              onClick={mobileOpen ? handleDrawerToggle : null}
+                              sx={{
+                                borderRadius: 1,
+                                color: isChildActive ? 'white' : '#4B5563',
+                                background: isChildActive
+                                  ? 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)'
+                                  : 'transparent',
+                                boxShadow: isChildActive
+                                  ? '0 2px 4px rgba(0, 0, 0, 0.1)'
+                                  : 'none',
+                                '&:hover': {
+                                  bgcolor: isChildActive ? undefined : '#F9FAFB',
+                                  background: isChildActive
+                                    ? 'linear-gradient(135deg, #155899 0%, #0E4378 100%)'
+                                    : undefined,
+                                },
+                                py: 1,
+                                px: 2,
+                              }}
+                            >
+                              <ListItemIcon sx={{
+                                color: 'inherit',
+                                minWidth: 34,
+                                '& svg': { fontSize: 18 }
+                              }}>
+                                {child.icon}
+                              </ListItemIcon>
+                              <ListItemText
+                                primary={child.text}
+                                primaryTypographyProps={{
+                                  fontSize: '14px',
+                                  fontWeight: isChildActive ? 600 : 500,
+                                  lineHeight: '20px'
+                                }}
+                              />
+                            </ListItemButton>
+                          </ListItem>
+                        );
+                      })}
+                    </List>
+                  </Collapse>
+                </React.Fragment>
+              );
+            }
+
             const isActive = location.pathname === item.path;
 
             return (
@@ -151,8 +273,8 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
                     color: isActive ? 'white' : '#374151',
                     background: isActive
                       ? isSuperAdmin
-                        ? 'linear-gradient(135deg, #7C3AED 0%, #9333EA 100%)'
-                        : 'linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%)'
+                        ? 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
+                        : 'linear-gradient(135deg, #1967B2 0%, #328CDE 100%)'
                       : 'transparent',
                     boxShadow: isActive
                       ? '0 2px 4px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.1)'
@@ -161,8 +283,8 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
                       bgcolor: isActive ? undefined : '#F9FAFB',
                       background: isActive
                         ? isSuperAdmin
-                          ? 'linear-gradient(135deg, #6D28D9 0%, #7E22CE 100%)'
-                          : 'linear-gradient(135deg, #5558E3 0%, #7C3AED 100%)'
+                          ? 'linear-gradient(135deg, #0B335C 0%, #135594 100%)'
+                          : 'linear-gradient(135deg, #155899 0%, #0E4378 100%)'
                         : undefined,
                     },
                     py: 1.5,

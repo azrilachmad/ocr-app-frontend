@@ -41,7 +41,8 @@ import {
     DirectionsCar as CarIcon,
     CreditCard as CardIcon,
     Receipt as ReceiptIcon,
-    PictureAsPdf as PdfIcon
+    PictureAsPdf as PdfIcon,
+    SmartToy as SmartToyIcon
 } from '@mui/icons-material';
 import { getDocumentById, updateDocument, deleteDocument, saveDocument } from '../../services/apiService';
 import { useUser } from '../../contexts/UserContext';
@@ -93,7 +94,7 @@ const getDocumentTypeConfig = (type) => {
         'KTP': { icon: <DocumentIcon />, color: '#2563EB' },
         'KK': { icon: <PeopleIcon />, color: '#16A34A' },
         'STNK': { icon: <CarIcon />, color: '#EA580C' },
-        'BPKB': { icon: <CardIcon />, color: '#7C3AED' },
+        'BPKB': { icon: <CardIcon />, color: '#0E4378' },
         'Invoice': { icon: <ReceiptIcon />, color: '#DC2626' },
         'Insight / Summary': { icon: <AnalyticsIcon />, color: '#10B981' }
     };
@@ -114,6 +115,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
     const contextUser = useUser();
     const user = userProp || contextUser;
     const canVerify = ['verificator', 'admin', 'superadmin'].includes(user?.role);
+    const canAccessKB = user?.role === 'admin' || user?.features?.knowledgeBase === true;
     const { id } = useParams();
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
@@ -340,7 +342,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                                             startIcon={isSaving ? <CircularProgress size={16} color="inherit" /> : <SaveIcon />}
                                             onClick={handleSave}
                                             disabled={isSaving}
-                                            sx={{ textTransform: 'none', bgcolor: '#6366F1', '&:hover': { bgcolor: '#4F46E5' } }}
+                                            sx={{ textTransform: 'none', bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' } }}
                                         >
                                             {isSaving ? 'Saving...' : 'Save Changes'}
                                         </Button>
@@ -358,6 +360,22 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                                 </>
                             ) : (
                                 <>
+                                    {canAccessKB && (document.saved || ['saved', 'verified'].includes(document.status)) && (
+                                        <Button
+                                            variant="contained"
+                                            startIcon={<SmartToyIcon />}
+                                            onClick={() => navigate('/knowledge-base/ai-assistant', {
+                                                state: { targetDocumentId: document.id, docTitle: document.fileName }
+                                            })}
+                                            sx={{
+                                                textTransform: 'none',
+                                                background: 'linear-gradient(135deg, #328CDE, #1967B2)',
+                                                '&:hover': { boxShadow: '0 4px 12px rgba(25,103,178,0.35)' }
+                                            }}
+                                        >
+                                            Chat Dokumen Ini (AI)
+                                        </Button>
+                                    )}
                                     {canVerify && (
                                         document.saved ? (
                                             <Button
@@ -510,7 +528,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                                     fullWidth
                                     variant="contained"
                                     startIcon={<DownloadIcon />}
-                                    sx={{ bgcolor: '#6366F1', textTransform: 'none', mb: 1.5, '&:hover': { bgcolor: '#4F46E5' } }}
+                                    sx={{ bgcolor: '#1967B2', textTransform: 'none', mb: 1.5, '&:hover': { bgcolor: '#0E4378' } }}
                                     href={document.filePath ? getImageUrl(document.filePath) : '#'}
                                     target="_blank"
                                     disabled={!document.filePath}
@@ -752,7 +770,7 @@ const ScanDetailEditPage = ({ user: userProp }) => {
                         startIcon={<DownloadIcon />}
                         href={document?.filePath ? getImageUrl(document?.filePath) : '#'}
                         target="_blank"
-                        sx={{ bgcolor: '#6366F1', textTransform: 'none', '&:hover': { bgcolor: '#4F46E5' } }}
+                        sx={{ bgcolor: '#1967B2', textTransform: 'none', '&:hover': { bgcolor: '#0E4378' } }}
                     >
                         Download Original
                     </Button>

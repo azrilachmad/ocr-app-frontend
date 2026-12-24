@@ -36,7 +36,7 @@ export const ProtectedRoute = ({ children }) => {
                     justifyContent: 'center',
                     alignItems: 'center',
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                    background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
                 }}
             >
                 <CircularProgress sx={{ color: 'white' }} />
@@ -55,9 +55,17 @@ export const ProtectedRoute = ({ children }) => {
 
     // Role-based Feature Access Control
     if (user.role !== 'superadmin' && user.features) {
-
         // Enforce Upload toggle (if applicable in the future)
         if (location.pathname.startsWith('/upload') && user.features.uploadDocument === false) {
+            return <Navigate to="/dashboard" replace />;
+        }
+
+        // Enforce Knowledge Base feature toggle (admin bypasses toggle)
+        if (
+            location.pathname.startsWith('/knowledge-base') &&
+            user.role !== 'admin' &&
+            user.features.knowledgeBase !== true
+        ) {
             return <Navigate to="/dashboard" replace />;
         }
     }
@@ -111,7 +119,7 @@ export const PublicRoute = ({ children }) => {
                     justifyContent: 'center',
                     alignItems: 'center',
                     minHeight: '100vh',
-                    background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'
+                    background: 'linear-gradient(135deg, #0E4378 0%, #1967B2 100%)'
                 }}
             >
                 <CircularProgress sx={{ color: 'white' }} />

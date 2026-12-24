@@ -30,10 +30,10 @@ const GOOGLE_MIME_ICONS = {
     'application/vnd.google-apps.spreadsheet': { icon: SheetIcon, color: '#0F9D58' },
     'application/vnd.google-apps.presentation': { icon: SlidesIcon, color: '#F4B400' },
     'application/pdf': { icon: PdfIcon, color: '#EA4335' },
-    'image/jpeg': { icon: ImageIcon, color: '#8B5CF6' },
-    'image/png': { icon: ImageIcon, color: '#8B5CF6' },
-    'image/gif': { icon: ImageIcon, color: '#8B5CF6' },
-    'image/webp': { icon: ImageIcon, color: '#8B5CF6' },
+    'image/jpeg': { icon: ImageIcon, color: '#328CDE' },
+    'image/png': { icon: ImageIcon, color: '#328CDE' },
+    'image/gif': { icon: ImageIcon, color: '#328CDE' },
+    'image/webp': { icon: ImageIcon, color: '#328CDE' },
 };
 
 const getFileIconInfo = (mimeType) => {

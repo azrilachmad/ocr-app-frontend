@@ -85,7 +85,7 @@ const formatRelativeTime = (dateString) => {
 // Document type config
 const documentTypeConfig = {
   'KTP': { icon: <PermIdentity />, color: '#3B82F6' },
-  'KK': { icon: <Groups />, color: '#8B5CF6' },
+  'KK': { icon: <Groups />, color: '#328CDE' },
   'STNK': { icon: <TwoWheeler />, color: '#22C55E' },
   'BPKB': { icon: <CardIcon />, color: '#F59E0B' },
   'Invoice': { icon: <ReceiptIcon />, color: '#EF4444' }
@@ -167,7 +167,7 @@ const Dashboard = () => {
       { title: 'Total Scans', value: overview.totalScans?.toLocaleString() || '0', icon: <DescriptionIcon />, color: '#2563EB' },
       { title: 'Successful', value: overview.successful?.toLocaleString() || '0', change: `${overview.successRate || 0}%`, icon: <CheckCircleIcon />, color: '#16A34A', positive: true },
       { title: 'Processing', value: overview.processing?.toString() || '0', badge: 'Pending', icon: <ScheduleIcon />, color: '#D97706', warning: true },
-      { title: 'Saved Records', value: overview.savedCount?.toLocaleString() || '0', badge: 'Total', icon: <StorageIcon />, color: '#9333EA' },
+      { title: 'Saved Records', value: overview.savedCount?.toLocaleString() || '0', badge: 'Total', icon: <StorageIcon />, color: '#1967B2' },
     ];
   }, [overview]);
 
@@ -210,7 +210,7 @@ const Dashboard = () => {
   const { linePath, areaPath, points, maxScans } = generateChartPath();
 
   // Document type colors for donut chart
-  const typeColors = ['#3B82F6', '#22C55E', '#F59E0B', '#8B5CF6', '#EF4444', '#06B6D4'];
+  const typeColors = ['#3B82F6', '#22C55E', '#F59E0B', '#328CDE', '#EF4444', '#06B6D4'];
 
   // Validate date range (max 1 month)
   const handleStartDateChange = (e) => {
@@ -377,8 +377,8 @@ const Dashboard = () => {
                         <svg width="100%" height="200" viewBox="0 0 600 200" preserveAspectRatio="none" style={{ position: 'absolute', top: 0, left: 0 }}>
                           <defs>
                             <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                              <stop offset="0%" stopColor="#6366F1" stopOpacity="0.3" />
-                              <stop offset="100%" stopColor="#6366F1" stopOpacity="0.05" />
+                              <stop offset="0%" stopColor="#1967B2" stopOpacity="0.3" />
+                              <stop offset="100%" stopColor="#1967B2" stopOpacity="0.05" />
                             </linearGradient>
                           </defs>
                           {areaPath && <path d={areaPath} fill="url(#areaGradient)" />}
@@ -386,7 +386,7 @@ const Dashboard = () => {
                             <path
                               d={linePath}
                               fill="none"
-                              stroke="#6366F1"
+                              stroke="#1967B2"
                               strokeWidth="2.5"
                               strokeLinecap="round"
                               strokeLinejoin="round"
@@ -407,7 +407,7 @@ const Dashboard = () => {
                                 cx={p.x}
                                 cy={p.y}
                                 r={hoveredPoint?.index === i ? 6 : 4}
-                                fill="#6366F1"
+                                fill="#1967B2"
                                 style={{ transition: 'r 0.15s ease' }}
                               />
                             </g>
@@ -582,8 +582,8 @@ const Dashboard = () => {
             <Card elevation={0} sx={{ border: '1px solid #E5E7EB', borderRadius: 3, height: '100%' }}>
               <CardContent sx={{ p: 4 }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 3 }}>
-                  <Box sx={{ width: 40, height: 40, borderRadius: 2, bgcolor: '#EEF2FF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <SpeedIcon sx={{ color: '#6366F1', fontSize: 22 }} />
+                  <Box sx={{ width: 40, height: 40, borderRadius: 2, bgcolor: '#E1EFFA', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <SpeedIcon sx={{ color: '#1967B2', fontSize: 22 }} />
                   </Box>
                   <Box>
                     <Typography sx={{ color: '#111827', fontSize: '18px', fontWeight: 700 }}>AI Confidence</Typography>
@@ -599,7 +599,7 @@ const Dashboard = () => {
                 ) : (
                   <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                     {confidenceData.slice(0, 5).map((item, index) => {
-                      const barColors = ['#6366F1', '#22C55E', '#3B82F6', '#F59E0B', '#EF4444'];
+                      const barColors = ['#1967B2', '#22C55E', '#3B82F6', '#F59E0B', '#EF4444'];
                       const color = barColors[index % barColors.length];
                       const pct = item.avgConfidence || 0;
                       return (
@@ -645,7 +645,7 @@ const Dashboard = () => {
                     {(() => {
                       const maxTime = Math.max(...processingTimeData.map(d => d.avgTime), 1);
                       return processingTimeData.slice(0, 5).map((item, index) => {
-                        const barColors = ['#F59E0B', '#3B82F6', '#22C55E', '#8B5CF6', '#EF4444'];
+                        const barColors = ['#F59E0B', '#3B82F6', '#22C55E', '#328CDE', '#EF4444'];
                         const color = barColors[index % barColors.length];
                         const pct = (item.avgTime / maxTime) * 100;
                         return (
@@ -765,7 +765,7 @@ const Dashboard = () => {
                     variant="contained"
                     startIcon={<UploadIcon />}
                     onClick={() => navigate('/upload')}
-                    sx={{ mt: 1, bgcolor: '#6366F1', '&:hover': { bgcolor: '#4F46E5' }, textTransform: 'none' }}
+                    sx={{ mt: 1, bgcolor: '#1967B2', '&:hover': { bgcolor: '#0E4378' }, textTransform: 'none' }}
                   >
                     Start Scanning
                   </Button>
@@ -790,7 +790,7 @@ const Dashboard = () => {
                           completed: { bg: '#DCFCE7', color: '#16A34A' },
                           processing: { bg: '#FEF3C7', color: '#D97706' },
                           saved: { bg: '#DBEAFE', color: '#2563EB' },
-                          verified: { bg: '#EDE9FE', color: '#7C3AED' },
+                          verified: { bg: '#E1EFFA', color: '#0E4378' },
                           failed: { bg: '#FEE2E2', color: '#DC2626' }
                         };
                         const statusStyle = statusColors[scan.status] || statusColors.processing;

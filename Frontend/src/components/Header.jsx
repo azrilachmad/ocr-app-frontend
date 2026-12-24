@@ -16,6 +16,10 @@ const pageConfig = {
   '/documents': { title: 'Saved Documents', subtitle: 'Browse all saved document records' },
 
   '/settings': { title: 'Settings', subtitle: 'Manage your account preferences' },
+  // Knowledge Base routes
+  '/knowledge-base': { title: 'Knowledge Base', subtitle: 'Explore documents, categories, and insights' },
+  '/knowledge-base/files': { title: 'File Directory', subtitle: 'Browse and manage Knowledge Base files' },
+  '/knowledge-base/ai-assistant': { title: 'AI Assistant', subtitle: 'Ask questions and analyze documents with AI' },
   // Admin routes
   '/admin/dashboard': { title: 'Admin Dashboard', subtitle: 'Overview of system statistics and recent activity' },
   '/admin/users': { title: 'User Management', subtitle: 'Manage all user accounts and their access' },
@@ -36,6 +40,12 @@ const getPageConfig = (pathname) => {
   // Handle dynamic routes
   if (pathname.startsWith('/history/')) {
     return { title: 'Document Details', subtitle: 'View and edit document information' };
+  }
+  if (pathname.startsWith('/knowledge-base/categories/')) {
+    return { title: 'Knowledge Base Category', subtitle: 'Browse documents in this category' };
+  }
+  if (pathname.startsWith('/knowledge-base/articles/')) {
+    return { title: 'Document Detail', subtitle: 'View extracted summary, structured data, and file' };
   }
 
   // Default fallback
@@ -214,7 +224,7 @@ const Header = ({ handleDrawerToggle, drawerWidth }) => {
               }}
             >
               <Avatar
-                sx={{ width: 36, height: 36, bgcolor: '#6366F1', fontSize: '14px', fontWeight: 600 }}
+                sx={{ width: 36, height: 36, bgcolor: '#1967B2', fontSize: '14px', fontWeight: 600 }}
               >
                 {initials}
               </Avatar>

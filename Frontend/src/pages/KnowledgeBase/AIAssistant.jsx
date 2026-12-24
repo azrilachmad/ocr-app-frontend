@@ -1,0 +1,614 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import {
+    Box, Typography, TextField, Button, Paper, IconButton,
+    CircularProgress, Avatar, List, ListItemButton,
+    ListItemText, ListItemIcon, Tooltip,
+    Dialog, DialogTitle, DialogContent, Tabs, Tab
+} from '@mui/material';
+import {
+    Send as SendIcon, ArrowBack, Add as AddIcon,
+    Delete as DeleteIcon, SmartToy as AIIcon,
+    Chat as ChatIcon, AutoStories as KBIcon
+} from '@mui/icons-material';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import ChartRenderer, { parseChartBlocks } from '../../components/ChartRenderer';
+import {
+    getChatSessions, createChatSession, getChatMessages,
+    sendChatMessage, deleteChatSession, getPopularArticles, getArticle
+} from '../../services/kbService';
+import { useUser } from '../../contexts/UserContext';
+
+const DRAWER_WIDTH = 260;
+
+const KBAIAssistant = () => {
+    const navigate = useNavigate();
+    const user = useUser();
+    const messagesEndRef = useRef(null);
+
+    const [sessions, setSessions] = useState([]);
+    const [activeSession, setActiveSession] = useState(null);
+    const [messages, setMessages] = useState([]);
+    const [input, setInput] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [sessionsLoading, setSessionsLoading] = useState(true);
+
+    const location = useLocation();
+    const deepScanTarget = location.state?.targetDocumentId || null;
+    const deepScanTitle = location.state?.docTitle || 'Dokumen';
+    const hasInitializedDeepScan = useRef(false);
+
+    const activeSessionData = sessions.find(s => s.id === activeSession);
+    const activeTargetId = activeSessionData?.targetDocumentId || null;
+
+    const [targetDocContent, setTargetDocContent] = useState(null);
+    const [targetDocLoading, setTargetDocLoading] = useState(false);
+    const [docViewTab, setDocViewTab] = useState(0);
+
+    const [docModalOpen, setDocModalOpen] = useState(false);
+    const [recentDocs, setRecentDocs] = useState([]);
+    const [docsLoading, setDocsLoading] = useState(false);
+
+    const handleOpenDocModal = async () => {
+        setDocModalOpen(true);
+        setDocsLoading(true);
+        try {
+            const res = await getPopularArticles();
+            setRecentDocs(res.data?.data || []);
+        } catch (e) {
+            console.error('Failed fetching docs', e);
+        } finally {
+            setDocsLoading(false);
+        }
+    };
+
+    const handleSelectDeepScan = async (doc) => {
+        try {
+            const createRes = await createChatSession(`Analisis: ${doc.fileName}`, doc.id);
+            if (createRes.data?.data) {
+                setSessions(prev => [createRes.data.data, ...prev]);
+                setActiveSession(createRes.data.data.id);
+                setMessages([]);
+            }
+        } catch (e) {
+            console.error('Failed creating deep scan session', e);
+        }
+        setDocModalOpen(false);
+    };
+
+    useEffect(() => {
+        fetchSessions();
+    }, []);
+
+    useEffect(() => {
+        if (activeSession) fetchMessages(activeSession);
+        else setMessages([]);
+    }, [activeSession]);
+
+    useEffect(() => {
+        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, [messages]);
+
+    useEffect(() => {
+        if (activeTargetId) {
+            const fetchTargetDoc = async () => {
+                setTargetDocLoading(true);
+                try {
+                    const res = await getArticle(`doc-${activeTargetId}`);
+                    setTargetDocContent(res.data?.data || null);
+                } catch (e) {
+                    console.error('Failed fetching target document:', e);
+                    setTargetDocContent(null);
+                } finally {
+                    setTargetDocLoading(false);
+                }
+            };
+            fetchTargetDoc();
+        } else {
+            setTargetDocContent(null);
+        }
+    }, [activeTargetId]);
+
+    const fetchSessions = async () => {
+        try {
+            setSessionsLoading(true);
+            const res = await getChatSessions();
+            let list = res.data?.data || [];
+
+            if (deepScanTarget && !hasInitializedDeepScan.current) {
+                hasInitializedDeepScan.current = true;
+                const existingSession = list.find(s => s.targetDocumentId === deepScanTarget);
+
+                if (existingSession) {
+                    setActiveSession(existingSession.id);
+                } else {
+                    const createRes = await createChatSession(`Analisis: ${deepScanTitle}`, deepScanTarget);
+                    if (createRes.data?.data) {
+                        list = [createRes.data.data, ...list];
+                        setActiveSession(createRes.data.data.id);
+                    }
+                }
+
+                navigate('/knowledge-base/ai-assistant', { replace: true, state: {} });
+            } else if (!activeSession && list.length > 0) {
+                setActiveSession(list[0].id);
+            }
+
+            setSessions(list);
+        } catch (e) {
+            console.error('Failed to fetch sessions:', e);
+        } finally {
+            setSessionsLoading(false);
+        }
+    };
+
+    const fetchMessages = async (sessionId) => {
+        try {
+            const res = await getChatMessages(sessionId);
+            setMessages(res.data?.data || []);
+        } catch (e) {
+            console.error('Failed to fetch messages:', e);
+        }
+    };
+
+    const handleNewSession = async () => {
+        try {
+            const res = await createChatSession('New Conversation');
+            const newSession = res.data?.data;
+            if (newSession) {
+                setSessions(prev => [newSession, ...prev]);
+                setActiveSession(newSession.id);
+                setMessages([]);
+            }
+        } catch (e) {
+            console.error('Failed to create session:', e);
+        }
+    };
+
+    const handleDeleteSession = async (sessionId) => {
+        try {
+            await deleteChatSession(sessionId);
+            setSessions(prev => prev.filter(s => s.id !== sessionId));
+            if (activeSession === sessionId) {
+                const remaining = sessions.filter(s => s.id !== sessionId);
+                setActiveSession(remaining.length > 0 ? remaining[0].id : null);
+            }
+        } catch (e) {
+            console.error('Failed to delete session:', e);
+        }
+    };
+
+    const handleSend = async (e) => {
+        e.preventDefault();
+        if (!input.trim() || loading) return;
+
+        const userMsg = input.trim();
+        setInput('');
+
+        let sessionId = activeSession;
+        if (!sessionId) {
+            try {
+                const res = await createChatSession(userMsg.substring(0, 30));
+                const newSession = res.data?.data;
+                if (newSession) {
+                    setSessions(prev => [newSession, ...prev]);
+                    sessionId = newSession.id;
+                    setActiveSession(sessionId);
+                }
+            } catch (e) {
+                console.error('Failed to create session:', e);
+                return;
+            }
+        }
+
+        setMessages(prev => [...prev, {
+            id: Date.now(),
+            role: 'user',
+            content: userMsg,
+            createdAt: new Date().toISOString()
+        }]);
+
+        try {
+            setLoading(true);
+            const res = await sendChatMessage(sessionId, userMsg);
+            const responseData = res.data?.data;
+            if (responseData?.assistantMessage) {
+                setMessages(prev => [...prev, responseData.assistantMessage]);
+            }
+            fetchSessions();
+        } catch (err) {
+            setMessages(prev => [...prev, {
+                id: Date.now() + 1,
+                role: 'assistant',
+                content: 'Maaf, terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.',
+                createdAt: new Date().toISOString()
+            }]);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    return (
+        <Box sx={{ display: 'flex', height: 'calc(100vh - 142px)', bgcolor: '#F8FAFC', mt: '88px', overflow: 'hidden' }}>
+            {/* Sessions Sidebar */}
+            <Box sx={{
+                width: DRAWER_WIDTH, flexShrink: 0, borderRight: '1px solid #E2E8F0',
+                bgcolor: 'white', display: { xs: 'none', md: 'flex' }, flexDirection: 'column'
+            }}>
+                <Box sx={{
+                    p: 2, borderBottom: '1px solid #E2E8F0',
+                    display: 'flex', alignItems: 'center', gap: 1
+                }}>
+                    <IconButton size="small" onClick={() => navigate('/knowledge-base')} sx={{ color: '#64748B' }}>
+                        <ArrowBack fontSize="small" />
+                    </IconButton>
+                    <Box sx={{ flex: 1 }}>
+                        <Typography sx={{ fontSize: '14px', fontWeight: 600, color: '#0F172A' }}>
+                            AI Assistant
+                        </Typography>
+                    </Box>
+                    <Tooltip title="New conversation">
+                        <IconButton size="small" onClick={handleNewSession} sx={{
+                            bgcolor: '#1967B2', color: 'white', '&:hover': { bgcolor: '#0E4378' }
+                        }}>
+                            <AddIcon fontSize="small" />
+                        </IconButton>
+                    </Tooltip>
+                </Box>
+
+                <Box sx={{ flex: 1, overflowY: 'auto' }}>
+                    {sessionsLoading ? (
+                        <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+                            <CircularProgress size={24} />
+                        </Box>
+                    ) : sessions.length === 0 ? (
+                        <Box sx={{ textAlign: 'center', py: 4, px: 2 }}>
+                            <ChatIcon sx={{ fontSize: 40, color: '#CBD5E1', mb: 1 }} />
+                            <Typography sx={{ fontSize: '13px', color: '#94A3B8' }}>
+                                Belum ada percakapan
+                            </Typography>
+                        </Box>
+                    ) : (
+                        <List sx={{ px: 1, py: 0.5 }}>
+                            {sessions.map((session) => (
+                                <ListItemButton
+                                    key={session.id}
+                                    selected={activeSession === session.id}
+                                    onClick={() => setActiveSession(session.id)}
+                                    sx={{
+                                        borderRadius: 2, mb: 0.5, py: 1.2,
+                                        '&.Mui-selected': {
+                                            bgcolor: '#E1EFFA', '&:hover': { bgcolor: '#CBE2F6' }
+                                        }
+                                    }}
+                                >
+                                    <ListItemIcon sx={{ minWidth: 32 }}>
+                                        <ChatIcon sx={{ fontSize: 18, color: activeSession === session.id ? '#1967B2' : '#94A3B8' }} />
+                                    </ListItemIcon>
+                                    <ListItemText
+                                        primary={session.title || 'Untitled'}
+                                        primaryTypographyProps={{
+                                            fontSize: '13px', fontWeight: activeSession === session.id ? 600 : 400,
+                                            color: activeSession === session.id ? '#0E4378' : '#374151',
+                                            noWrap: true
+                                        }}
+                                    />
+                                    <IconButton size="small" onClick={(e) => { e.stopPropagation(); handleDeleteSession(session.id); }}
+                                        sx={{ opacity: 0.3, '&:hover': { opacity: 1, color: '#EF4444' } }}>
+                                        <DeleteIcon sx={{ fontSize: 16 }} />
+                                    </IconButton>
+                                </ListItemButton>
+                            ))}
+                        </List>
+                    )}
+                </Box>
+            </Box>
+
+            {/* Split Screen Area */}
+            <Box sx={{ flex: 1, display: 'flex', overflow: 'hidden' }}>
+                {/* Main Chat Area */}
+                <Box sx={{ flex: activeTargetId ? 1.5 : 1, display: 'flex', flexDirection: 'column', borderRight: activeTargetId ? '1px solid #E2E8F0' : 'none', minWidth: 0 }}>
+                    {/* Chat Header */}
+                    <Box sx={{
+                        px: 3, py: 1.5, borderBottom: '1px solid #E2E8F0', bgcolor: 'white',
+                        display: 'flex', alignItems: 'center', gap: 2
+                    }}>
+                        <Box sx={{
+                            width: 36, height: 36, borderRadius: 2,
+                            background: 'linear-gradient(135deg, #328CDE, #1967B2)',
+                            display: 'flex', alignItems: 'center', justifyContent: 'center'
+                        }}>
+                            <AIIcon sx={{ fontSize: 20, color: 'white' }} />
+                        </Box>
+                        <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between', minWidth: 0 }}>
+                            <Box sx={{ minWidth: 0 }}>
+                                <Typography sx={{ fontSize: '15px', fontWeight: 600, color: '#0F172A' }} noWrap>
+                                    {activeSessionData?.title || 'Knowledge Base AI'}
+                                </Typography>
+                                <Typography sx={{ fontSize: '12px', color: '#64748B' }} noWrap>
+                                    {activeSessionData?.targetDocumentId
+                                        ? `Fokus Analisis: ${activeSessionData.title.replace('Analisis: ', '')}`
+                                        : 'Sesi Obrolan General Knowledge Base'}
+                                </Typography>
+                            </Box>
+                            {sessions.find(s => s.id === activeSession)?.targetDocumentId && (
+                                <Box sx={{
+                                    display: 'flex', alignItems: 'center', gap: 1,
+                                    px: 1.5, py: 0.5, borderRadius: 2, flexShrink: 0,
+                                    bgcolor: '#F0FDF4', border: '1px solid #BBF7D0'
+                                }}>
+                                    <Box sx={{ width: 6, height: 6, borderRadius: '50%', bgcolor: '#22C55E' }} />
+                                    <Typography sx={{ fontSize: '12px', fontWeight: 600, color: '#166534' }}>
+                                        Deep Analysis Mode
+                                    </Typography>
+                                </Box>
+                            )}
+                        </Box>
+                    </Box>
+
+                    {/* Messages */}
+                    <Box sx={{ flex: 1, overflowY: 'auto', px: 3, py: 3 }}>
+                        {messages.length === 0 && !loading && (
+                            <Box sx={{ textAlign: 'center', py: 6 }}>
+                                <AIIcon sx={{ fontSize: 56, color: '#E2E8F0', mb: 2 }} />
+                                <Typography sx={{ fontSize: '20px', fontWeight: 600, color: '#374151', mb: 1 }}>
+                                    Mulai Percakapan
+                                </Typography>
+                                <Typography sx={{ fontSize: '14px', color: '#94A3B8', maxWidth: 400, mx: 'auto' }}>
+                                    Tanyakan apa saja tentang dokumen, laporan, atau data organisasi Anda
+                                </Typography>
+                                <Box sx={{ display: 'flex', gap: 1, justifyContent: 'center', flexWrap: 'wrap', mt: 3 }}>
+                                    {['Ringkas dokumen terbaru saya', 'Bandingkan data antar laporan', 'Cari informasi penting di dokumen'].map((q, i) => (
+                                        <Button key={i} variant="outlined" size="small"
+                                            onClick={() => setInput(q)}
+                                            sx={{
+                                                borderRadius: 5, fontSize: '12px', borderColor: '#E2E8F0',
+                                                color: '#64748B', textTransform: 'none',
+                                                '&:hover': { borderColor: '#1967B2', color: '#1967B2', bgcolor: '#E1EFFA' }
+                                            }}>
+                                            {q}
+                                        </Button>
+                                    ))}
+                                </Box>
+                            </Box>
+                        )}
+
+                        {messages.map((msg, i) => (
+                            <Box key={msg.id || i} sx={{
+                                display: 'flex', justifyContent: msg.role === 'user' ? 'flex-end' : 'flex-start',
+                                mb: 2, animationDelay: '0.1s'
+                            }} className="fade-in-up">
+                                {msg.role !== 'user' && (
+                                    <Avatar sx={{
+                                        width: 32, height: 32, mr: 1.5, mt: 0.5,
+                                        background: 'linear-gradient(135deg, #328CDE, #1967B2)', fontSize: '14px'
+                                    }}>
+                                        <AIIcon sx={{ fontSize: 18 }} />
+                                    </Avatar>
+                                )}
+                                <Paper elevation={0} sx={{
+                                    maxWidth: '75%', p: 2, borderRadius: 2.5,
+                                    bgcolor: msg.role === 'user' ? '#0E4378' : 'white',
+                                    color: msg.role === 'user' ? 'white' : '#1F2937',
+                                    border: msg.role !== 'user' ? '1px solid #E2E8F0' : 'none',
+                                    wordBreak: 'break-word', overflowX: 'auto',
+                                    '& table': { borderCollapse: 'collapse', width: '100%', my: 1, fontSize: '13px' },
+                                    '& th, & td': { border: '1px solid #E2E8F0', px: 1.5, py: 0.8, textAlign: 'left' },
+                                    '& th': { bgcolor: '#F8FAFC', fontWeight: 600 },
+                                    '& ul, & ol': { pl: 2.5, my: 0.5 },
+                                    '& li': { mb: 0.3, fontSize: '14px' },
+                                    '& h1, & h2, & h3': { mt: 1, mb: 0.5 },
+                                    '& p': { my: 0.3, fontSize: '14px', lineHeight: 1.7 },
+                                    '& code': { bgcolor: '#F1F5F9', px: 0.8, py: 0.2, borderRadius: 1, fontSize: '12px' },
+                                    '& strong': { fontWeight: 600 }
+                                }}>
+                                    {msg.role === 'user' ? (
+                                        <Typography sx={{ fontSize: '14px', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
+                                            {msg.content}
+                                        </Typography>
+                                    ) : (
+                                        parseChartBlocks(msg.content).map((block, bi) =>
+                                            block.type === 'chart' ? (
+                                                <ChartRenderer key={bi} chartData={block.data} />
+                                            ) : (
+                                                <ReactMarkdown key={bi} remarkPlugins={[remarkGfm]}>
+                                                    {block.content}
+                                                </ReactMarkdown>
+                                            )
+                                        )
+                                    )}
+                                </Paper>
+                                {msg.role === 'user' && (
+                                    <Avatar sx={{
+                                        width: 32, height: 32, ml: 1.5, mt: 0.5,
+                                        bgcolor: '#1967B2', fontSize: '13px'
+                                    }}>
+                                        {user?.name?.charAt(0)?.toUpperCase() || 'U'}
+                                    </Avatar>
+                                )}
+                            </Box>
+                        ))}
+
+                        {loading && (
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 2 }}>
+                                <Avatar sx={{
+                                    width: 32, height: 32,
+                                    background: 'linear-gradient(135deg, #328CDE, #1967B2)'
+                                }}>
+                                    <AIIcon sx={{ fontSize: 18 }} />
+                                </Avatar>
+                                <Paper elevation={0} sx={{ p: 2, borderRadius: 2.5, border: '1px solid #E2E8F0' }}>
+                                    <Box sx={{ display: 'flex', gap: 0.5 }}>
+                                        {[0, 1, 2].map(i => (
+                                            <Box key={i} sx={{
+                                                width: 8, height: 8, borderRadius: '50%', bgcolor: '#94A3B8',
+                                                animation: 'float 1.4s ease-in-out infinite',
+                                                animationDelay: `${i * 0.16}s`
+                                            }} />
+                                        ))}
+                                    </Box>
+                                </Paper>
+                            </Box>
+                        )}
+                        <div ref={messagesEndRef} />
+                    </Box>
+
+                    {/* Input */}
+                    <Box component="form" onSubmit={handleSend} sx={{
+                        px: 3, py: 2, borderTop: '1px solid #E2E8F0', bgcolor: 'white'
+                    }}>
+                        <Box sx={{
+                            display: 'flex', alignItems: 'center', gap: 1,
+                            border: '2px solid #E2E8F0', borderRadius: 3, px: 2, py: 0.5,
+                            transition: 'border-color 0.3s', '&:focus-within': { borderColor: '#1967B2' }
+                        }}>
+                            <Tooltip title="Mode Chat 1 Dokumen Spesifik">
+                                <IconButton onClick={handleOpenDocModal} sx={{
+                                    color: '#1967B2', bgcolor: '#E1EFFA', width: 36, height: 36,
+                                    '&:hover': { bgcolor: '#CBE2F6' }
+                                }}>
+                                    <AddIcon sx={{ fontSize: 20 }} />
+                                </IconButton>
+                            </Tooltip>
+                            <TextField
+                                fullWidth multiline maxRows={4} placeholder="Ketik pertanyaan Anda..."
+                                value={input} onChange={(e) => setInput(e.target.value)}
+                                onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(e); } }}
+                                InputProps={{ sx: { '& fieldset': { border: 'none' } } }}
+                                sx={{ '& .MuiInputBase-root': { p: 0 } }}
+                            />
+                            <IconButton type="submit" disabled={!input.trim() || loading} sx={{
+                                bgcolor: input.trim() ? '#0E4378' : '#E2E8F0',
+                                color: 'white', width: 40, height: 40,
+                                '&:hover': { bgcolor: '#0B335C' },
+                                '&.Mui-disabled': { bgcolor: '#E2E8F0', color: '#94A3B8' }
+                            }}>
+                                <SendIcon sx={{ fontSize: 18 }} />
+                            </IconButton>
+                        </Box>
+                        <Typography sx={{ textAlign: 'center', mt: 1, fontSize: '11px', color: '#CBD5E1' }}>
+                            AI dapat membuat kesalahan. Verifikasi informasi penting secara manual.
+                        </Typography>
+                    </Box>
+                </Box>
+
+                {/* Right Document Viewer Panel */}
+                {activeTargetId && (
+                    <Box sx={{ flex: 1, display: 'flex', flexDirection: 'column', bgcolor: 'white', minWidth: 0 }}>
+                        <Box sx={{ px: 3, py: 2, borderBottom: '1px solid #E2E8F0', bgcolor: '#F8FAFC', display: 'flex', alignItems: 'center' }}>
+                            <KBIcon sx={{ color: '#64748B', mr: 1, fontSize: 18 }} />
+                            <Typography sx={{ fontSize: '13px', fontWeight: 600, color: '#475569' }}>
+                                Dokumen Target Analisis
+                            </Typography>
+                        </Box>
+
+                        <Box sx={{ flex: 1, overflowY: 'auto', p: 3 }}>
+                            {targetDocLoading ? (
+                                <Box sx={{ display: 'flex', justifyContent: 'center', py: 8 }}>
+                                    <CircularProgress size={30} />
+                                </Box>
+                            ) : targetDocContent ? (
+                                <Box>
+                                    <Box sx={{ borderBottom: 1, borderColor: 'divider', mb: 3 }}>
+                                        <Tabs value={docViewTab} onChange={(e, val) => setDocViewTab(val)} aria-label="document view tabs" sx={{ minHeight: 40 }}>
+                                            <Tab label="Summary" sx={{ textTransform: 'none', fontWeight: 600, fontSize: '13px', minHeight: 40, py: 1 }} />
+                                        </Tabs>
+                                    </Box>
+
+                                    <Typography sx={{ fontSize: '18px', fontWeight: 700, color: '#0F172A', mb: 1 }}>
+                                        {targetDocContent.title}
+                                    </Typography>
+
+                                    <Box sx={{ display: 'flex', gap: 1, mb: 3, flexWrap: 'wrap' }}>
+                                        {targetDocContent.summary && (
+                                            <Typography sx={{ fontSize: '11px', fontWeight: 600, color: '#64748B', bgcolor: '#F1F5F9', px: 1, py: 0.5, borderRadius: 1 }}>
+                                                {targetDocContent.summary.split('•')[0].trim()}
+                                            </Typography>
+                                        )}
+                                        <Typography sx={{ fontSize: '11px', fontWeight: 600, color: '#64748B', bgcolor: '#F1F5F9', px: 1, py: 0.5, borderRadius: 1 }}>
+                                            {new Date(targetDocContent.createdAt).toLocaleDateString('id-ID')}
+                                        </Typography>
+                                    </Box>
+
+                                    {docViewTab === 0 && (
+                                        <>
+                                            {targetDocContent.content?.Summary ? (
+                                                <Box sx={{ mb: 4 }}>
+                                                    <Typography sx={{ fontSize: '12px', fontWeight: 700, color: '#0E4378', mb: 1, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                                                        Ringkasan Eksekutif
+                                                    </Typography>
+                                                    <Typography sx={{ fontSize: '13px', color: '#475569', lineHeight: 1.7, whiteSpace: 'pre-wrap' }}>
+                                                        {targetDocContent.content.Summary}
+                                                    </Typography>
+                                                </Box>
+                                            ) : (
+                                                <Typography sx={{ fontSize: '13px', color: '#94A3B8', fontStyle: 'italic', textAlign: 'center', py: 4 }}>
+                                                    Summary dokumen tidak tersedia.
+                                                </Typography>
+                                            )}
+                                        </>
+                                    )}
+                                </Box>
+                            ) : (
+                                <Typography sx={{ fontSize: '13px', color: '#EF4444', textAlign: 'center', mt: 4 }}>
+                                    Gagal memuat dokumen.
+                                </Typography>
+                            )}
+                        </Box>
+                    </Box>
+                )}
+            </Box>
+
+            {/* Select Doc Modal */}
+            <Dialog open={docModalOpen} onClose={() => setDocModalOpen(false)} maxWidth="sm" fullWidth>
+                <DialogTitle sx={{ display: 'flex', alignItems: 'center', gap: 1, fontSize: '16px', fontWeight: 600 }}>
+                    <AddIcon sx={{ color: '#1967B2' }} />
+                    Pilih Dokumen untuk Deep Analysis
+                </DialogTitle>
+                <DialogContent dividers>
+                    <Typography sx={{ fontSize: '13px', color: '#64748B', mb: 2 }}>
+                        Pilih satu dokumen untuk dianalisis secara spesifik.
+                        AI akan memfokuskan memori hanya pada isi dokumen ini.
+                    </Typography>
+
+                    {docsLoading ? (
+                        <Box sx={{ display: 'flex', justifyContent: 'center', py: 4 }}>
+                            <CircularProgress size={24} />
+                        </Box>
+                    ) : recentDocs.length === 0 ? (
+                        <Typography sx={{ textAlign: 'center', py: 2, color: '#94A3B8', fontSize: '14px' }}>
+                            Oops, Anda belum memiliki dokumen yang diproses.
+                        </Typography>
+                    ) : (
+                        <List sx={{ p: 0 }}>
+                            {recentDocs.map((doc) => (
+                                <ListItemButton key={doc.id} onClick={() => handleSelectDeepScan(doc)}
+                                    sx={{
+                                        borderRadius: 2, mb: 1, border: '1px solid #E2E8F0',
+                                        '&:hover': { borderColor: '#1967B2', bgcolor: '#E1EFFA' }
+                                    }}
+                                >
+                                    <ListItemIcon sx={{ minWidth: 36 }}>
+                                        <KBIcon sx={{ fontSize: 20, color: '#64748B' }} />
+                                    </ListItemIcon>
+                                    <ListItemText
+                                        primary={doc.fileName}
+                                        secondary={`${doc.documentType} • ${new Date(doc.scannedAt).toLocaleDateString('id-ID')}`}
+                                        primaryTypographyProps={{ fontSize: '13px', fontWeight: 600, color: '#1E293B', noWrap: true }}
+                                        secondaryTypographyProps={{ fontSize: '11px' }}
+                                    />
+                                    <Button size="small" variant="text" sx={{ minWidth: 'auto', textTransform: 'none', fontSize: '12px', fontWeight: 600 }}>
+                                        Pilih
+                                    </Button>
+                                </ListItemButton>
+                            ))}
+                        </List>
+                    )}
+                </DialogContent>
+            </Dialog>
+        </Box>
+    );
+};
+
+export default KBAIAssistant;

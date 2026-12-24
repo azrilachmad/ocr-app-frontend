@@ -1,10 +1,10 @@
 const express = require('express');
 const router = express.Router();
-const { authenticate } = require('../middleware/auth');
+const { authenticate, requireFeature } = require('../middleware/auth');
 const chatController = require('../controllers/chatController');
 
-// All chat routes require authentication
-router.use(authenticate);
+// All chat routes require authentication + knowledgeBase feature enabled
+router.use(authenticate, requireFeature('knowledgeBase'));
 
 // Session endpoints
 router.get('/sessions', chatController.getSessions);

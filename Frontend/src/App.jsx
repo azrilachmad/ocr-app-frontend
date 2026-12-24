@@ -12,6 +12,13 @@ const ScanHistoryPage = lazy(() => import('./pages/scanHistory'));
 const ScanDetailEditPage = lazy(() => import('./pages/scanHistory/ScanDetailEditPage'));
 const SettingsPage = lazy(() => import('./pages/Settings'));
 
+// Knowledge Base pages (merged into Synchro Scan)
+const KBHomePage = lazy(() => import('./pages/KnowledgeBase/Home'));
+const KBFileExplorerPage = lazy(() => import('./pages/KnowledgeBase/FileExplorer'));
+const KBAIAssistantPage = lazy(() => import('./pages/KnowledgeBase/AIAssistant'));
+const KBCategoriesPage = lazy(() => import('./pages/KnowledgeBase/Categories'));
+const KBArticlePage = lazy(() => import('./pages/KnowledgeBase/Article'));
+
 const LoginPage = lazy(() => import('./pages/Login'));
 const RegisterPage = lazy(() => import('./pages/Register'));
 
@@ -52,6 +59,13 @@ function App() {
                     <Route path="/upload" element={<DocumentUploadPage />} />
                     <Route path="/history" element={<ScanHistoryPage />} />
                     <Route path="/history/:id" element={<ScanDetailEditPage />} />
+
+                    {/* Knowledge Base routes (feature-toggle gated in ProtectedRoute) */}
+                    <Route path="/knowledge-base" element={<KBHomePage />} />
+                    <Route path="/knowledge-base/files" element={<KBFileExplorerPage />} />
+                    <Route path="/knowledge-base/ai-assistant" element={<KBAIAssistantPage />} />
+                    <Route path="/knowledge-base/categories/:slug" element={<KBCategoriesPage />} />
+                    <Route path="/knowledge-base/articles/:slug" element={<KBArticlePage />} />
 
                     <Route path="/settings" element={<SettingsPage />} />
 
