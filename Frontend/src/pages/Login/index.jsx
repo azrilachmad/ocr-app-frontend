@@ -23,6 +23,7 @@ import {
     Help as HelpIcon
 } from '@mui/icons-material';
 import { login } from '../../services/authService';
+import synchroScanLogo from '../../assets/logo-synchro-scan.png';
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -145,7 +146,7 @@ const LoginPage = () => {
                         <Box sx={{ textAlign: 'center', mb: 4 }}>
                             <Box
                                 component="img"
-                                src="/logo.png"
+                                src={synchroScanLogo}
                                 alt="Synchro Scan Logo"
                                 sx={{
                                     width: 64,

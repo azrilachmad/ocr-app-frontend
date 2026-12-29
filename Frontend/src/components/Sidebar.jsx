@@ -30,6 +30,7 @@ import {
   ExpandMore
 } from '@mui/icons-material';
 import { Link as RouterLink, useLocation } from 'react-router-dom';
+import synchroScanLogo from '../assets/logo-synchro-scan.png';
 
 const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
   const location = useLocation();
@@ -99,7 +100,7 @@ const Sidebar = ({ drawerWidth, mobileOpen, handleDrawerToggle, user }) => {
       }}>
         <Box
           component="img"
-          src="/logo.png"
+          src={synchroScanLogo}
           alt="Synchro Scan Logo"
           sx={{
             width: 40,
